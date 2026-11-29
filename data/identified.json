@@ -1,75 +1,141 @@
 {
  "corrections": {
   "008ff0": {
+   "applied": true,
    "current": "Lambda2_Running",
    "evidence": "FUN_0001cf5c: output x IAT correction -> DAT_00ff8385/8386, replaced by v_Engine_Load in MAF fault states; data monotonic in throttle (17..230). No lambda use seen.",
    "proposed": "MAF_AlphaN_Load (RPM x throttle modelled load)",
+   "review": {
+    "confidence": "medium",
+    "evidence": "FUN_0001cf5c: RPM x throttle (ff848e), data 17..230 monotonic in throttle, x ff8391 (map 9048) -> 8385/8386; replaced by v_Engine_Load in MAF fault states. Caveat: no reader of 8385/8386 outside FUN_0001cf5c in app code.",
+    "verdict": "confirm"
+   },
    "source": "group_3"
   },
   "0093e2": {
+   "applied": true,
    "current": "Injection_Idle_Coolant",
    "evidence": "Same path in FUN_0001c052 (idle branch): injection phase angle, not quantity.",
    "proposed": "Injection_Timing_Idle_Coolant",
+   "review": {
+    "confidence": "high",
+    "evidence": "FUN_0001c052 idle branch: v_Injection_Target = lookup(93E2) -> clamp -> c_9390 + offset -> FUN_00019f96 TPU angle; never multiplies fuel.",
+    "verdict": "confirm"
+   },
    "source": "group_3"
   },
   "0093f8": {
+   "applied": true,
    "current": "Injection_Cold_Enrichment",
    "evidence": "FUN_0001c052: its value is summed with map 9568 into v_Injection_Target, clamped +-0x2F, added to c_9390 and sent via FUN_00019f96 as TPU angle to injector channels 6-9; it does not scale fuel quantity.",
    "proposed": "Injection_Timing_Coolant",
+   "review": {
+    "confidence": "high",
+    "evidence": "FUN_0001c052: 93F8 + 9568 + 0x80 -> 84b8 (+-0x2F) -> 84b4 = c_9390 + 84b8 -> FUN_00019f96 angle for ch 6-9.",
+    "verdict": "confirm"
+   },
    "source": "group_3"
   },
   "009f6e": {
+   "applied": true,
    "current": "Ignition_Closed_Throttle (output v_Engine_Ignition_Closed, scaled 0.75/-22.5 deg)",
    "evidence": "Its only consumers are knock code. FUN_0001f460: window end DAT_ffffa4 = start(83a4*0x20+0x1400) + v_Engine_Ignition_Closed*0x20; the knock self-test normalises by it (83f4 = RPM*(sig-ref)/83a5). FUN_00020472 inits it to 0x38 together with the other knock params. It is not used in the ignition calculation (FUN_00015f8a/FUN_00017314).",
    "proposed": "Knock_Window_Length (crank-angle length of the knock integration window vs RPM; output ff83a5 Knock_Window_Length, no ignition scaling)",
+   "review": {
+    "confidence": "high",
+    "evidence": "FUN_0001f460: ffffa4 = start(83a4*0x20+0x1400) + 83a5*0x20; also normaliser in knock self-test (83f4). Not in ignition sum FUN_00017314. Data 49..68 x0.75 deg = ~37..51 deg CA window.",
+    "verdict": "confirm"
+   },
    "source": "group_1"
   },
   "00a28e": {
+   "applied": true,
    "current": "Fallback_Injection",
    "evidence": "FUN_0002034e: when a cylinder's final ignition angle (8472..8475) is below this RPMxLoad value, enrichment = (thr-ign)*gain(0A230)/64 is added to the per-cylinder injection factor 83c4..83c7 (0x80 base). The data (0..62 in 0.75 deg/-22.5 scale) looks like an ignition map.",
    "proposed": "Injection_Enrich_Ignition_Threshold (part-load ignition angle threshold for retard/knock-protection enrichment)",
+   "review": {
+    "confidence": "high",
+    "evidence": "FUN_0002034e disasm: D5 = ff83b7 (this map's out) as threshold vs per-cylinder ignition 8472..8475; enrichment into 83c4..c7.",
+    "verdict": "confirm"
+   },
    "source": "group_1"
   },
   "00a468": {
+   "applied": true,
    "current": "Fuel_Cut_Deceleration",
    "evidence": "FUN_0001c80a: used only in `else if ((c_A3B7 < v_Vehicle_Speed) && (v_BYTE_00ff84e3 < v_Engine_Load))` with c_A3B7 = 205 km/h. This sets 84ed|=4 and gives injection factor 84ef = map 0A47A, i.e. a top-speed limiter, not overrun cut-off (that is 0A40E/0A420).",
    "proposed": "Fuel_Vmax_Limiter_Load_Threshold",
+   "review": {
+    "confidence": "high",
+    "evidence": "FUN_0001c80a: used only in 'c_A3B7(205 km/h) < speed && 84e3 < load' -> 84ed|=4, 84f7|=8, ignition retard step 84f0; data 176..125 vs RPM.",
+    "verdict": "confirm"
+   },
    "source": "group_1"
   },
   "ff8374": {
    "current": "Engine_TPS_Voltage_Byte",
    "evidence": "Integrated as exhaust energy in FUN_0002379c/FUN_0002ad0a, averaged as load axis (3..97) of exhaust temp map 0x8708; written in 0x102a/0x1112/0x105a ISRs and FUN_0001cfe8. Low confidence, not investigated further.",
    "proposed": "(check) behaves like a load/air-mass signal",
+   "review": {
+    "confidence": "high",
+    "evidence": "FUN_0001cfe8: ff8374 = (corrected MAF 8372 + 8)>>4, or (Load*RPM*16/c_8F60)>>4 in limp mode -> air-mass flow, not TPS; used as flow axis (9882 lambda transport delay, 0A47A) and integrated for exhaust model.",
+    "verdict": "confirm"
+   },
    "source": "group_2"
   },
   "ff8389": {
    "current": "Dummy_Result",
    "evidence": "FUN_0002189e @0x223ac uses return of 0x84F4; FUN_000240b2 stores returns of 0x974A/0x9760/0x9776/0x978C in ff884d/ff884e/ff884f/ff8850.",
    "proposed": "(keep) - but note maps 0x84F4, 0x974A, 0x9760, 0x9776, 0x978C write it via the struct while their lookup RETURN values are used",
+   "review": {
+    "confidence": "medium",
+    "evidence": "Maps 8C22/8C34/8D6E/8D88/8DB6/8EA6/8EBC/8ED2/84F4 etc. have out=ff8389 in their struct while callers use the lookup return value; keep name, document.",
+    "verdict": "confirm"
+   },
    "source": "group_2"
   },
   "ff8391": {
    "current": "Engine_Lambda2_Correction",
    "evidence": "Output of 9048 (IAT), multiplies throttle-model load in FUN_0001cf5c.",
    "proposed": "MAF_AlphaN_IAT_Correction",
+   "review": {
+    "confidence": "high",
+    "evidence": "FUN_0001cf5c: 8385 = 8FF0_out * ff8391 >>7; ff8391 is the out of map 9048 (IAT axis); only reader at 0x1cfa6.",
+    "verdict": "confirm"
+   },
    "source": "group_3"
   },
   "ff8476": {
    "current": "Engine_Ignition_Advance_CYL1",
    "evidence": "FUN_00017314: v_Engine_Ignition_Advance_CYL1 = (sum of 8472..8475)>>2, the mean of the four per-cylinder final angles, not cylinder 1.",
    "proposed": "Ignition_Advance_Mean",
+   "review": {
+    "confidence": "high",
+    "evidence": "FUN_00017314: loop over 4 cylinders sums final angles 8472..8475, ff8476 = sum>>2; read by Ignition_Efficiency path (FUN_0002087c) and as X axis of 0A230.",
+    "verdict": "confirm"
+   },
    "source": "group_1"
   },
   "ff84b8_unit": {
    "current": "v_Injection_Target unit ms",
    "evidence": "FUN_00019f96: angle = table - param*0x80 modulo 0x7800 (=720 deg CA).",
    "proposed": "signed injection angle units (~3 deg CA per bit, offset 128)",
+   "review": {
+    "confidence": "high",
+    "evidence": "FUN_00019f96: angle = table[ch] - param*0x80, wrapped mod 0x7800; 84b8 = target-0x80 clamped +-0x2F (= +-141 deg CA).",
+    "verdict": "confirm"
+   },
    "source": "group_3"
   },
   "v_engine_tps_voltage_byte": {
    "current": "Engine_TPS_Voltage_Byte",
    "evidence": "FUN_0001cfe8: _DAT_00ff8372 = corrected MAF value (after map_MAF_Correction), then v_Engine_TPS_Voltage_Byte = (that + 8) >> 4, which looks like a byte copy of the MAF air mass, not a TPS voltage. Low confidence; check the code before this line.",
    "proposed": "MAF_AirMass_Byte (check)",
+   "review": {
+    "confidence": "high",
+    "evidence": "Same variable as ff8374; FUN_0001cfe8 writes it right after _8372 (MAF value after map_MAF_Correction and 8FCE factor). Check done: not a TPS voltage.",
+    "verdict": "confirm"
+   },
    "source": "group_4"
   }
  },
@@ -85,6 +151,8 @@
    "confidence": "medium",
    "evidence": "FUN_0001ecb8: in hot-start mode (DAT_00ff8555 & 0x20) counter DAT_00ff8569 runs until (start-target)/2 <= (start-coolant); v_BYTE_00ff856a = 8569*c_8276/4 (c_8256 if DAT_00ff9805&1); lookup 823C; DAT_00ff8558 (I accumulator of FUN_0001e934) = 856d * -10. Axis 20..120, data 40..100.",
    "name": "Thermostat_HotStart_IPreload",
+   "review_note": "FUN_0001ecb8: 856a = halfway-cooldown counter 8569*c_8276(6)/4 -> lookup -> 8558 (I accumulator) = -10*out; 856a also reused as hold time for 8568. Axis 20..120 ticks, data 40..100 %.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Hot-start (coolant >= c_8257 = 105 degC) thermostat logic: time the coolant took to fall halfway from start temp toward target -> I-term preload (DAT_00ff8558 = -10*out, i.e. 40..100 % heater duty) when switching to normal control."
   },
@@ -92,6 +160,8 @@
    "confidence": "medium",
    "evidence": "FUN_00016452: if (DAT_00ff85d1 & 4) [AC on]: uVar10 = v_BYTE_00ff85e1 + (c_85D4&8 ? ICV_Correction_AC : ICV_Correction_No_AC), <<4, move_toward(... DAT_00ff85dc, rate c_8287); 85dc is summed into ICV duty. Data 0 at closed throttle and WOT, 15..150 at 40 deg, 250 at 80 deg.",
    "name": "ICV_AC_Correction_Throttle",
+   "review_note": "FUN_00016452: only in A/C-on branch (85d1&4): 85e1 + ICV_Correction_AC/_No_AC (selected by c_85D4 bit3) -> <<4 -> slew into 85dc (ICV feed-forward). RPM x throttle, peaks 250 at 80 deg.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Extra ICV duty with the A/C compressor on, as a function of RPM x throttle angle; added to ICV_Correction_AC/No_AC and ramped into the ICV feed-forward term DAT_00ff85dc."
   },
@@ -134,6 +204,8 @@
    "confidence": "medium",
    "evidence": "FUN_00022616: ff8786 = FUN_00017e66(ff8726[cyl], ff8786, c_8320) (1st-order filter); ff8787 follows ff8770 upward immediately, downward by c_8341 per event; 'if (ff8787 < ff8786) thr -= thr*ff8772/256'.",
    "name": "Misfire_Roughness_Mean_Limit",
+   "review_note": "FUN_00022616: 8787 tracks 8770 (instant up, -c_8341 per event down); if filtered roughness 8786 > 8787 threshold is reduced by 8772/256.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "RPM x Load level for the low-pass-filtered mean roughness: if the filtered roughness ff8786 exceeds this (slew-limited) level ff8787, the misfire threshold is reduced by the fraction 0x8498/256 (makes detection more sensitive when the whole engine runs rough, e.g. multiple/continuous misfire). Not a per-cylinder misfire threshold itself."
   },
@@ -141,6 +213,8 @@
    "confidence": "medium",
    "evidence": "FUN_00022616: 'if ((DAT_00ff8732 & 8) == 0) uVar11 = v_BYTE_00ff8771 + uVar11'. ff8732 bit3 is set in the segment-time adaptation block (ff97fc/ff9800/ff9801, counter ff97fe from c_8310) only when the adaption deviation <= c_8314, cleared otherwise.",
    "name": "Misfire_Threshold_Unadapted_Offset",
+   "review_note": "FUN_00022616: 'if (8732&8)==0 thr += 8771' (segment adaptation not learned); 2..246 rising with RPM.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "RPM-dependent extra threshold added while the crank sensor-wheel segment adaptation is not within tolerance (ff8732 bit3 clear); 2/74/230/246 at 800/3000/4520/6000 rpm."
   },
@@ -148,6 +222,8 @@
    "confidence": "medium",
    "evidence": "FUN_00022616: 'if (ff8787 < ff8786) uVar11 -= (ff8772*uVar11+0x80)>>8'.",
    "name": "Misfire_Threshold_Reduction_Factor",
+   "review_note": "FUN_00022616: thr -= thr*8772/256 when 8787 < 8786; data 93..205 (36..80%).",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "RPM x Load fraction (x1/256, 93..205 = 36..80%) by which the misfire threshold is lowered when the filtered mean roughness exceeds 0x8428."
   },
@@ -169,6 +245,8 @@
    "confidence": "medium",
    "evidence": "FUN_00022616: bare 'lookup2D_word(&map_Unknown_08524);' (return discarded); Ghidra xrefs to 0xFF8754: none. Input ff87f2 = catalyst temperature model (FUN_00023a5e).",
    "name": "Misfire_CatTemp_Class_Unused",
+   "review_note": "FUN_00022616: bare FUN_00015abc(&map_08524), return discarded; no instruction reads ff8754 (xref scan). Axis = cat-temp model 87f2 (0xD400..0xE580).",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Word map: modelled catalyst temperature ff87f2 (axis 0xD400..0xE580, i.e. hot) -> class 0/1/2 into ff8754. Looked up once per 400-ignition misfire window, but neither the return value nor ff8754 is read anywhere -> dead/vestigial in this software."
   },
@@ -176,6 +254,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002379c: iVar5 = ff87d9 - ff87d8, scaled by base temp ff87f8; ff85bc written by FUN_0002087c 'v_BYTE_00ff85bc = lookup2D_byte(&map_Ignition_Efficiency)'.",
    "name": "ExhTemp_Model_IgnEff_Increase",
+   "review_note": "FUN_0002379c: 87e2 = (87d9-87d8)*(87f8-12)/256 added to base 87f8; 87d9 from ignition efficiency 85bc, 92 at low efficiency -> 0 at 100%.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Exhaust-temperature increase (relative, x1/256) vs ignition efficiency ff85bc (output of Ignition_Efficiency): 92 at 40% efficiency -> 0 at 100% (retarded ignition = hotter exhaust)."
   },
@@ -183,6 +263,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002379c: ff87e6 = mean of per-cylinder knock-protection enrichment ff83c4..c7 (0x80-based, FUN_0002034e) + c_86BD at WOT; ff87d8 subtracted from ff87d9 in the temperature-correction term.",
    "name": "ExhTemp_Model_Enrich_Decrease",
+   "review_note": "FUN_0002379c: 87e6 = mean of per-cylinder enrichment 83c4..c7 (+c_86BD*4 at WOT)/4; 87d8 subtracted from 87d9 term (richer -> cooler).",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Exhaust-temperature decrease (relative, x1/256) vs mean enrichment factor ff87e6 (128 = lambda 1.0; 0 at 1.0 -> 38 at 1.35): enrichment cools the exhaust."
   },
@@ -190,6 +272,8 @@
    "confidence": "medium",
    "evidence": "FUN_00023a5e: 'ff97ee = (ff87db*ff87e4 >> 7) - ((ff87db*0xC00 - 0x60000) >> 7)'.",
    "name": "ExhTemp_Model_Speed_Cooling",
+   "review_note": "FUN_00023a5e: 97ee = 0xC00 + (87e4-0xC00)*87db/128; 134->122 over 30..180 km/h = head-wind cooling.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Vehicle-speed-dependent scaling (x1/128, 134..122 for 30..180 km/h) of the exhaust temperature above a 0x0C00 base: head-wind cooling of the exhaust pipe -> ff97ee."
   },
@@ -197,6 +281,8 @@
    "confidence": "medium",
    "evidence": "FUN_00023a5e: 'ff87e4 = move_toward(ff87ee, ff87e4, v_BYTE_00ff87dc)' where ff87ee = window mean of ff87e0 (FUN_0002374e).",
    "name": "ExhTemp_Model_Rate",
+   "review_note": "FUN_00023a5e: 87e4 = move_toward(87ee, 87e4, 87dc); axis 87fb = averaged air-mass byte (sum of ff8374).",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Filter step (time constant) of the exhaust-temperature model vs averaged load ff87fb (4..21: faster at higher flow)."
   },
@@ -204,6 +290,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002379c: ff87e2=(ff87d9-ff87d8)*(ff87f8-12)/256; ff87e0=(ff87f8+ff87e2)<<8 = steady target; FUN_00023a5e filters it into ff87e4/ff97ee (exhaust temp) and ff87f2 (cat temp). ff97ee/ff87f2 are compared vs temperature-like limits in many places (knock-protection enrichment FUN_0002034e, misfire re-test c_850E, post-cat sensor c_97B0, freeze frame FUN_0001cfe8).",
    "name": "ExhTemp_Model_Base",
+   "review_note": "FUN_0002379c: 87e0 = (87f8 + 87e2)<<8 = steady exhaust target; RPM x averaged air-flow 87fb, 75..224 monotonic in flow.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Steady-state exhaust-gas temperature base vs RPM x averaged load signal ff87fb (75..224, prob. ~4 degC/bit): core of the exhaust/catalyst temperature model."
   },
@@ -211,6 +299,8 @@
    "confidence": "medium",
    "evidence": "FUN_00023a5e: 'v_WORD_00ff87f2 = move_toward(ff87f4, ff87f2, v_BYTE_00ff87dd)' (once ff97ee > c_8822, else held at c_86BA<<8).",
    "name": "CatTemp_Model_Rate",
+   "review_note": "FUN_00023a5e: 87f2 = move_toward(87f4, 87f2, 87dd) once 97ee > c_8822, else held at c_86BA<<8.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Filter step of the catalyst-temperature model ff87f2 vs averaged load ff87fb (1..51: thermal inertia, faster at high flow)."
   },
@@ -218,6 +308,8 @@
    "confidence": "medium",
    "evidence": "FUN_00023a5e: 'bVar1 = min(ff87fa, ff87f9); ff87f6 = move_toward(bVar1<<8, ff87f6, c_86BF); ff87f4 = ff87f6 + ff97ee'.",
    "name": "CatTemp_Model_Exotherm_Enrich",
+   "review_note": "FUN_00023a5e: 87f6 slews to min(87f9,87fa)<<8; 87f4 = 87f6 + 97ee (cat target). 24 at lambda1 -> 8 rich.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Catalyst exotherm temperature rise vs mean enrichment ff87e6 (24 at lambda 1.0 -> 8 when rich); min() with 0x8762 gives the exotherm target added to exhaust temperature."
   },
@@ -225,6 +317,8 @@
    "confidence": "medium",
    "evidence": "FUN_00023a5e: min(ff87f9, ff87fa) -> ff87f6 -> ff87f4 = ff87f6 + ff97ee (catalyst temp target).",
    "name": "CatTemp_Model_Exotherm_IgnEff",
+   "review_note": "FUN_00023a5e: min(87f9,87fa) as above; 87f9 vs ignition efficiency 85bc, 13 -> 24.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Catalyst exotherm temperature rise vs ignition efficiency ff85bc (13 at 40-60% -> 24 at 100%); min() with 0x8750."
   },
@@ -232,6 +326,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002379c: 'if (DAT_00ff84e5 & 0x80) ff87e0 = (ushort)v_BYTE_00ff87da << 8' else computed from 0x8708/0x86C0/0x86D2.",
    "name": "ExhTemp_Model_Overrun",
+   "review_note": "FUN_0002379c: if (84e5&0x80) [overrun cut] 87e0 = 87da<<8 instead of fired model.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Exhaust-temperature target vs RPM used during overrun fuel cut (ff84e5 bit7) instead of the fired model."
   },
@@ -239,6 +335,8 @@
    "confidence": "medium",
    "evidence": "FUN_00016452: bVar15 = v_BYTE_00ff8434 only if DAT_00ff847c & 0x40 (set by FUN_000174e2 when 8478 != 30), raised to ICV_Added_Min_Duty if DAT_00ff8488&0x80; base duty bVar11 = max(..., bVar15). 8478 is an ignition offset (30 = 0) added to the ignition angle in FUN_00017314. Axis 24..157 looks copied from a coolant axis; data all 0.",
    "name": "ICV_CatHeat_Min_Duty",
+   "review_note": "FUN_00016452: bVar15 = 8434 only if 847c&0x40 (8478 != 30, set in FUN_000174e2); 8478 is an ignition offset (FUN_00017314). All zero -> inert.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Minimum ICV base duty while the warm-up (catalyst-heating) ignition offset v_BYTE_00ff8478 is active, as a function of that offset; all zero in Q28G (disabled)."
   },
@@ -246,6 +344,8 @@
    "confidence": "medium",
    "evidence": "FUN_00016452: if (DAT_00ff847c&0x40) && (DAT_00ff8498&1 idle) uVar9 = v_BYTE_00ff844b + ICV warm duty. FUN_00017314: ignition = 8489 + 8478 + 8419 - 60 ..., so 8478 is an ignition offset. Data axis 5..30 -> 40,40,40,33,24,16,8,0: more retard, more air.",
    "name": "ICV_CatHeat_Retard_Duty",
+   "review_note": "FUN_00016452: 844b added to warm ICV duty when 847c&0x40 and idle; input 8478 is the warm-up ignition offset (30 = 0), more retard -> more air (40..0).",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "ICV duty addition compensating the warm-up/catalyst-heating ignition retard: offset v_BYTE_00ff8478 (30 = 0 deg, lower = retard) -> added duty (40 at >=17 deg retard, 0 at none), applied at idle."
   },
@@ -253,6 +353,8 @@
    "confidence": "low",
    "evidence": "FUN_00016452: if (DAT_00ff8488&0x80) uVar9 = v_BYTE_00ff846d<<4; DAT_00ff8470 = move_toward(uVar9, 8470, c_8B8C); 8470 added to final ICV duty. Odd input: another map output (ICV_Added_Min_Duty). Axis 60..120, data all 0.",
    "name": "ICV_IdlePulse_Duty_Ramp",
+   "review_note": "FUN_00016452: 8470 = move_toward(846d<<4 if 8488&0x80 else 0, 8470, c_8B8C); 8470 summed into final ICV target. Input is ICV_Added_Min_Duty output; all zero -> inert, purpose of axis unclear.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "ICV duty target (ramped at c_8B8C into DAT_00ff8470, a summed ICV term) during the periodic idle ignition-offset phase (DAT_00ff8488 bit7), as a function of v_ICV_Added_Min_Duty; all zero in Q28G."
   },
@@ -260,6 +362,8 @@
    "confidence": "medium",
    "evidence": "FUN_00016452: if (DAT_00ff8488&0x80) && idle: uVar9 = v_BYTE_00ff846e + uVar9. 8489 comes from FUN_00017732 (map 8EA6 while the on/off timers 8EBC/8ED2 cycle at idle, else 30) and is added to the ignition angle in FUN_00017314. Axis 20..70, data 0.",
    "name": "ICV_IdlePulse_Ignition_Duty",
+   "review_note": "FUN_00016452: 846e added to idle ICV duty while 8488&0x80; input 8489 = periodic idle ignition offset (added to ignition in FUN_00017314). All zero.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "ICV duty addition at idle during the periodic idle ignition-offset phase: ignition offset v_BYTE_00ff8489 (30 = 0) -> added duty; all zero in Q28G."
   },
@@ -295,6 +399,8 @@
    "confidence": "medium",
    "evidence": "FUN_0001be92: if ((DAT_00ff9804&0x40) && Cranking_Timer <= c_8BCB) uVar2 = uVar2*map8C22>>8; FUN_0001c160 (power-up init) sets 9804|0x40 when bit 0x10 survived from last run (bit 0x10 set at crank, cleared in FUN_0001c190 after c_8BC9 run time).",
    "name": "Start_Crank_Fuel_Restart_Factor",
+   "review_note": "FUN_0001be92: crank fuel *= out/256 if 9804&0x40 (set in FUN_0001c160 when last start's 0x10 flag survived) and Cranking_Timer <= c_8BCB. 164..255 vs coolant.",
+   "reviewed": "2026-11-29",
    "source": "group_3",
    "summary": "Crank-fuel reduction factor vs coolant (164/256=0.64 cold -> 1.0 hot) applied when the previous start was aborted before warm-up timers expired (manifold still wet) and the cranking timer is <= c_8BCB."
   },
@@ -302,6 +408,8 @@
    "confidence": "medium",
    "evidence": "FUN_0001c190 (while cranking): DAT_00ff84c4 = (9804&0x20) ? map8C34*map8C5C : map8C5C<<8; FUN_0001c160 sets 9804|0x20 at power-up if bit 8 (set at crank, cleared after c_8C48 run time) survived.",
    "name": "Start_AfterStart_Enrich_Restart_Factor",
+   "review_note": "FUN_0001c190: 84c4 (after-start enrichment) = map8C34*map8C5C if 9804&0x20 else 8C5C<<8; 0x20 set by FUN_0001c160 from surviving bit 8.",
+   "reviewed": "2026-11-29",
    "source": "group_3",
    "summary": "Scaling of the after-start enrichment amount vs coolant (flat 205/256 = 0.8) used when the previous run ended before warm-up timer c_8C48 expired (repeat/hot restart)."
   },
@@ -358,50 +466,64 @@
    "confidence": "medium",
    "evidence": "Looked up once at crank end in FUN_0001be92; FUN_000174e2: if (847d*10 < (timer-DAT_00ff84ac)>>8) 847c|=2. Bit 2 selects 8D10/8DCC instead of phase-1 maps 8CE6/8E1A.",
    "name": "Warmup_Phase1_Duration",
+   "review_note": "FUN_0001be92 at crank end; FUN_000174e2: 847c bit2 when run time > 847d*10 -> selects enrichment maps 8D10/8DCC vs 8CE6/8E1A. Name OK (could be Warmup_Enrich_Phase1_Duration).",
+   "reviewed": "2026-11-29",
    "source": "group_3",
    "summary": "Duration (x10, compared with run time since crank end >>8) of warm-up phase 1 vs coolant; non-zero (102) only in the 18.75-31.5 C start window (emissions-test cold-start window), 0 elsewhere."
   },
   "008d3a": {
    "confidence": "medium",
-   "evidence": "Looked up at crank end (FUN_0001be92); FUN_000174e2: time > 847e*10 sets 847c bit 0x10, which disables the 8D6E offset in the idle branch.",
-   "name": "Warmup_ICV_Idle_Duration",
+   "evidence": "FUN_000174e2: time > 847e*10 sets 847c|0x10, which drops map 8D6E from the idle value of 8478. 8478 is an ignition offset (FUN_00017314: ign = 8489+8478+8419-60-84f0-840c), not an ICV/air index.",
+   "name": "Warmup_Ignition_Offset_Idle_Duration",
+   "previous_name": "Warmup_ICV_Idle_Duration",
+   "reviewed": "2026-11-29",
    "source": "group_3",
-   "summary": "Duration (x10 run-time units) of the post-start idle air-increase (8D6E offset) vs coolant; 102 only in 18.75-31.5 C start window, 0 elsewhere."
+   "summary": "Duration (x10 run-time units) of the post-start idle ignition offset (map 8D6E) vs coolant; after it expires bit 0x10 of ff847c drops the offset."
   },
   "008d54": {
    "confidence": "medium",
-   "evidence": "Looked up at crank end (FUN_0001be92); FUN_000174e2: time > 847f*10 sets 847c bit 0x80, which skips the 8D98*8E68 term.",
-   "name": "Warmup_ICV_PartLoad_Duration",
+   "evidence": "FUN_000174e2: time > 847f*10 sets 847c|0x80, which skips (8D98-30)*8E68 term of ignition offset 8478 (see FUN_00017314).",
+   "name": "Warmup_Ignition_Offset_PartLoad_Duration",
+   "previous_name": "Warmup_ICV_PartLoad_Duration",
+   "reviewed": "2026-11-29",
    "source": "group_3",
-   "summary": "Duration (x10 run-time units) of the off-idle 8D98x8E68 warm-up air index offset vs coolant; 102 only in 18.75-31.5 C start window."
+   "summary": "Duration (x10 run-time units) of the post-start part-load ignition offset (map 8D98 x 8E68) vs coolant."
   },
   "008d6e": {
    "confidence": "medium",
-   "evidence": "FUN_000174e2: if !(847c&0x10) uVar2 = map8D6E + map8D88 - 30 (clamped >=0) -> v_BYTE_00ff8478 -> ICV map 89DA in FUN_00016452.",
-   "name": "Warmup_ICV_Idle_Offset",
+   "evidence": "FUN_000174e2 idle branch: 8478 = 8D88 + 8D6E - 30 until 8D3A timer; 8478 is added to ignition in FUN_00017314 (30 = 0). Data 17 at 18..40 C = -13 counts (~-9.75 deg at 0.75 deg/bit) = cat-heating retard; ICV compensates via 89DA.",
+   "name": "Warmup_Ignition_Offset_Idle",
+   "previous_name": "Warmup_ICV_Idle_Offset",
+   "reviewed": "2026-11-29",
    "source": "group_3",
-   "summary": "Post-start idle air-index offset vs coolant (30 neutral, 17 at ~18-40 C -> ~+20 ICV duty via 89DA) active until timer 8D3A expires; likely catalyst-heating idle air increase in the cold-start test window."
+   "summary": "Post-start idle ignition offset vs coolant, written to ff8478 (30 raw = 0 deg, 0.75 deg/bit). 17 at ~18-40 C = about -9.75 deg: cold-start catalyst-heating retard. ICV map 89DA adds air to compensate."
   },
   "008d88": {
    "confidence": "medium",
-   "evidence": "FUN_000174e2 idle branch: cVar7 = map8D88 [+ map8D6E - 30 while 847e timer active] -> v_BYTE_00ff8478; FUN_00016452 (ICV) adds map89DA(8478) (40 at index 5 -> 0 at 30) to idle duty when 847c&0x40 (8478 != 30).",
-   "name": "Warmup_ICV_Idle_Base",
+   "evidence": "FUN_000174e2: idle base of ignition offset 8478 (30 = neutral, flat 30 in Q28G). Output goes to ignition (FUN_00017314), not ICV.",
+   "name": "Warmup_Ignition_Offset_Idle_Base",
+   "previous_name": "Warmup_ICV_Idle_Base",
+   "reviewed": "2026-11-29",
    "source": "group_3",
-   "summary": "Base warm-up air index (v_BYTE_00ff8478, 30 = neutral) at idle vs coolant (flat 30)."
+   "summary": "Base value of the idle ignition offset ff8478 (30 = neutral; flat 30 in Q28G)."
   },
   "008d98": {
    "confidence": "medium",
-   "evidence": "FUN_000174e2: if !(847c&0x80) uVar2 += (map8D98-30)*lookup3D(8E68)>>8 -> v_BYTE_00ff8478; off idle 8478 only feeds ICV map 88A0 (all zeros), so inert in this cal.",
-   "name": "Warmup_ICV_PartLoad_Offset",
+   "evidence": "FUN_000174e2 off-idle: 8478 += (8D98-30)*8E68/256 while 8D54 timer runs; data 30 -> 0 (up to -30 counts ~ -22.5 deg) at 36..50 C. Feeds ignition sum in FUN_00017314 (live), not only ICV map 88A0.",
+   "name": "Warmup_Ignition_Offset_PartLoad",
+   "previous_name": "Warmup_ICV_PartLoad_Offset",
+   "reviewed": "2026-11-29",
    "source": "group_3",
-   "summary": "Off-idle warm-up air-index target vs coolant (30 neutral, down to 0 at ~28-50 C); (value-30) weighted by 8E68 and added to the index while timer 8D54 runs."
+   "summary": "Post-start part-load ignition offset vs coolant (30 = 0; down to about -22.5 deg at 36-50 C), weighted by 8E68 and added to ff8478 while timer 8D54 runs."
   },
   "008db6": {
    "confidence": "medium",
-   "evidence": "FUN_000174e2: if (c_8CD6 < RPM || c_8CD7 < Load) uVar2 = 0x1e else uVar2 = map8DB6, 847c|=0x20.",
-   "name": "Warmup_ICV_PartLoad_Base",
+   "evidence": "FUN_000174e2: off-idle base of 8478 used only when RPM <= c_8CD6(0xA3) and Load <= c_8CD7(0) -> effectively never; else 30. Ignition offset, not air index.",
+   "name": "Warmup_Ignition_Offset_PartLoad_Base",
+   "previous_name": "Warmup_ICV_PartLoad_Base",
+   "reviewed": "2026-11-29",
    "source": "group_3",
-   "summary": "Off-idle base warm-up air index vs coolant (36 cold -> 30), used only when RPM <= c_8CD6 and Load <= c_8CD7 (c_8CD7=0, so effectively unused); else 30."
+   "summary": "Off-idle base of the ignition offset ff8478; only used when RPM <= c_8CD6 and load <= c_8CD7 (0 in Q28G), so effectively never."
   },
   "008dcc": {
    "confidence": "high",
@@ -419,22 +541,28 @@
   },
   "008e68": {
    "confidence": "medium",
-   "evidence": "FUN_000174e2: ((map8D98-30) * lookup3D(8E68)) >> 8.",
-   "name": "Warmup_ICV_PartLoad_Weight",
+   "evidence": "FUN_000174e2: ((8D98-30)*lookup(8E68))>>8 added to ignition offset 8478; RPM x load window ~1200-2800 rpm / 23-69 load.",
+   "name": "Warmup_Ignition_Offset_PartLoad_Weight",
+   "previous_name": "Warmup_ICV_PartLoad_Weight",
+   "reviewed": "2026-11-29",
    "source": "group_3",
-   "summary": "RPM x load window weight (/256; 0 outside ~1200-2800 rpm / mid load, up to 255 inside) of the off-idle warm-up air-index offset 8D98."
+   "summary": "RPM x load weight (/256) applied to the part-load warm-up ignition offset 8D98; active window about 1200-2800 rpm / 23-69 load."
   },
   "008ea6": {
    "confidence": "medium",
-   "evidence": "FUN_00017732: when idle counter 848a expires, 8488|=0x80 and 8489 = map8EA6; FUN_00016452 adds map8B76(8489) and forces ICV_Added_Min_Duty while 8488&0x80 (both ICV maps all zero -> feature inert in this cal).",
-   "name": "Idle_Periodic_Pulse_Level",
+   "evidence": "FUN_00017732: at pulse start 8489 = map8EA6, reset to 30 at end; 8489 is added to the ignition sum in FUN_00017314 (30 = 0). Also indexes ICV map 8B76. Flat 30 -> inert.",
+   "name": "Idle_Periodic_Ignition_Offset",
+   "previous_name": "Idle_Periodic_Pulse_Level",
+   "reviewed": "2026-11-29",
    "source": "group_3",
-   "summary": "Value of v_BYTE_00ff8489 (index into ICV map 8B76) during the periodic idle intervention vs coolant (flat 30 = neutral)."
+   "summary": "Ignition offset written to ff8489 during the periodic idle intervention (30 = 0; flat 30 in Q28G, so inert). Also indexes ICV map 8B76."
   },
   "008ebc": {
    "confidence": "medium",
    "evidence": "FUN_00017732: while idling and !(8488&0x80), 848a counts down (every 10 calls); at 0 the pulse starts and 848a reloads from 8EBC. Preloaded at power-up in FUN_0001749a and re-armed when not idling.",
    "name": "Idle_Periodic_Pulse_Interval",
+   "review_note": "FUN_00017732 (runs every 10th call): idle & !pulse -> 848a counts down, at 0 pulse starts and 848a reloads from 8EBC; reloaded off idle. Flat 24.",
+   "reviewed": "2026-11-29",
    "source": "group_3",
    "summary": "Idle time (in 10-call ticks of FUN_00017732) between periodic idle-air interventions vs coolant (flat 24)."
   },
@@ -442,6 +570,8 @@
    "confidence": "medium",
    "evidence": "FUN_00017732: while 8488&0x80, 848b counts down; at 0 clears 0x80, reloads 848b from 8ED2, sets 8489=30.",
    "name": "Idle_Periodic_Pulse_Duration",
+   "review_note": "FUN_00017732: during pulse 848b counts down, at 0 clears 8488&0x80 and reloads from 8ED2. Flat 24.",
+   "reviewed": "2026-11-29",
    "source": "group_3",
    "summary": "Duration (10-call ticks) of each periodic idle-air intervention vs coolant (flat 24)."
   },
@@ -456,13 +586,26 @@
    "confidence": "medium",
    "evidence": "Struct: in_x=ff8322 (IAT), in_z=ff8378, out=ff8392. FUN_0001cfe8: uVar7 = byte 0xff8392; raw MAF value = (raw*uVar7>>7)*MAF_Correction>>7; ff8378 = (RPMword*837a*2/c_8F60)>>4.",
    "name": "MAF_Correction_IAT_Airmass",
+   "review_note": "FUN_0001cfe8: MAF = (raw*byte ff8392>>7)*MAF_Correction>>7 -> 8372; Z axis ff8378 = filtered load*RPM (air-mass flow byte). 126..132/128.",
+   "reviewed": "2026-11-29",
    "source": "group_3",
    "summary": "MAF signal multiplier (/128, 126..132) vs IAT x air mass flow (v_BYTE_00ff8378 = filtered load x RPM)."
+  },
+  "008ff0": {
+   "confidence": "medium",
+   "correction": true,
+   "evidence": "FUN_0001cf5c: output x IAT correction -> DAT_00ff8385/8386, replaced by v_Engine_Load in MAF fault states; data monotonic in throttle (17..230). No lambda use seen. Review: FUN_0001cf5c: RPM x throttle (ff848e), data 17..230 monotonic in throttle, x ff8391 (map 9048) -> 8385/8386; replaced by v_Engine_Load in MAF fault states. Caveat: no reader of 8385/8386 outside FUN_0001cf5c in app code.",
+   "name": "MAF_AlphaN_Load",
+   "previous_name": "Lambda2_Running",
+   "reviewed": "2026-11-29",
+   "source": "group_3"
   },
   "009048": {
    "confidence": "medium",
    "evidence": "Struct: in=ff8322 (IAT), out=ff8391. FUN_0001cf5c: DAT_00ff8385 = Lambda2_Target(RPM,throttle) * byte ff8391 >> 7, filtered into 8386; replaced by v_Engine_Load in MAF fault states (96a4/96a8 flags).",
    "name": "MAF_AlphaN_Load_IAT_Correction",
+   "review_note": "FUN_0001cf5c: 8385 = 8FF0_out * ff8391 >>7, filtered to 8386; flat 128. Note: ff8385/ff8386 have no reader in application code (only boot-area RAM reuse at 0x105a/0x1112), so the whole alpha-N model output looks unused in Q28G.",
+   "reviewed": "2026-11-29",
    "source": "group_3",
    "summary": "IAT density correction (/128, flat 1.0) of the throttle/RPM model load (map 0x8FF0 'Lambda2_Running')."
   },
@@ -470,13 +613,35 @@
    "confidence": "medium",
    "evidence": "FUN_0001e26a looks it up next to EVAP_Load_Threshold; FUN_0001e2e4: uVar9=v_BYTE_00ff8537 (c_931F at idle), duty=uVar9*ramp>>16 ... FUN_00018c22(0xd,duty). The values rise with RPM and load (12..123).",
    "name": "EVAP_Purge_Duty_Max",
+   "review_note": "FUN_0001e2e4: purge duty base = 8537 (c_931F at idle), multiplied by ramp state and sent to output channel 0xD; data 12..123 rising with RPM and load.",
+   "reviewed": "2026-11-29",
    "source": "group_1",
    "summary": "Max tank-purge valve duty (RPM x Load); scaled by the purge ramp state and sent to output channel 0xD (tank vent valve) in the purge controller."
+  },
+  "0093e2": {
+   "confidence": "high",
+   "correction": true,
+   "evidence": "Same path in FUN_0001c052 (idle branch): injection phase angle, not quantity. Review: FUN_0001c052 idle branch: v_Injection_Target = lookup(93E2) -> clamp -> c_9390 + offset -> FUN_00019f96 TPU angle; never multiplies fuel.",
+   "name": "Injection_Timing_Idle_Coolant",
+   "previous_name": "Injection_Idle_Coolant",
+   "reviewed": "2026-11-29",
+   "source": "group_3"
+  },
+  "0093f8": {
+   "confidence": "high",
+   "correction": true,
+   "evidence": "FUN_0001c052: its value is summed with map 9568 into v_Injection_Target, clamped +-0x2F, added to c_9390 and sent via FUN_00019f96 as TPU angle to injector channels 6-9; it does not scale fuel quantity. Review: FUN_0001c052: 93F8 + 9568 + 0x80 -> 84b8 (+-0x2F) -> 84b4 = c_9390 + 84b8 -> FUN_00019f96 angle for ch 6-9.",
+   "name": "Injection_Timing_Coolant",
+   "previous_name": "Injection_Cold_Enrichment",
+   "reviewed": "2026-11-29",
+   "source": "group_3"
   },
   "009568": {
    "confidence": "medium",
    "evidence": "FUN_0001c052 (running, off-idle): v_Injection_Target = Cold(CLT) + map9568 + 0x80; offset clamped +-0x2F; DAT_00ff84b4 = c_9390 + offset; FUN_00019f96(angle, ch 6..9, 0) writes it as a TPU angle (x0x80 counts, mod 0x7800=720 deg) for injector channels 6-9.",
    "name": "Injection_Timing_Base",
+   "review_note": "FUN_0001c052 off-idle running: target = 93F8 + 9568 + 0x80, offset clamped +-0x2F, 84b4 = c_9390 + offset -> FUN_00019f96 TPU angle (x0x80 counts, mod 0x7800 = 720 deg) for injector ch 6-9.",
+   "reviewed": "2026-11-29",
    "source": "group_3",
    "summary": "Base injection phase-angle offset vs RPM x load (signed, -128 offset, +17..-35 units of ~3 deg CA), added to the coolant offset and c_9390 to give the injector TPU angle."
   },
@@ -484,6 +649,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002414a: 'bVar6 = lookup2D_byte(&map_09600); iVar3 = bVar6 - prev(ff8823)'; iVar3 multiplied by accel/decel gains -> film states ff8830/ff8834 -> fuel factor ff884a (0x100 = 1.0) = (ff8382 + film correction)/ff8382.",
    "name": "Injection_Transient_Load_Film",
+   "review_note": "FUN_0002414a: bVar6 = lookup(9600) of Engine_Load; delta vs previous 8823 multiplied by accel/decel gains (8843/8844) -> film states 8830/8834 -> fuel factor 884a.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Non-linear transform of Engine_Load (0..175 -> 0..99) into wall-film base quantity; its per-cycle change drives the transient (wall-film) fuel compensation. Return value used (output RAM var ff883e itself never read)."
   },
@@ -491,6 +658,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002414a @0x24256 (decompiler shows it as DAT_00ff883c; disassembly reads 0xFF883F): D2 = film*ff883f, split as for 0x9642.",
    "name": "Injection_Transient_Decel_FastFraction",
+   "review_note": "FUN_0002414a @0x24256 reads ff883f (disasm; decompiler shows 883c) in the decel branch (load delta < c_9748): fast/slow film split.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Fraction (x1/256, constant 82 = 32%) of the deceleration film quantity assigned to the fast film state vs RPM."
   },
@@ -498,6 +667,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002414a @0x24298: D2 = film*ff8840; fast state ff8834 += D2>>4; slow state ff8830 += film*16 - (D2>>4).",
    "name": "Injection_Transient_Accel_FastFraction",
+   "review_note": "FUN_0002414a @0x24298 reads ff8840 in accel branch (delta > c_9749): fast += film*8840>>4, slow += film*16 - that.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Fraction (x1/256, 64..90 = 25..35%) of the acceleration film quantity assigned to the fast (quickly decaying) film state vs RPM; rest goes to the slow state."
   },
@@ -505,6 +676,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002414a @0x2431e: 'ff8826 = -((-state*ff8841 + 0x400) >> 11)' when state < 0; the decay amount is the fuel correction and is subtracted from the state next cycle.",
    "name": "Injection_Transient_Decay_Neg",
+   "review_note": "FUN_0002414a @0x2431e: negative slow-film state decays by state*8841/2048 per cycle; vs coolant 46..41.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Per-cycle decay rate (x1/2048) of a negative (lean) slow wall-film state vs coolant temperature."
   },
@@ -512,6 +685,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002414a @0x242fe: 'ff8826 = (state*ff8842 + 0x400) >> 11' when state > 0.",
    "name": "Injection_Transient_Decay_Pos",
+   "review_note": "FUN_0002414a @0x242fe: positive slow-film state decays by state*8842/2048; vs coolant 56..52.",
+   "reviewed": "2026-11-29",
    "source": "group_2",
    "summary": "Per-cycle decay rate (x1/2048) of a positive (rich) slow wall-film state vs coolant temperature."
   },
@@ -606,10 +781,20 @@
    "source": "group_2",
    "summary": "Catalyst-efficiency monitor: expected post-cat/pre-cat sensor signal-activity ratio per RPM x Load cell (x1/256, 44..53 = ~0.17..0.21; 9 active cells, last row/col 0). Not interpolated: firmware picks cells via the map's own axis/data bytes (c_98A4..c_98B6)."
   },
+  "0098bc": {
+   "confidence": "high",
+   "evidence": "FUN_0002aca2 @0x2acb2 'movea.l #0x98d0,A1' (0x98D0 = this struct's data area) copies the 9 data bytes to ff9824[9] and as sign-extended <<4 words to ff982e[9] whenever c_97C2 == 0 (it is 0 in Q28G). Callers: power-up init list at 0x107a8 and fault-memory/adaptation clear FUN_00026d3e @0x26fbe. ff982e[cell] is the per-cell learned offset of the catalyst-efficiency monitor FUN_0002b45a (cells chosen via map 0x9896, ratio post/pre-cat activity, DTC 0x41); ff9824 is the byte copy, saved to ff9790 by FUN_000251ce and read out by FUN_00033eaa/33f10. Data 9 x 0x9D = -99/256 (~-0.39 ratio) initial offset. The header (in_x ff8641, in_z ff8640, out ff8642, axes 1/2/3) is never interpreted: no pea/move of 0x98BC, no lookup call, and ff8640..42 have no code refs.",
+   "name": "Catalyst_Monitor_Cell_Adapt_Init",
+   "reviewed": "2026-11-29",
+   "source": "review-2026-11-29",
+   "summary": "Init vector (9 bytes, -99/256 each) for the catalyst-monitor per-cell learned offsets ff9824/ff982e; copied at power-up (c_97C2 = 0) and on fault-memory clear. Never used as a lookup table."
+  },
   "009950": {
    "confidence": "medium",
    "evidence": "FUN_0002c336 (called every tick from FUN_000108c2, which also increments DAT_00ff8254): if (WORD_892c <= 8254 && DAT_00ff8928 < BYTE_8930) ramp up 891c by BYTE_8931; 8928 multiplies injection time in FUN_0001c346 when DAT_00ff8926&1 (SAI on). Data 0,3100,3100,0 over 10..35 degC.",
    "name": "SAI_Enrich_Start_Time",
+   "review_note": "FUN_0002c336: if 892c <= 8254 (time since start) and 8928 < 8930, 891c += 8931; 8928 multiplies ti in FUN_0001c346 when 8926&1 or &0x20. Data 0/3100/3100/0 over 10..35 C.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Coolant-dependent time after start (DAT_00ff8254 ticks) after which the injection correction factor applied during secondary-air operation ramps up toward SAI_Enrich_Max."
   },
@@ -617,6 +802,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002c336: if (WORD_892e <= DAT_00ff8254) 891c -= BYTE_8932 (floor 0); 8928 = 0x80 + 891c/256. Data 0,4100,4100,0.",
    "name": "SAI_Enrich_End_Time",
+   "review_note": "FUN_0002c336: if 892e <= 8254, 891c -= 8932 (floor 0) -> 8928 back to 0x80.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Coolant-dependent time after start after which the SAI injection correction factor ramps back down to 1.0 (0x80)."
   },
@@ -624,6 +811,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002c336: ramp-up stops when 8928 reaches v_BYTE_00ff8930 (then 8928 = 8930); FUN_0001c346: ti = ti*8928>>7 when DAT_00ff8926&1 or &0x20. Data 0,143,143,0.",
    "name": "SAI_Enrich_Max",
+   "review_note": "FUN_0002c336: ramp-up stops at 8930; FUN_0001c346: ti = ti*8928>>7. 143 = +11.7 %.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Coolant-dependent upper limit of the SAI injection correction factor DAT_00ff8928 (128 = 1.0; 143 = +11.7 %)."
   },
@@ -631,6 +820,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002c336: DAT_00ff891c += v_BYTE_00ff8931 (capped 0xff00). Data 255,15,15,255.",
    "name": "SAI_Enrich_Ramp_Up",
+   "review_note": "FUN_0002c336: 891c += 8931 (cap 0xFF00). 255/15/15/255.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Coolant-dependent ramp-up step (1/256 of factor per tick) of the SAI injection correction factor."
   },
@@ -638,6 +829,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002c336: if (v_BYTE_00ff8932 < 891c) 891c -= 8932 else 0. Data 255,26,26,255.",
    "name": "SAI_Enrich_Ramp_Down",
+   "review_note": "FUN_0002c336: 891c -= 8932 after end time. 255/26/26/255.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Coolant-dependent ramp-down step of the SAI injection correction factor after SAI_Enrich_End_Time."
   },
@@ -645,6 +838,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002d936 (diag init) / FUN_0002d96c look it up; FUN_0002d142 (SAI diagnosis, sets DTC 0x33 'Sekundaerluftsystem Plausibilitaet', abort code DAT_00ff8959 = 0xF when !(_DAT_00ff8372 < v_WORD_00ff8956)). 8372 = MAF value after MAF_Correction in FUN_0001cfe8; 8654 = clamped altitude factor from FUN_0002cd68. Axis all 32768, data all 4000.",
    "name": "SAI_Diag_Max_AirMass_Altitude",
+   "review_note": "FUN_0002d936/2d96c look it up; FUN_0002d142 (DTC 0x33) runs only while corrected MAF _8372 < 8956 (4 compares). Axis = altitude factor 8654, flat 4000.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "SAI plausibility-diagnosis enable threshold: max corrected MAF air mass (_DAT_00ff8372) vs altitude-adaptation factor v_WORD_00ff8654 (0x8000 = 1.0); diagnosis runs only while air mass < out (4000 raw, constant)."
   },
@@ -659,6 +854,8 @@
    "confidence": "low",
    "evidence": "FUN_00020a90: DAT_00ff85a7 = required cut fraction in 1/16 (from (1 - req/actual torque)*16, quantised to whole cylinders when cold/low rpm, max 16); if (v_BYTE_00ff8584 <= 85a7 && (ignition-limit flags 8596&4 or &8) && intervention enabled 85c8&0x80) -> 8596|=2, DAT_00ff85a5 = 85a7 (cut active). Data all 0.",
    "name": "Torque_FuelCut_Min_Steps",
+   "review_note": "FUN_00020a90: cut active (8596|=2, 85a5 = 85a7) only if 8584 <= 85a7 and ignition-limit flags; step lookup (FUN_00015b3c). All zero -> no minimum; meaning of 85a7 units (1/16 injections) not independently re-proven.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Coolant-dependent minimum number of injection-suppression steps (1/16 of injections, rounded-up lookup) needed before the torque intervention actually uses injection cut-off; all zero in Q28G."
   },
@@ -673,6 +870,8 @@
    "confidence": "medium",
    "evidence": "FUN_00020f68: if (c_85D4 & 8) iVar1 = Vehicle_Torque_Correction_AC*85cf>>6, times the engagement ramp (85ba>>8 + 0x100)>>8 -> DAT_00ff85b9 (AC loss) when AC on (DAT_00ff85d1&4). Data 64,59,54,52 over 800..4000 rpm.",
    "name": "Torque_Loss_AC_CAN_RPM_Factor",
+   "review_note": "FUN_00020f68: if c_85D4&8, AC loss = Vehicle_Torque_Correction_AC*85cf>>6 * engagement ramp; 64..52 vs 800..4000 rpm.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "RPM-dependent factor (64 = 1.0) applied to the A/C compressor torque received over CAN (v_Vehicle_Torque_Correction_AC) when c_85D4 bit3 is set."
   },
@@ -694,6 +893,8 @@
    "confidence": "medium",
    "evidence": "FUN_00020cc6: if (85c5 < v_BYTE_00ff8589) 8595|=2; if additionally fuel-cut mode (8596&8) and not 8594&0x10 -> 8595|=1 and DAT_00ff85ae = 8589. FUN_000209de: 85a1 = 85a0 - 8589 -> Ignition_Efficiency -> computes the cut fraction (85ac -> 85a7).",
    "name": "Torque_Ignition_Min_FuelCut",
+   "review_note": "FUN_00020cc6: if target ignition 85c5 < 8589 -> 8595|=2 and (fuel-cut mode) 85ae = 8589 clamps ignition in FUN_00017314; FUN_000209de: 85a1 = 85a0-8589 -> Ignition_Efficiency for cut fraction. Range fix: data 10..62 = -15..+24 deg (not -15..+4.5).",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Ignition retard limit used when torque intervention combines ignition retard with injection cut-off (RPM x load; 10..36 = -15..+4.5 deg); the remaining torque reduction below this angle is done by cutting injections."
   },
@@ -715,6 +916,8 @@
    "confidence": "low",
    "evidence": "Looked up in FUN_000211d6 only; ROM search finds the address 0x858D only inside the map struct (no abs.w/abs.l code reference). Neutral data suggests an unused or deactivated torque correction.",
    "name": "Torque_Coolant_Factor_Unused",
+   "review_note": "FUN_000211d6 only; no instruction or ROM table references ff858d (xref scan). All 128 = neutral -> unused.",
+   "reviewed": "2026-11-29",
    "source": "group_4",
    "summary": "Coolant-dependent byte factor (128 = 1.0, all 128 in Q28G) computed in the torque block; output v_BYTE_00ff858d has no reader in the firmware."
   },
@@ -757,6 +960,8 @@
    "confidence": "low",
    "evidence": "FUN_0001f460: DAT_fffa11 = (fffa11&0xC3) | v_BYTE_83b0<<2; FUN_00020472 init 83b0=0x0B. The exact HIP9010-style meaning of the 4 bits is not proven.",
    "name": "Knock_IC_Config_RPM",
+   "review_note": "FUN_000200d8 step lookup -> 83b0; FUN_0001f460: fffa11 = (fffa11&0xC3)|83b0<<2 (SIM port E bits 2-5) each window. 11/2/4 vs RPM, non-monotonic; exact knock-IC field not proven.",
+   "reviewed": "2026-11-29",
    "source": "group_1",
    "summary": "4-bit knock-IC setting vs RPM (step lookup: 11/2/4). Written to SIM port E bits 2..5 (0xFFFA11) on every knock-window event; probably the knock IC's integrator time-constant or filter select."
   },
@@ -766,6 +971,15 @@
    "name": "Knock_Window_Start",
    "source": "group_1",
    "summary": "Knock measurement window start angle vs RPM. The TPU angle is 83a4*0x20+0x1400; the window end is start + length (v_Engine_Ignition_Closed*0x20)."
+  },
+  "009f6e": {
+   "confidence": "high",
+   "correction": true,
+   "evidence": "Its only consumers are knock code. FUN_0001f460: window end DAT_ffffa4 = start(83a4*0x20+0x1400) + v_Engine_Ignition_Closed*0x20; the knock self-test normalises by it (83f4 = RPM*(sig-ref)/83a5). FUN_00020472 inits it to 0x38 together with the other knock params. It is not used in the ignition calculation (FUN_00015f8a/FUN_00017314). Review: FUN_0001f460: ffffa4 = start(83a4*0x20+0x1400) + 83a5*0x20; also normaliser in knock self-test (83f4). Not in ignition sum FUN_00017314. Data 49..68 x0.75 deg = ~37..51 deg CA window.",
+   "name": "Knock_Window_Length",
+   "previous_name": "Ignition_Closed_Throttle",
+   "reviewed": "2026-11-29",
+   "source": "group_1"
   },
   "009f88": {
    "confidence": "high",
@@ -799,6 +1013,8 @@
    "confidence": "medium",
    "evidence": "FUN_0001f74c: bVar7=v_BYTE_83bd; if !(96a4&0x200000)&&!(96a4&0x100000)&&!(96a8&1) bVar7=v_BYTE_83a9. The meaning of the flags is inferred from the IAT substitution in FUN_00015f8a.",
    "name": "Knock_Retard_Max_Sensor_Fault",
+   "review_note": "FUN_0001f74c: retard limit = 83bd if 96a4&0x200000 / 96a4&0x100000 / 96a8&1, else 83a9 (9FDA). 96a4&0x100000|96a8&1 are the MAF-fault flags that select MAF_Limp_Mode in FUN_0001cfe8, so this is the substitute-value (load/IAT fault) limit. 38..22 vs normal 34..21.",
+   "reviewed": "2026-11-29",
    "source": "group_1",
    "summary": "Alternate (larger) maximum knock retard vs RPM. Used when substitute-value/fault flags in 96a4 (0x200000 = IAT substitute, as in FUN_00015f8a, or 0x100000) or 96a8 bit0 are set."
   },
@@ -806,6 +1022,8 @@
    "confidence": "medium",
    "evidence": "FUN_0002034e: bVar6=(byte)83b6-word (=83b7, map 0A28E); if (8498&4)&&RPM>c_917F bVar6=v_BYTE_83b5; enrichment[cyl]=0x80+(bVar6-ign_cyl[8475..8472])*83b6>>6.",
    "name": "Injection_Enrich_Ignition_Threshold_WOT",
+   "review_note": "FUN_0002034e disasm: threshold D5 = ff83b5 (this map) if 8498&4 (WOT) and RPM > c_917F, else ff83b7 (0A28E); enrichment = (thr - ign_cyl)*ff83b6>>6.",
+   "reviewed": "2026-11-29",
    "source": "group_1",
    "summary": "WOT version of the ignition-angle threshold for retard-protection enrichment (vs RPM). Used when the WOT flag is set and RPM > c_917F."
   },
@@ -890,8 +1108,19 @@
    "confidence": "medium",
    "evidence": "FUN_0002034e: uVar2=(thr-ign_cyl)*v_BYTE_83b6(high byte)>>6; 83c4..83c7=min(0x80+uVar2,c_A37A); 83c4..7 are per-cylinder injection factors (x/128) in FUN_0001c346. Enabled only for RPM>c_9E01, no fuel-reinstatement phase, DAT_97ee>c_9DFF<<8 and 83e8==0.",
    "name": "Injection_Enrich_Ignition_Gain",
+   "review_note": "FUN_0002034e: gain ff83b6 (this map, X = mean ignition ff8476, Z = RPM); 83c4..c7 = min(0x80+gain*(thr-ign)>>6, c_A37A); active only if 97ee > c_9DFF<<8 and RPM > c_9E01 (exhaust-temp protection).",
+   "reviewed": "2026-11-29",
    "source": "group_1",
    "summary": "Gain (vs mean ignition angle and RPM) that turns per-cylinder ignition retard below the threshold into fuel enrichment (component/exhaust-temperature protection). It is larger at retarded angles and higher RPM."
+  },
+  "00a28e": {
+   "confidence": "high",
+   "correction": true,
+   "evidence": "FUN_0002034e: when a cylinder's final ignition angle (8472..8475) is below this RPMxLoad value, enrichment = (thr-ign)*gain(0A230)/64 is added to the per-cylinder injection factor 83c4..83c7 (0x80 base). The data (0..62 in 0.75 deg/-22.5 scale) looks like an ignition map. Review: FUN_0002034e disasm: D5 = ff83b7 (this map's out) as threshold vs per-cylinder ignition 8472..8475; enrichment into 83c4..c7.",
+   "name": "Injection_Enrich_Ignition_Threshold",
+   "previous_name": "Fallback_Injection",
+   "reviewed": "2026-11-29",
+   "source": "group_1"
   },
   "00a37c": {
    "confidence": "high",
@@ -939,6 +1168,8 @@
    "confidence": "medium",
    "evidence": "FUN_0001c80a: if DAT_8359==-1 then 84e9 = 84dd+84dc. The meaning of the 8359 condition is not identified.",
    "name": "Decel_Cut_Resume_RPM_Delta",
+   "review_note": "FUN_0001c80a: 84e9 = 84dc + 84dd when ff8359 == 0xFF. ff8359 is the sign of the RPM gradient (FUN_0001a44a: 0xFF when RPM falling, 1 otherwise), so the add-on raises the resume RPM for fast RPM drops. Condition now identified.",
+   "reviewed": "2026-11-29",
    "source": "group_1",
    "summary": "Add-on to the fuel cut-off resume RPM vs RPM drop rate (0..15 x40 rpm). Applied only when DAT_8359==0xFF."
   },
@@ -948,6 +1179,15 @@
    "name": "Decel_Reinstate_Ignition_Retard",
    "source": "group_1",
    "summary": "Retard from idle ignition used as the starting ignition angle when fuel is reinstated after overrun cut-off (vs RPM, 9..27 x0.75 deg)."
+  },
+  "00a468": {
+   "confidence": "high",
+   "correction": true,
+   "evidence": "FUN_0001c80a: used only in `else if ((c_A3B7 < v_Vehicle_Speed) && (v_BYTE_00ff84e3 < v_Engine_Load))` with c_A3B7 = 205 km/h. This sets 84ed|=4 and gives injection factor 84ef = map 0A47A, i.e. a top-speed limiter, not overrun cut-off (that is 0A40E/0A420). Review: FUN_0001c80a: used only in 'c_A3B7(205 km/h) < speed && 84e3 < load' -> 84ed|=4, 84f7|=8, ignition retard step 84f0; data 176..125 vs RPM.",
+   "name": "Fuel_Vmax_Limiter_Load_Threshold",
+   "previous_name": "Fuel_Cut_Deceleration",
+   "reviewed": "2026-11-29",
+   "source": "group_1"
   },
   "00a47a": {
    "confidence": "high",
@@ -1351,6 +1591,13 @@
   }
  },
  "variables": {
+  "ff8374": {
+   "confidence": "high",
+   "evidence": "(_8372 + 8) >> 4 - MAF air-mass flow byte, not TPS voltage.",
+   "name": "MAF_AirFlow_Byte",
+   "previous_name": "Engine_TPS_Voltage_Byte",
+   "source": "review-2026-11-29"
+  },
   "ff8391": {
    "confidence": "medium",
    "evidence": "FUN_0001cf5c (v_BYTE_00ff8390._1_1_); currently named Engine_Lambda2_Correction.",
@@ -1596,19 +1843,32 @@
    "source": "group_4",
    "summary": "Output of 0x8B76."
   },
+  "ff8476": {
+   "confidence": "high",
+   "evidence": "Review 2026-11-29 confirmed: mean advance, not cylinder 1.",
+   "name": "Ignition_Advance_Mean",
+   "previous_name": "Engine_Ignition_Advance_CYL1",
+   "source": "group_3"
+  },
   "ff8478": {
    "confidence": "medium",
-   "evidence": "FUN_000174e2 writes; maps 0x88A0/0x89DA use it as input in FUN_00016452.",
-   "name": "Warmup_ICV_Index",
-   "source": "group_3",
-   "summary": "Warm-up/cat-heating idle-air index, 30 = neutral; lower = more air via ICV maps 89DA (idle) and 88A0 (off-idle)."
+   "evidence": "FUN_00017314: ign = 8489 + 8478 + 8419 - 60 - 84f0 - 840c (30 = neutral, 0.75 deg/bit). Written by warm-up maps 8D6E/8D98.",
+   "factor": 0.75,
+   "name": "Warmup_Ignition_Offset",
+   "off": -22.5,
+   "source": "review-2026-11-29",
+   "summary": "Warm-up / cat-heating ignition offset (30 raw = 0 deg). Also indexes ICV maps 89DA/88A0 to add compensating air.",
+   "unit": "[°]"
   },
   "ff8489": {
    "confidence": "medium",
-   "evidence": "FUN_00017732 / FUN_0001749a.",
-   "name": "Idle_Periodic_Pulse_Index",
-   "source": "group_3",
-   "summary": "Index into ICV map 8B76 during the periodic idle intervention (30 otherwise)."
+   "evidence": "FUN_00017732 sets it from map 8EA6 during the periodic idle pulse, 30 otherwise; summed into ignition in FUN_00017314.",
+   "factor": 0.75,
+   "name": "Idle_Periodic_Ignition_Offset",
+   "off": -22.5,
+   "source": "review-2026-11-29",
+   "summary": "Ignition offset during the periodic idle intervention (30 raw = 0 deg). Also indexes ICV map 8B76.",
+   "unit": "[°]"
   },
   "ff84c1": {
    "confidence": "high",

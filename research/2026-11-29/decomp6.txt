@@ -1,0 +1,20 @@
+-- refs to 0x21e0 --
+-- refs to 0x22e8 --
+-- refs to 0x1e62 --
+-- refs to 0x1f56 --
+-- refs to 0x2d04 --
+  00001e32 UNCONDITIONAL_CALL in fn 0x1e2a
+
+common callers: ['0x1e2a']
+
+// ===== dispatcher 0x1e2a
+
+void FUN_00001e2a(void)
+
+{
+  DAT_00ff8820 = 0xf;
+  FUN_00002d04();
+  return;
+}
+
+

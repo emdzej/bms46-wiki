@@ -31,12 +31,12 @@ features:
     details: Dump a BMS46 over K-line from the command line, or in the browser at nfsx.bimmerz.app.
     link: /tools/nfsx
   - title: TunerPro XDF
-    details: Definitions for full and partial dumps of the 01119700F000 family. Also loads in tunex.
+    details: Definitions for full and partial dumps of the 01119700F000 and EF00 families. Also loads in tunex.
     link: /tuning/xdf
 ---
 
 ::: warning Work in progress
-Much of the calibration is still unidentified. Everything here is tagged **[verified]** or **[inferred]**; treat inferred items as hypotheses. Flashing a modified calibration is at your own risk.
+All 239 maps are named, but many names are inferences from the decompiled program. Everything here is tagged **[verified]** or **[inferred]**; treat inferred items as hypotheses. Flashing a modified calibration is at your own risk.
 :::
 
 ## Built on the work of

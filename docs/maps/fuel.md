@@ -80,9 +80,15 @@ Injector Priming high-time multiplier (reducer) when Manifold is already wet
 | Data | `0x093D2` |
 | Used by | `FUN_1C052` |
 
-### Injection_Idle_Coolant
+### Injection_Timing_Idle_Coolant
 
 Injection target on Idle indexed by Engine_Coolant_Temp, for some reason hard coded on every firmware
+
+::: tip Identified from the decompiled program (confidence: high)
+Same path in FUN_0001c052 (idle branch): injection phase angle, not quantity. Review: FUN_0001c052 idle branch: v_Injection_Target = lookup(93E2) -> clamp -> c_9390 + offset -> FUN_00019f96 TPU angle; never multiplies fuel.
+:::
+
+*Previously named `Injection_Idle_Coolant` (corrected).*
 
 | | |
 |---|---|
@@ -94,9 +100,15 @@ Injection target on Idle indexed by Engine_Coolant_Temp, for some reason hard co
 | Data | `0x093F2` |
 | Used by | `FUN_1C052` |
 
-### Injection_Cold_Enrichment
+### Injection_Timing_Coolant
 
 Injection correction indexed by Engine_Coolant_Temp
+
+::: tip Identified from the decompiled program (confidence: high)
+FUN_0001c052: its value is summed with map 9568 into v_Injection_Target, clamped +-0x2F, added to c_9390 and sent via FUN_00019f96 as TPU angle to injector channels 6-9; it does not scale fuel quantity. Review: FUN_0001c052: 93F8 + 9568 + 0x80 -> 84b8 (+-0x2F) -> 84b4 = c_9390 + 84b8 -> FUN_00019f96 angle for ch 6-9.
+:::
+
+*Previously named `Injection_Cold_Enrichment` (corrected).*
 
 | | |
 |---|---|
@@ -456,13 +468,19 @@ FUN_0002034e: uVar2=(thr-ign_cyl)*v_BYTE_83b6(high byte)>>6; 83c4..83c7=min(0x80
 | Type | Byte 3D, 8 × 8 |
 | Struct (ROM) | `0x0A230` |
 | Struct (32 KB partial) | `0x2220` |
-| Rows (X) | **Engine_Ignition_Advance_CYL1** [°] · x × 0.75 − 22.5 — axis @ `0x0A23E` |
+| Rows (X) | **Ignition_Advance_Mean** [°] · x × 0.75 − 22.5 — axis @ `0x0A23E` |
 | Columns (Z) | **Engine_RPM** [RPM] · x × 40 — axis @ `0x0A246` |
 | Output | **Injection_Enrich_Ignition_Gain** · raw |
 | Data | `0x0A24E` |
 | Used by | `FUN_200D8` |
 
-### Fallback_Injection
+### Injection_Enrich_Ignition_Threshold
+
+::: tip Identified from the decompiled program (confidence: high)
+FUN_0002034e: when a cylinder's final ignition angle (8472..8475) is below this RPMxLoad value, enrichment = (thr-ign)*gain(0A230)/64 is added to the per-cylinder injection factor 83c4..83c7 (0x80 base). The data (0..62 in 0.75 deg/-22.5 scale) looks like an ignition map. Review: FUN_0002034e disasm: D5 = ff83b7 (this map's out) as threshold vs per-cylinder ignition 8472..8475; enrichment into 83c4..c7.
+:::
+
+*Previously named `Fallback_Injection` (corrected).*
 
 | | |
 |---|---|
@@ -487,7 +505,13 @@ FUN_0002034e: uVar2=(thr-ign_cyl)*v_BYTE_83b6(high byte)>>6; 83c4..83c7=min(0x80
 | Data | `0x0A452` |
 | Used by | `FUN_1CD5E` |
 
-### Fuel_Cut_Deceleration
+### Fuel_Vmax_Limiter_Load_Threshold
+
+::: tip Identified from the decompiled program (confidence: high)
+FUN_0001c80a: used only in `else if ((c_A3B7 < v_Vehicle_Speed) && (v_BYTE_00ff84e3 < v_Engine_Load))` with c_A3B7 = 205 km/h. This sets 84ed|=4 and gives injection factor 84ef = map 0A47A, i.e. a top-speed limiter, not overrun cut-off (that is 0A40E/0A420). Review: FUN_0001c80a: used only in 'c_A3B7(205 km/h) < speed && 84e3 < load' -> 84ed|=4, 84f7|=8, ignition retard step 84f0; data 176..125 vs RPM.
+:::
+
+*Previously named `Fuel_Cut_Deceleration` (corrected).*
 
 | | |
 |---|---|
@@ -512,7 +536,7 @@ FUN_0001c80a: speed > c_A3B7 (205 km/h) && load > 84e3 -> 84ed|=4 -> DAT_84ef = 
 | Type | Byte 2D, 2 × 1 |
 | Struct (ROM) | `0x0A47A` |
 | Struct (32 KB partial) | `0x246A` |
-| Input | **Engine_TPS_Voltage_Byte** · raw — axis @ `0x0A484` |
+| Input | **MAF_AirFlow_Byte** · raw — axis @ `0x0A484` |
 | Output | **Fuel_Vmax_Limiter_Injection_Factor** · raw |
 | Data | `0x0A486` |
 | Used by | `FUN_1CD5E` |

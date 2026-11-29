@@ -9,16 +9,15 @@ open your own dump with the [XDF](/tuning/xdf).
 |---|---|
 | [Ignition & knock](/maps/ignition) | 48 |
 | [Injection & fuel](/maps/fuel) | 33 |
-| [Air, load & throttle](/maps/air) | 31 |
+| [Air, load & throttle](/maps/air) | 32 |
 | [Idle control (ICV)](/maps/idle) | 34 |
-| [Lambda control](/maps/lambda) | 16 |
+| [Lambda control](/maps/lambda) | 15 |
 | [DISA / intake](/maps/intake) | 2 |
 | [Cooling fan](/maps/cooling) | 3 |
 | [Emissions (SAI, EVAP)](/maps/emissions) | 11 |
 | [RPM & drivability](/maps/drivability) | 2 |
 | [Sensor linearisation](/maps/sensors) | 3 |
-| [Other named maps](/maps/other) | 55 |
-| [Unidentified maps](/maps/unidentified) | 1 |
+| [Other named maps](/maps/other) | 56 |
 
 ## All maps
 
@@ -115,16 +114,16 @@ open your own dump with the [XDF](/tuning/xdf).
 | `0x08CFA` | `0x0CEA` | [Warmup_Enrich_Idle_Coolant](/maps/other#warmup-enrich-idle-coolant) | Byte 2D | 6×1 | Other named maps |
 | `0x08D10` | `0x0D00` | [Warmup_Enrich_Coolant](/maps/other#warmup-enrich-coolant) | Byte 2D | 6×1 | Other named maps |
 | `0x08D26` | `0x0D16` | [Warmup_Phase1_Duration](/maps/other#warmup-phase1-duration) | Byte 2D | 5×1 | Other named maps |
-| `0x08D3A` | `0x0D2A` | [Warmup_ICV_Idle_Duration](/maps/other#warmup-icv-idle-duration) | Byte 2D | 8×1 | Other named maps |
-| `0x08D54` | `0x0D44` | [Warmup_ICV_PartLoad_Duration](/maps/other#warmup-icv-partload-duration) | Byte 2D | 8×1 | Other named maps |
-| `0x08D6E` | `0x0D5E` | [Warmup_ICV_Idle_Offset](/maps/other#warmup-icv-idle-offset) | Byte 2D | 8×1 | Other named maps |
-| `0x08D88` | `0x0D78` | [Warmup_ICV_Idle_Base](/maps/other#warmup-icv-idle-base) | Byte 2D | 3×1 | Other named maps |
-| `0x08D98` | `0x0D88` | [Warmup_ICV_PartLoad_Offset](/maps/other#warmup-icv-partload-offset) | Byte 2D | 10×1 | Other named maps |
-| `0x08DB6` | `0x0DA6` | [Warmup_ICV_PartLoad_Base](/maps/other#warmup-icv-partload-base) | Byte 2D | 6×1 | Other named maps |
+| `0x08D3A` | `0x0D2A` | [Warmup_Ignition_Offset_Idle_Duration](/maps/other#warmup-ignition-offset-idle-duration) | Byte 2D | 8×1 | Other named maps |
+| `0x08D54` | `0x0D44` | [Warmup_Ignition_Offset_PartLoad_Duration](/maps/other#warmup-ignition-offset-partload-duration) | Byte 2D | 8×1 | Other named maps |
+| `0x08D6E` | `0x0D5E` | [Warmup_Ignition_Offset_Idle](/maps/other#warmup-ignition-offset-idle) | Byte 2D | 8×1 | Other named maps |
+| `0x08D88` | `0x0D78` | [Warmup_Ignition_Offset_Idle_Base](/maps/other#warmup-ignition-offset-idle-base) | Byte 2D | 3×1 | Other named maps |
+| `0x08D98` | `0x0D88` | [Warmup_Ignition_Offset_PartLoad](/maps/other#warmup-ignition-offset-partload) | Byte 2D | 10×1 | Other named maps |
+| `0x08DB6` | `0x0DA6` | [Warmup_Ignition_Offset_PartLoad_Base](/maps/other#warmup-ignition-offset-partload-base) | Byte 2D | 6×1 | Other named maps |
 | `0x08DCC` | `0x0DBC` | [Warmup_Enrich_RPM_Load](/maps/other#warmup-enrich-rpm-load) | Byte 3D | 7×7 | Other named maps |
 | `0x08E1A` | `0x0E0A` | [Warmup_Enrich_RPM_Load_Phase1](/maps/other#warmup-enrich-rpm-load-phase1) | Byte 3D | 7×7 | Other named maps |
-| `0x08E68` | `0x0E58` | [Warmup_ICV_PartLoad_Weight](/maps/other#warmup-icv-partload-weight) | Byte 3D | 6×6 | Other named maps |
-| `0x08EA6` | `0x0E96` | [Idle_Periodic_Pulse_Level](/maps/other#idle-periodic-pulse-level) | Byte 2D | 6×1 | Other named maps |
+| `0x08E68` | `0x0E58` | [Warmup_Ignition_Offset_PartLoad_Weight](/maps/other#warmup-ignition-offset-partload-weight) | Byte 3D | 6×6 | Other named maps |
+| `0x08EA6` | `0x0E96` | [Idle_Periodic_Ignition_Offset](/maps/other#idle-periodic-ignition-offset) | Byte 2D | 6×1 | Other named maps |
 | `0x08EBC` | `0x0EAC` | [Idle_Periodic_Pulse_Interval](/maps/other#idle-periodic-pulse-interval) | Byte 2D | 6×1 | Other named maps |
 | `0x08ED2` | `0x0EC2` | [Idle_Periodic_Pulse_Duration](/maps/other#idle-periodic-pulse-duration) | Byte 2D | 6×1 | Other named maps |
 | `0x08F02` | `0x0EF2` | [Desired_Injection](/maps/fuel#desired-injection) | Byte 3D | 8×8 | Injection & fuel |
@@ -132,7 +131,7 @@ open your own dump with the [XDF](/tuning/xdf).
 | `0x08F94` | `0x0F84` | [MAF_Filter_Normal](/maps/air#maf-filter-normal) | Word 2D | 6×1 | Air, load & throttle |
 | `0x08FB8` | `0x0FA8` | [MAF_Load_Max_RPM](/maps/air#maf-load-max-rpm) | Byte 2D | 6×1 | Air, load & throttle |
 | `0x08FCE` | `0x0FBE` | [MAF_Correction_IAT_Airmass](/maps/air#maf-correction-iat-airmass) | Byte 3D | 3×4 | Air, load & throttle |
-| `0x08FF0` | `0x0FE0` | [Lambda2_Running](/maps/lambda#lambda2-running) | Byte 3D | 6×7 | Lambda control |
+| `0x08FF0` | `0x0FE0` | [MAF_AlphaN_Load](/maps/air#maf-alphan-load) | Byte 3D | 6×7 | Air, load & throttle |
 | `0x09036` | `0x1026` | [MAF_Crank_Load](/maps/air#maf-crank-load) | Byte 2D | 4×1 | Air, load & throttle |
 | `0x09048` | `0x1038` | [MAF_AlphaN_Load_IAT_Correction](/maps/air#maf-alphan-load-iat-correction) | Byte 2D | 3×1 | Air, load & throttle |
 | `0x09058` | `0x1048` | [MAF_Correction](/maps/air#maf-correction) | Byte 3D | 12×12 | Air, load & throttle |
@@ -149,8 +148,8 @@ open your own dump with the [XDF](/tuning/xdf).
 | `0x09394` | `0x1384` | [Injection_DryWall_Priming](/maps/fuel#injection-drywall-priming) | Byte 2D | 4×1 | Injection & fuel |
 | `0x093A6` | `0x1396` | [Injection_WetWall_Priming](/maps/fuel#injection-wetwall-priming) | Byte 2D | 4×1 | Injection & fuel |
 | `0x093B8` | `0x13A8` | [Injection_WOT](/maps/fuel#injection-wot) | Byte 2D | 16×1 | Injection & fuel |
-| `0x093E2` | `0x13D2` | [Injection_Idle_Coolant](/maps/fuel#injection-idle-coolant) | Byte 2D | 6×1 | Injection & fuel |
-| `0x093F8` | `0x13E8` | [Injection_Cold_Enrichment](/maps/fuel#injection-cold-enrichment) | Byte 2D | 6×1 | Injection & fuel |
+| `0x093E2` | `0x13D2` | [Injection_Timing_Idle_Coolant](/maps/fuel#injection-timing-idle-coolant) | Byte 2D | 6×1 | Injection & fuel |
+| `0x093F8` | `0x13E8` | [Injection_Timing_Coolant](/maps/fuel#injection-timing-coolant) | Byte 2D | 6×1 | Injection & fuel |
 | `0x0940E` | `0x13FE` | [Injector_Latency](/maps/fuel#injector-latency) | Byte 2D | 5×1 | Injection & fuel |
 | `0x09422` | `0x1412` | [Injector_Crank_Period](/maps/fuel#injector-crank-period) | Word 2D | 10×1 | Injection & fuel |
 | `0x09454` | `0x1444` | [Injection_Normal](/maps/fuel#injection-normal) | Byte 3D | 16×12 | Injection & fuel |
@@ -177,7 +176,7 @@ open your own dump with the [XDF](/tuning/xdf).
 | `0x09828` | `0x1818` | [Lambda2_Trim_Gain](/maps/lambda#lambda2-trim-gain) | Byte 3D | 10×6 | Lambda control |
 | `0x09882` | `0x1872` | [Lambda_Trans_Delay_Throttle](/maps/lambda#lambda-trans-delay-throttle) | Byte 2D | 5×1 | Lambda control |
 | `0x09896` | `0x1886` | [Catalyst_Monitor_Ratio_Threshold](/maps/other#catalyst-monitor-ratio-threshold) | Byte 3D | 4×4 | Other named maps |
-| `0x098BC` | `0x18AC` | [Unknown_098BC](/maps/unidentified#unknown-098bc) | Byte 3D | 3×3 | Unidentified maps |
+| `0x098BC` | `0x18AC` | [Catalyst_Monitor_Cell_Adapt_Init](/maps/other#catalyst-monitor-cell-adapt-init) | Byte 3D | 3×3 | Other named maps |
 | `0x098DA` | `0x18CA` | [SAI_Pump_Max_RunTime](/maps/emissions#sai-pump-max-runtime) | Word 2D | 8×1 | Emissions (SAI, EVAP) |
 | `0x09904` | `0x18F4` | [SAI_Pump_Min_RunTime](/maps/emissions#sai-pump-min-runtime) | Word 2D | 8×1 | Emissions (SAI, EVAP) |
 | `0x0992E` | `0x191E` | [SAI_Valve_Open_Time](/maps/emissions#sai-valve-open-time) | Word 2D | 4×1 | Emissions (SAI, EVAP) |
@@ -213,7 +212,7 @@ open your own dump with the [XDF](/tuning/xdf).
 | `0x09EB8` | `0x1EA8` | [Knock3](/maps/ignition#knock3) | Byte 3D | 12×4 | Ignition & knock |
 | `0x09F06` | `0x1EF6` | [Knock4](/maps/ignition#knock4) | Byte 3D | 12×4 | Ignition & knock |
 | `0x09F54` | `0x1F44` | [Knock_Window_Start](/maps/ignition#knock-window-start) | Byte 2D | 8×1 | Ignition & knock |
-| `0x09F6E` | `0x1F5E` | [Ignition_Closed_Throttle](/maps/ignition#ignition-closed-throttle) | Byte 2D | 8×1 | Ignition & knock |
+| `0x09F6E` | `0x1F5E` | [Knock_Window_Length](/maps/ignition#knock-window-length) | Byte 2D | 8×1 | Ignition & knock |
 | `0x09F88` | `0x1F78` | [Knock_Retard_Recovery_Count](/maps/ignition#knock-retard-recovery-count) | Byte 2D | 8×1 | Ignition & knock |
 | `0x09FA2` | `0x1F92` | [Knock_Retard_Recovery_Count_Dyn](/maps/ignition#knock-retard-recovery-count-dyn) | Byte 2D | 10×1 | Ignition & knock |
 | `0x09FC0` | `0x1FB0` | [Knock_Retard_Step](/maps/ignition#knock-retard-step) | Byte 2D | 8×1 | Ignition & knock |
@@ -232,7 +231,7 @@ open your own dump with the [XDF](/tuning/xdf).
 | `0x0A16A` | `0x215A` | [Knock_Safety_Retard_Temp_Factor](/maps/ignition#knock-safety-retard-temp-factor) | Byte 3D | 4×6 | Ignition & knock |
 | `0x0A19A` | `0x218A` | [Knock_Safety_Retard_Base](/maps/ignition#knock-safety-retard-base) | Byte 3D | 16×7 | Ignition & knock |
 | `0x0A230` | `0x2220` | [Injection_Enrich_Ignition_Gain](/maps/fuel#injection-enrich-ignition-gain) | Byte 3D | 8×8 | Injection & fuel |
-| `0x0A28E` | `0x227E` | [Fallback_Injection](/maps/fuel#fallback-injection) | Byte 3D | 16×12 | Injection & fuel |
+| `0x0A28E` | `0x227E` | [Injection_Enrich_Ignition_Threshold](/maps/fuel#injection-enrich-ignition-threshold) | Byte 3D | 16×12 | Injection & fuel |
 | `0x0A37C` | `0x236C` | [Knock_Reference_Adapt_Rate_Dyn](/maps/ignition#knock-reference-adapt-rate-dyn) | Byte 2D | 6×1 | Ignition & knock |
 | `0x0A392` | `0x2382` | [Knock_Reference_Adapt_Rate](/maps/ignition#knock-reference-adapt-rate) | Byte 2D | 6×1 | Ignition & knock |
 | `0x0A3BA` | `0x23AA` | [Decel_Reinstate_Fuel_Factor_Dyn](/maps/other#decel-reinstate-fuel-factor-dyn) | Byte 2D | 16×1 | Other named maps |
@@ -242,7 +241,7 @@ open your own dump with the [XDF](/tuning/xdf).
 | `0x0A432` | `0x2422` | [Decel_Cut_Resume_RPM_Delta](/maps/other#decel-cut-resume-rpm-delta) | Byte 2D | 4×1 | Other named maps |
 | `0x0A444` | `0x2434` | [Deceleration_Delay](/maps/fuel#deceleration-delay) | Byte 2D | 4×1 | Injection & fuel |
 | `0x0A456` | `0x2446` | [Decel_Reinstate_Ignition_Retard](/maps/other#decel-reinstate-ignition-retard) | Byte 2D | 4×1 | Other named maps |
-| `0x0A468` | `0x2458` | [Fuel_Cut_Deceleration](/maps/fuel#fuel-cut-deceleration) | Byte 2D | 4×1 | Injection & fuel |
+| `0x0A468` | `0x2458` | [Fuel_Vmax_Limiter_Load_Threshold](/maps/fuel#fuel-vmax-limiter-load-threshold) | Byte 2D | 4×1 | Injection & fuel |
 | `0x0A47A` | `0x246A` | [Fuel_Vmax_Limiter_Injection_Factor](/maps/fuel#fuel-vmax-limiter-injection-factor) | Byte 2D | 2×1 | Injection & fuel |
 | `0x0A4A2` | `0x2492` | [Ignition_Idle_No_ICV](/maps/ignition#ignition-idle-no-icv) | Byte 2D | 8×1 | Ignition & knock |
 | `0x0A4BC` | `0x24AC` | [Ignition_IAT](/maps/ignition#ignition-iat) | Byte 2D | 6×1 | Ignition & knock |

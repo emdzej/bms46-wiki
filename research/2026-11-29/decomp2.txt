@@ -1,0 +1,456 @@
+
+// ===== 0x1ab0 flash drv setup entry=00001ab0
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00001ab0(short param_1)
+
+{
+  code *pcVar1;
+  
+  if (param_1 == 2) {
+    _DAT_00ff8838 = &DAT_00ff8010;
+    pcVar1 = FUN_000017d4;
+  }
+  else {
+    if (param_1 != 9) {
+      return;
+    }
+    DAT_00ff883c = &DAT_00ff8010;
+    pcVar1 = FUN_00001872;
+  }
+  DAT_00ff8836 = 0x9e;
+  FUN_000034ca(&DAT_00ff8010,pcVar1,0xff009e);
+  return;
+}
+
+
+
+// ===== 0x197c flash prog word entry=0000197c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0000197c(undefined1 *param_1,undefined1 *param_2,uint param_3,short *param_4)
+
+{
+  undefined1 *puVar1;
+  int iVar2;
+  short sVar3;
+  uint uVar4;
+  int iVar5;
+  char unaff_D6b;
+  char unaff_D7b;
+  short *psVar6;
+  bool bVar7;
+  bool bVar8;
+  undefined2 local_6;
+  
+  sVar3 = 0;
+  *(undefined1 **)(param_4 + 1) = param_1;
+  bVar7 = ((uint)param_1 & 1) == 0;
+  bVar8 = (param_3 & 1) == 0;
+  if ((bVar7) && (bVar8)) {
+    unaff_D6b = '\x01';
+    unaff_D7b = '\x01';
+    goto LAB_000019ec;
+  }
+  if ((bVar7) || (!bVar8)) {
+    if ((bVar7) && (!bVar8)) {
+      unaff_D6b = '\x01';
+      unaff_D7b = '\0';
+      goto LAB_000019ec;
+    }
+    if ((bVar7) || (bVar8)) goto LAB_000019ec;
+    unaff_D7b = '\x01';
+  }
+  else {
+    unaff_D7b = '\0';
+  }
+  unaff_D6b = '\0';
+  param_1 = param_1 + -1;
+LAB_000019ec:
+  iVar5 = 0;
+  uVar4 = 0;
+  do {
+    if ((param_3 <= uVar4) || (sVar3 != 0)) goto LAB_00001a9a;
+    if ((uVar4 == 0) && (unaff_D6b == '\0')) {
+      local_6 = CONCAT11(*param_1,*param_2);
+LAB_00001a04:
+      uVar4 = uVar4 + 1;
+    }
+    else {
+      if ((uVar4 == param_3 - 1) && (unaff_D7b == '\0')) {
+        if (unaff_D6b == '\0') {
+          local_6 = CONCAT11(param_2[uVar4],param_1[param_3 + 1]);
+        }
+        else {
+          local_6 = CONCAT11(param_2[uVar4],param_1[param_3]);
+        }
+        goto LAB_00001a04;
+      }
+      iVar2 = uVar4 + 1;
+      puVar1 = param_2 + uVar4;
+      uVar4 = uVar4 + 2;
+      local_6 = CONCAT11(*puVar1,param_2[iVar2]);
+    }
+    psVar6 = (short *)(param_1 + iVar5);
+    sVar3 = (*_DAT_00ff8838)(psVar6,local_6);
+    if (sVar3 != 0) {
+      sVar3 = (*_DAT_00ff8838)(psVar6,local_6);
+    }
+    if (sVar3 != 0) {
+      *(short **)(param_4 + 1) = psVar6;
+LAB_00001a9a:
+      *param_4 = sVar3;
+      if (uVar4 < param_3) {
+        param_3 = uVar4;
+      }
+      *(uint *)(param_4 + 3) = param_3;
+      return;
+    }
+    if (*psVar6 != local_6) {
+      *(short **)(param_4 + 1) = psVar6;
+      sVar3 = 1;
+      goto LAB_00001a9a;
+    }
+    iVar5 = iVar5 + 2;
+  } while( true );
+}
+
+
+
+// ===== 0x1972 flash ret? entry=00001972
+
+void FUN_00001972(void)
+
+{
+  undefined2 *unaff_A2;
+  
+  *unaff_A2 = 0xffff;
+  return;
+}
+
+
+
+// ===== 0x19a8 near 197c entry=0000197c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0000197c(undefined1 *param_1,undefined1 *param_2,uint param_3,short *param_4)
+
+{
+  undefined1 *puVar1;
+  int iVar2;
+  short sVar3;
+  uint uVar4;
+  int iVar5;
+  char unaff_D6b;
+  char unaff_D7b;
+  short *psVar6;
+  bool bVar7;
+  bool bVar8;
+  undefined2 local_6;
+  
+  sVar3 = 0;
+  *(undefined1 **)(param_4 + 1) = param_1;
+  bVar7 = ((uint)param_1 & 1) == 0;
+  bVar8 = (param_3 & 1) == 0;
+  if ((bVar7) && (bVar8)) {
+    unaff_D6b = '\x01';
+    unaff_D7b = '\x01';
+    goto LAB_000019ec;
+  }
+  if ((bVar7) || (!bVar8)) {
+    if ((bVar7) && (!bVar8)) {
+      unaff_D6b = '\x01';
+      unaff_D7b = '\0';
+      goto LAB_000019ec;
+    }
+    if ((bVar7) || (bVar8)) goto LAB_000019ec;
+    unaff_D7b = '\x01';
+  }
+  else {
+    unaff_D7b = '\0';
+  }
+  unaff_D6b = '\0';
+  param_1 = param_1 + -1;
+LAB_000019ec:
+  iVar5 = 0;
+  uVar4 = 0;
+  do {
+    if ((param_3 <= uVar4) || (sVar3 != 0)) goto LAB_00001a9a;
+    if ((uVar4 == 0) && (unaff_D6b == '\0')) {
+      local_6 = CONCAT11(*param_1,*param_2);
+LAB_00001a04:
+      uVar4 = uVar4 + 1;
+    }
+    else {
+      if ((uVar4 == param_3 - 1) && (unaff_D7b == '\0')) {
+        if (unaff_D6b == '\0') {
+          local_6 = CONCAT11(param_2[uVar4],param_1[param_3 + 1]);
+        }
+        else {
+          local_6 = CONCAT11(param_2[uVar4],param_1[param_3]);
+        }
+        goto LAB_00001a04;
+      }
+      iVar2 = uVar4 + 1;
+      puVar1 = param_2 + uVar4;
+      uVar4 = uVar4 + 2;
+      local_6 = CONCAT11(*puVar1,param_2[iVar2]);
+    }
+    psVar6 = (short *)(param_1 + iVar5);
+    sVar3 = (*_DAT_00ff8838)(psVar6,local_6);
+    if (sVar3 != 0) {
+      sVar3 = (*_DAT_00ff8838)(psVar6,local_6);
+    }
+    if (sVar3 != 0) {
+      *(short **)(param_4 + 1) = psVar6;
+LAB_00001a9a:
+      *param_4 = sVar3;
+      if (uVar4 < param_3) {
+        param_3 = uVar4;
+      }
+      *(uint *)(param_4 + 3) = param_3;
+      return;
+    }
+    if (*psVar6 != local_6) {
+      *(short **)(param_4 + 1) = psVar6;
+      sVar3 = 1;
+      goto LAB_00001a9a;
+    }
+    iVar5 = iVar5 + 2;
+  } while( true );
+}
+
+
+
+// ===== 0x2974 erase helper entry=00002974
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00002974(void)
+
+{
+  undefined4 *puVar1;
+  char cVar3;
+  int iVar2;
+  undefined *puVar4;
+  undefined4 uVar5;
+  
+  *_DAT_00ff8500 = &DAT_00003fe6;
+  FUN_000034ca(_DAT_00ff8500 + 5,&DAT_00003fe6,0x1a);
+  FUN_000034ca((int)_DAT_00ff8500 + 0x2e,&DAT_0003fd60,0x294);
+  _DAT_00ff8500[1] = &DAT_0003fd60;
+  cVar3 = FUN_000035ee(&DAT_0003fcb0,0,0x36);
+  if (cVar3 == '\0') {
+    uVar5 = 0x1a;
+    puVar4 = &DAT_000144b0;
+    iVar2 = (int)_DAT_00ff8500 + 0x2c2;
+  }
+  else {
+    FUN_000034ca((int)_DAT_00ff8500 + 0x2c2,&DAT_0003fcb0,0xc);
+    FUN_000034ca((int)_DAT_00ff8500 + 0x2ce,&DAT_0003fcd4,7);
+    uVar5 = 7;
+    puVar4 = &DAT_0003fce9;
+    iVar2 = (int)_DAT_00ff8500 + 0x2d5;
+  }
+  FUN_000034ca(iVar2,puVar4,uVar5);
+  _DAT_00ff8500[2] = &DAT_000144b0;
+  puVar1 = _DAT_00ff8500;
+  _DAT_00ff8500[3] = &DAT_0003fd20;
+  FUN_000034ca(puVar1 + 0xb7,puVar1[3],0x34);
+  puVar1 = _DAT_00ff8500;
+  _DAT_00ff8500[4] = &DAT_00003f64;
+  FUN_000034ca(puVar1 + 0xc4,puVar1[4],0xc);
+  return;
+}
+
+
+
+// ===== 0x28d8 ds2 reply entry=000028d8
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_000028d8(char param_1,undefined4 param_2,undefined1 param_3,undefined1 param_4)
+
+{
+  if ((param_1 != -1) && (param_1 != -0x5e)) {
+    if (param_1 != -0x60) {
+      v_BYTE_00ff83aa = 0;
+      *(undefined1 *)(_v_BYTE_00ff83a6 + 2) = 0xa2;
+      return;
+    }
+    *(undefined1 *)(_v_BYTE_00ff83a6 + 2) = 0xa0;
+    *(undefined1 *)(_v_BYTE_00ff83a6 + 8) = param_3;
+    *(undefined1 *)(_v_BYTE_00ff83a6 + 3) = *(undefined1 *)(_DAT_00ff83a2 + 3);
+    *(char *)(_v_BYTE_00ff83a6 + 6) = (char)param_2;
+    *(char *)(_v_BYTE_00ff83a6 + 5) = (char)((uint)param_2 >> 8);
+    *(char *)(_v_BYTE_00ff83a6 + 4) = (char)((uint)param_2 >> 0x10);
+    *(undefined1 *)(_v_BYTE_00ff83a6 + 7) = param_4;
+    v_BYTE_00ff83aa = 6;
+    return;
+  }
+  v_BYTE_00ff83aa = 0;
+  *(char *)(_v_BYTE_00ff83a6 + 2) = param_1;
+  return;
+}
+
+
+
+// ===== 0x20de addr build entry=000020de
+
+uint FUN_000020de(undefined1 param_1,undefined1 param_2,undefined1 param_3)
+
+{
+  undefined4 local_8;
+  
+  local_8 = (uint)CONCAT21(CONCAT11(param_1,param_2),param_3);
+  return local_8;
+}
+
+
+
+// ===== 0x2104 range check entry=00002104
+
+undefined4 FUN_00002104(uint param_1,char param_2,byte param_3,byte *param_4)
+
+{
+  byte bVar1;
+  uint *puVar2;
+  char *pcVar3;
+  
+  bVar1 = 0;
+  pcVar3 = &DAT_000036e0;
+  do {
+    if (param_2 == *pcVar3) break;
+    pcVar3 = pcVar3 + 10;
+    bVar1 = bVar1 + 1;
+  } while (bVar1 < 9);
+  if ((bVar1 < 9) &&
+     ((*(int *)((uint)bVar1 * 10 + 0x36e2) != 0 || (*(int *)((uint)bVar1 * 10 + 0x36e6) != 0)))) {
+    puVar2 = (uint *)((uint)bVar1 * 10 + 0x36e6);
+    if ((*(uint *)((uint)bVar1 * 10 + 0x36e2) <= *puVar2) &&
+       ((*(uint *)((uint)bVar1 * 10 + 0x36e2) <= param_1 &&
+        (param_1 < *(uint *)((uint)bVar1 * 10 + 0x36e6))))) {
+      *param_4 = param_3;
+      if (*puVar2 + 1 < param_1 + *param_4) {
+        *param_4 = ((char)*(undefined4 *)((uint)bVar1 * 10 + 0x36e6) - (char)param_1) + 1;
+      }
+      else {
+        if (*param_4 < 0xfc) {
+          return 0;
+        }
+        *param_4 = 0xfb;
+      }
+      return 1;
+    }
+  }
+  return 0xff;
+}
+
+
+
+==================== WRITERS of ff883c / ff83a2 ====================
+
+-- refs to 0xff883c --
+  00001962 READ from fn FUN_00001956
+  00001b0a WRITE from fn FUN_00001ab0
+  00001b16 READ from fn FUN_00001ab0
+  000245bc WRITE from fn FUN_00024512
+
+-- refs to 0xff83a2 --
+  00000fd8 WRITE from fn FUN_00000fd8
+  00001b68 WRITE from fn FUN_00001b52
+  00002302 READ from fn FUN_000022e8
+  00002332 READ from fn FUN_000022e8
+  00002340 READ from fn FUN_000022e8
+  00002364 READ from fn FUN_000022e8
+  00002370 READ from fn FUN_000022e8
+  000023b0 READ from fn FUN_000022e8
+  000023be READ from fn FUN_000022e8
+  00002924 READ from fn FUN_000028d8
+  0001cef2 READ from fn FUN_0001cecc
+  0001cf32 WRITE from fn FUN_0001cecc
+  0001d03c READ from fn FUN_0001cfe8
+  0001d042 WRITE from fn FUN_0001cfe8
+  00001c52 READ from fn FUN_00001c18
+  00001ca8 READ from fn FUN_00001c18
+  00002ef8 READ from fn FUN_00002d04
+  00002f04 READ from fn FUN_00002d04
+  00002d94 READ from fn FUN_00002d04
+  00002da0 READ from fn FUN_00002d04
+  00002dac READ from fn FUN_00002d04
+  00002db8 READ from fn FUN_00002d04
+  00002e24 READ from fn FUN_00002d04
+  000021ee READ from fn FUN_000021e0
+  0000220c READ from fn FUN_000021e0
+  00002216 READ from fn FUN_000021e0
+  00002238 READ from fn FUN_000021e0
+  0000226e READ from fn FUN_000021e0
+  00001e76 READ from fn FUN_00001e62
+  00001eaa READ from fn FUN_00001e62
+  00001eb4 READ from fn FUN_00001e62
+  00001be2 READ from fn FUN_00001bc6
+  00001bf6 READ from fn FUN_00001bc6
+  00001c02 WRITE from fn FUN_00001bc6
+
+-- refs to 0xff8500 --
+  00002ac8 READ from fn FUN_00002a70
+  00002ad6 READ from fn FUN_00002a70
+  00002bc0 READ from fn FUN_00002a70
+  00002bcc READ from fn FUN_00002a70
+  00002c06 READ from fn FUN_00002a70
+  00002c14 READ from fn FUN_00002a70
+  00025e42 READ from fn FUN_00025ce8
+  0001c3f4 READ from fn FUN_0001c346
+  000024b8 WRITE from fn FUN_000022e8
+  00036260 READ from fn FUN_0003605e
+  000363a2 READ from fn FUN_0003605e
+  0001d4ae WRITE from fn FUN_0001d468
+  0001d88a READ from fn FUN_0001d552
+  0001d8c4 READ from fn FUN_0001d552
+  0000298a READ from fn FUN_00002974
+  0000299c READ from fn FUN_00002974
+  000029b0 READ from fn FUN_00002974
+  000029ba READ from fn FUN_00002974
+  000029e4 READ from fn FUN_00002974
+  00002a2c READ from fn FUN_00002974
+  00002a36 READ from fn FUN_00002974
+  00002a4e READ from fn FUN_00002974
+  000029f4 READ from fn FUN_00002974
+  00002a08 READ from fn FUN_00002974
+  00002a20 READ from fn FUN_00002974
+  0001dc58 WRITE from fn FUN_0001d9ce
+  0001dd0e READ from fn FUN_0001d9ce
+  0001dd60 READ from fn FUN_0001d9ce
+  0001dcb6 WRITE from fn FUN_0001d9ce
+  0001dcfe WRITE from fn FUN_0001d9ce
+  0001dd22 WRITE from fn FUN_0001d9ce
+
+==================== SCI / QSM / BAUD refs (boot) ====================
+000012c2: move.w #0x4001,(0x00fffc00).l            -> 00fffc00 [QSM/SCI 0xFFFC00-1F]
+000012ca: move.b #0x24,(0x00fffc04).l              -> 00fffc04 [QSM/SCI 0xFFFC00-1F]
+000012d2: move.b #0x42,(0x00fffc05).l              -> 00fffc05 [QSM/SCI 0xFFFC00-1F]
+000012da: move.b #0x1b,(0x00fffc16).l              -> 00fffc16 [QSM/SCI 0xFFFC00-1F]
+000012e2: move.b #-0x6f,(0x00fffc15).l             -> 00fffc15 [QSM/SCI 0xFFFC00-1F]
+000012ea: move.b #-0x62,(0x00fffc17).l             -> 00fffc17 [QSM/SCI 0xFFFC00-1F]
+00001400: ori.w #0x88,(0x00fffc0a).l               -> 00fffc0a [QSM/SCI 0xFFFC00-1F]
+00001422: move.w (0x00fffc0c).l,D3w                -> 00fffc0c [QSM/SCI 0xFFFC00-1F]
+00001434: move.w (0x00fffc0a).l,D0w                -> 00fffc0a [QSM/SCI 0xFFFC00-1F]
+00001450: move.w #0x688,(0x00fffc0a).l             -> 00fffc0a [QSM/SCI 0xFFFC00-1F]
+0000148e: move.w #0x648,(0x00fffc0a).l             -> 00fffc0a [QSM/SCI 0xFFFC00-1F]
+000014b2: move.w D0w,(0x00fffc0e).l                -> 00fffc0e [QSM/SCI 0xFFFC00-1F]
+000014c6: move.w (0x00fffc0e).l,D4w                -> 00fffc0e [QSM/SCI 0xFFFC00-1F]
+00001798: move.w #0x624,(0x00fffc0a).l             -> 00fffc0a [QSM/SCI 0xFFFC00-1F]
+000017c0: move.w (0x00ff839c).l,(0x00fffc08).l     -> 00fffc08 [QSM/SCI 0xFFFC00-1F]
+000017ca: move.w #0x624,(0x00fffc0a).l             -> 00fffc0a [QSM/SCI 0xFFFC00-1F]
+00001962: movea.l (0x00ff883c).l,A0                -> 00ff883c [DAT ff883c]
+00001b0a: move.l D0,(0x00ff883c).l                 -> 00ff883c [DAT ff883c]
+00001b16: move.l (0x00ff883c).l,-(SP)              -> 00ff883c [DAT ff883c]
+00001e7e: move.b (0x0,A4,D2w*0x1),D0b              -> 00003f20 [baudtab 0x3F20]
+00001e86: move.b (0x1,A4,D2w*0x1),D0b              -> 00003f21 [baudtab 0x3F20]
+00001e90: move.b (0x2,A4,D2w*0x1),D0b              -> 00003f22 [baudtab 0x3F20]
+00001ed2: move.w (0x0,A0,D1w*0x2),(0x00ff839c).l   -> 00003f36 [baudtab 0x3F20]
+000033f8: move.w #0x34,(0x00fffc08).l              -> 00fffc08 [QSM/SCI 0xFFFC00-1F]
+00003400: move.w #0x60c,(0x00fffc0a).l             -> 00fffc0a [QSM/SCI 0xFFFC00-1F]

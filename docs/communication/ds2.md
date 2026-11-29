@@ -25,6 +25,8 @@ The BMS46 speaks BMW **DS2** on the K-line: 9600 baud, 8 data bits, even parity,
 | Request | Purpose |
 |---|---|
 | `12 04 00` | IDENT |
+| `12 xx 07 <seg> AA AA AA NN …` | **Program / erase / status**: boot mode, after unlock only. See [Flashing](/communication/flashing) |
+| `12 xx 91 RR RR RR PP` | **Baud-rate change** (boot dispatcher): 24-bit rate 9600…125000. See [Flashing](/communication/flashing#baud-rates-0x91) |
 | `12 04 0A` | Coding checksum (`STATUS_CODIER_CHECKSUMME`) |
 | `12 04 0D` | **System addresses** (`SYSTEM_ADRESSEN_LESEN`, see below) |
 | `12 08 90 42 4D 57 NN` | **Security access** (`SEED_KEY`): `0x90 "BMW" <nonce>`, same opcode family as MS42/MS43/GS20 |

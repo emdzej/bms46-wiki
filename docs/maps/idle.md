@@ -85,7 +85,7 @@ FUN_00016452: bVar15 = v_BYTE_00ff8434 only if DAT_00ff847c & 0x40 (set by FUN_0
 | Type | Byte 2D, 6 × 1 |
 | Struct (ROM) | `0x088A0` |
 | Struct (32 KB partial) | `0x0890` |
-| Input | **Warmup_ICV_Index** · raw — axis @ `0x088AA` |
+| Input | **Warmup_Ignition_Offset** [°] · x × 0.75 − 22.5 — axis @ `0x088AA` |
 | Output | **ICV_CatHeat_Min_Duty** · raw |
 | Data | `0x088B0` |
 | Used by | `FUN_1636A` |
@@ -253,7 +253,7 @@ FUN_00016452: if (DAT_00ff847c&0x40) && (DAT_00ff8498&1 idle) uVar9 = v_BYTE_00f
 | Type | Byte 2D, 8 × 1 |
 | Struct (ROM) | `0x089DA` |
 | Struct (32 KB partial) | `0x09CA` |
-| Input | **Warmup_ICV_Index** · raw — axis @ `0x089E4` |
+| Input | **Warmup_Ignition_Offset** [°] · x × 0.75 − 22.5 — axis @ `0x089E4` |
 | Output | **ICV_CatHeat_Retard_Duty** · raw |
 | Data | `0x089EC` |
 | Used by | `FUN_1636A` |
@@ -451,7 +451,7 @@ FUN_00016452: if (DAT_00ff8488&0x80) && idle: uVar9 = v_BYTE_00ff846e + uVar9. 8
 | Type | Byte 2D, 6 × 1 |
 | Struct (ROM) | `0x08B76` |
 | Struct (32 KB partial) | `0x0B66` |
-| Input | **Idle_Periodic_Pulse_Index** · raw — axis @ `0x08B80` |
+| Input | **Idle_Periodic_Ignition_Offset** [°] · x × 0.75 − 22.5 — axis @ `0x08B80` |
 | Output | **ICV_IdlePulse_Ignition_Duty** · raw |
 | Data | `0x08B86` |
 | Used by | `FUN_1636A` |

@@ -31,7 +31,7 @@ export default defineConfig({
         { text: 'Variants', link: '/layout/variants' },
       ] },
       { text: 'Maps', collapsed: false, items: [{ text: 'Catalogue', link: '/maps/' }, ...mapsSidebar, { text: 'RAM variables', link: '/variables' }] },
-      { text: 'Communication', items: [{ text: 'DS2 protocol', link: '/communication/ds2' }, { text: 'Fault codes', link: '/communication/fault-codes' }] },
+      { text: 'Communication', items: [{ text: 'DS2 protocol', link: '/communication/ds2' }, { text: 'Fault codes', link: '/communication/fault-codes' }, { text: 'Flashing (write path)', link: '/communication/flashing' }] },
       { text: 'Tools & tuning', items: [
         { text: 'Reading with nfsx', link: '/tools/nfsx' },
         { text: 'TunerPro XDF', link: '/tuning/xdf' },

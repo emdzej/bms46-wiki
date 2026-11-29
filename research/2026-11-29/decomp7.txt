@@ -1,0 +1,106 @@
+
+// ===== 0xfc0 stage entry=00000fc0
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_00000fc0(void)
+
+{
+  DAT_00ff836a = 0;
+  DAT_00ff836c = 0;
+  _DAT_00ff8370 = 0;
+  return 0;
+}
+
+
+
+// ===== 0x102a stage entry=0000102a
+
+undefined4 FUN_0000102a(void)
+
+{
+  DAT_00ff8375 = 0;
+  v_Engine_TPS_Voltage_Byte = 0;
+  v_WORD_00ff838a = 0x19;
+  FUN_00000848(0x5b4);
+  return 0;
+}
+
+
+
+// ===== 0xdd2 stage entry=00000dd2
+
+undefined4 FUN_00000dd2(void)
+
+{
+  DAT_00ff810c = 0x12;
+  DAT_00ff8110 = 0;
+  DAT_00ff8362 = &DAT_00ff810c;
+  DAT_00ff8000 = 0x12;
+  DAT_00ff8100 = 0;
+  DAT_00ff8366 = 0xff8000;
+  DAT_00ff8361 = 0;
+  return 0;
+}
+
+
+
+// ===== 0x12a8 stage dispatch entry=000012a8
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_000012a8(void)
+
+{
+  Ram00fffc00 = 0x4001;
+  DAT_00fffc04 = 0x24;
+  DAT_00fffc05 = 0x42;
+  DAT_00fffc16 = 0x1b;
+  DAT_00fffc15 = 0x91;
+  DAT_00fffc17 = 0x9e;
+  if ((v_Engine_Knock3 & 1) == 0) {
+    v_MAF_Limp_Mode = 2;
+    _v_BYTE_00ff8396 = (undefined *)0x0;
+    FUN_00001398(&DAT_00ff811c);
+    DAT_00ff839a = 0;
+  }
+  else {
+    v_MAF_Limp_Mode = 2;
+    _v_BYTE_00ff8396 = &DAT_00ff811c;
+    DAT_00ff8224 = (ushort)DAT_00ff811d;
+    DAT_00ff8226 = 0;
+    FUN_00001660(2);
+  }
+  DAT_00ff8228 = 2;
+  FUN_000013b8();
+  DAT_00ff839e = 0;
+  v_MAF_Filter_Normal = 0;
+  v_MAF_Filter_Idle._0_1_ = 2;
+  v_BYTE_00ff8390 = 0;
+  FUN_00000638(0x5e6);
+  DAT_00ff839c = 0x34;
+  FUN_000017b4();
+  return 0;
+}
+
+
+
+--- raw disasm 0x12a8..0x1e2a region (find switch) ---
+00001308: move.l A4,(A2)
+00001326: jsr 0x00001660.l
+0000133c: move.l A4,-(SP)
+00001350: jsr 0x000013b8.l
+0000136c: move.l #0x5e6,(-0x4,A6)
+00001374: move.l (-0x4,A6),-(SP)
+00001378: jsr 0x00000638.l
+00001386: jsr 0x000017b4.l
+0000139e: move.l (0x4,SP),(A1)
+000013da: cmpi.b #0x2,(0x2,A0)
+000013ee: move.l (0x4,SP),(0x4,A0)
+00001428: cmpi.b #0x1,(0x00ff838e).l
+00001466: cmp.w (0x00ff838c).l,D0w
+00001474: jsr 0x0000177e.l
+000014cc: cmpi.b #0x1,(0x00ff8394).l
+000014e2: move.l (0x00ff82d4).l,D2
+000014f6: move.l (0x104,A0),D0
+00001500: cmp.l D0,D2

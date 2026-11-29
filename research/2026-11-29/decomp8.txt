@@ -1,0 +1,132 @@
+== refs to baud staging (0xff839b apply flag, 0xff839c divisor) ==
+-- 0xff839b --
+  000017ba WRITE fn 0x17b4
+  00001780 READ fn 0x177e
+  00001ee2 WRITE fn 0x1e62
+-- 0xff839c --
+  0000137e WRITE fn 0x12a8
+  000017c0 READ fn 0x17b4
+  00001ed2 WRITE fn 0x1e62
+  0001cf1e READ fn 0x1cecc
+  0001cf22 READ fn 0x1cecc
+  0001cf26 WRITE fn 0x1cecc
+  0001cf54 WRITE fn 0x1cecc
+
+// ===== 0x1790 baud apply (near 17c0) entry=0000177e
+
+uint FUN_0000177e(void)
+
+{
+  uint uVar1;
+  
+  if (DAT_00ff839b == 0) {
+    DAT_00fffc0a = 0x624;
+    return (uint)DAT_00ff839f;
+  }
+  if (DAT_00ff839b != 1) {
+    return (uint)DAT_00ff839b;
+  }
+  uVar1 = FUN_000017b4();
+  return uVar1;
+}
+
+
+
+// ===== 0x1ce2 IDENT 0x00 entry=00001ce2
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00001ce2(void)
+
+{
+  byte bVar1;
+  int iVar2;
+  undefined1 *puVar3;
+  
+  *(undefined1 *)(_v_BYTE_00ff83a6 + 2) = 0xa0;
+  bVar1 = 0;
+  iVar2 = 0;
+  puVar3 = &DAT_0003fcd4;
+  do {
+    *(undefined1 *)(_v_BYTE_00ff83a6 + iVar2 + 3) = *puVar3;
+    bVar1 = bVar1 + 1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 1;
+  } while (bVar1 < 7);
+  bVar1 = 0;
+  iVar2 = 7;
+  puVar3 = &DAT_0000373e;
+  do {
+    *(undefined1 *)(_v_BYTE_00ff83a6 + iVar2 + 3) = *puVar3;
+    bVar1 = bVar1 + 1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 1;
+  } while (bVar1 < 2);
+  bVar1 = 0;
+  iVar2 = 9;
+  puVar3 = &DAT_00003740;
+  do {
+    *(undefined1 *)(_v_BYTE_00ff83a6 + iVar2 + 3) = *puVar3;
+    bVar1 = bVar1 + 1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 1;
+  } while (bVar1 < 2);
+  bVar1 = 0;
+  iVar2 = 0xb;
+  puVar3 = &DAT_00003742;
+  do {
+    *(undefined1 *)(_v_BYTE_00ff83a6 + iVar2 + 3) = *puVar3;
+    bVar1 = bVar1 + 1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 1;
+  } while (bVar1 < 2);
+  bVar1 = 0;
+  iVar2 = 0xd;
+  puVar3 = &DAT_00003744;
+  do {
+    *(undefined1 *)(_v_BYTE_00ff83a6 + iVar2 + 3) = *puVar3;
+    bVar1 = bVar1 + 1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 1;
+  } while (bVar1 < 2);
+  bVar1 = 0;
+  iVar2 = 0xf;
+  puVar3 = &DAT_0003fd20;
+  do {
+    *(undefined1 *)(_v_BYTE_00ff83a6 + iVar2 + 3) = *puVar3;
+    bVar1 = bVar1 + 1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 1;
+  } while (bVar1 < 4);
+  bVar1 = 0;
+  iVar2 = 0x13;
+  puVar3 = &DAT_00003746;
+  do {
+    *(undefined1 *)(_v_BYTE_00ff83a6 + iVar2 + 3) = *puVar3;
+    bVar1 = bVar1 + 1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 1;
+  } while (bVar1 < 10);
+  bVar1 = 0;
+  iVar2 = 0x1d;
+  puVar3 = &DAT_0003fcb8;
+  do {
+    *(undefined1 *)(_v_BYTE_00ff83a6 + iVar2 + 3) = *puVar3;
+    bVar1 = bVar1 + 1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 1;
+  } while (bVar1 < 4);
+  bVar1 = 0;
+  iVar2 = 0x21;
+  puVar3 = &DAT_0003fd45;
+  do {
+    *(undefined1 *)(_v_BYTE_00ff83a6 + iVar2 + 3) = *puVar3;
+    bVar1 = bVar1 + 1;
+    iVar2 = iVar2 + 1;
+    puVar3 = puVar3 + 1;
+  } while (bVar1 < 9);
+  v_BYTE_00ff83aa = 0x2a;
+  return;
+}
+
+

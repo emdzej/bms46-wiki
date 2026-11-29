@@ -60,6 +60,9 @@ def var(ptr):
     if extra and extra.get("name"):
         v["name"] = extra["name"]
         v["identified"] = extra
+        for f in ("factor", "off", "unit"):
+            if f in extra:
+                v[f] = extra[f]
     v["addr"] = key
     return v
 
@@ -135,6 +138,9 @@ def map_section(x):
         conf = x["extra"].get("confidence", "")
         lines += ["::: tip Identified from the decompiled program%s" % (" (confidence: %s)" % conf if conf else ""),
                   x["extra"].get("evidence", ""), ":::", ""]
+        if x["extra"].get("previous_name"):
+            lines += ["*Previously named `%s`%s.*" % (x["extra"]["previous_name"],
+                      " (corrected)" if x["extra"].get("correction") else ""), ""]
     rows = [
         ("Type", "%s %s, %d × %d" % (e["datatype"], e["dim"], lay["nx"], lay["nz"])),
         ("Struct (ROM)", "`0x%05X`" % a),

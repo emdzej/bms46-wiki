@@ -71,12 +71,13 @@ definitions (with licence) are vendored under `data/`.
 
 ## Open questions
 
-- **Write path.** The erase/program DS2 sequence, the security access
-  and the flash-driver location are all unknown. The boot code has
-  programming routines (`0x1910` writes 2 bytes at `0x8002` in the
-  marker logic), which is the place to start.
-- **127 unnamed maps / 134 unnamed variables.** They're exposed raw in
-  the XDF under "Unidentified".
+- **Write path: mostly solved statically (2026-11-29).** See
+  [Flashing](/communication/flashing): boot DS2 table `0x36B6`, AMD/JEDEC
+  flash driver copied to RAM, seed/key fold, and the `0x91` baud change.
+  Still open: bench-verify the key algorithm and the `0x07` sub-mode
+  sequence.
+- **Unnamed variables.** All 239 maps are now named. Some RAM
+  variables, mostly intermediate values, are still raw.
 - **Scalars between maps** (65 gaps, 1947 bytes, e.g. `0x85B0–0x85ED`,
   edited by a tuner) and the 1153-byte block at `0xA9E1`. Rev limiter
   and speed limiter are probably there. `notes.c` mentions "Engine_RPM
@@ -88,7 +89,30 @@ definitions (with licence) are vendored under `data/`.
 - **Boot area readability.** Why do half the dumps return `FF` for
   `0x0000–0x7FFF`: dump-tool range, or a DS2 read restriction (the
   read handler has a range check, `check_in_range` in `notes.c`)?
-- **`EF00` family.** Needs its own map table.
+- **`EF00` family: mapped (2026-11-29).** See [Variants](/layout/variants#the-ef00-family).
+  Only one EF00 calibration has been checked.
+
+## Second-pass review (2026-11-29)
+
+All medium- and low-confidence names were re-checked in an independent
+Ghidra project:
+
+- **Confirmed:** 48 of 56 names.
+- **Renamed:** 8, all in one group. RAM byte `ff8478` is an **ignition
+  offset** (`FUN_00017314`: `ign = 8489 + 8478 + 8419 − 60 − …`, 30 =
+  neutral, 0.75°/bit), not an idle-air index. The warm-up maps
+  `0x8D3A–0x8E68` and `0x8EA6` are therefore cold-start ignition retard
+  maps (catalyst heating); the ICV maps only add air to compensate.
+- **Corrections:** all 12 earlier corrections to Bartek names were
+  confirmed and are now applied. Each page shows *Previously named …*.
+- **`0x98BC` is not dead.** `movea.l #0x98D0,A1` at `0x2ACB2` points at its
+  **data** area, not the struct start, which is why reference scans missed
+  it. The routine copies the 9 bytes into the catalyst monitor's per-cell
+  learned offsets at power-up and on fault-memory clear. It is now named
+  `Catalyst_Monitor_Cell_Adapt_Init`.
+- **Open:** the throttle×RPM load model (`0x8FF0`/`0x9048`) is computed,
+  but nothing in Q28G reads its output. `ICV_Correction_No_AC` is used
+  only with A/C on, so it is probably misnamed.
 
 ## Reproducing
 

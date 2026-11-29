@@ -24,12 +24,12 @@ Scaling: `physical = raw × factor + offset`.
 | `0xFF8334` | Engine_RPM | byte | x × 40 | RPM | input of Baro_Correction_Throttle_Max; input of Baro_Correction_Throttle_Min; input of Catalyst_Monitor_Ratio_Threshold; input of DISA_Disable; input of DISA_Enable; input of Decel_Cut_Load_Threshold; input of Decel_Reinstate_Ignition_Retard; input of Desired_Injection; input of Dwell_Angle; input o |
 | `0xFF8336` | Engine_RPM_Word | word | x × 0.15625 | RPM | input of MAF_Filter_Idle; input of MAF_Filter_Normal |
 | `0xFF8358` | Engine_RPM_Delta | byte | x × 40 | RPM | input of Decel_Cut_Resume_RPM_Delta; input of ICV_Base_DGain_Falling; input of ICV_Base_DGain_Rising |
-| `0xFF8374` | Engine_TPS_Voltage_Byte | byte | raw |  | input of Fuel_Vmax_Limiter_Injection_Factor; input of Lambda2_Trim_Step; input of Lambda_Trans_Delay_Throttle; input of TPS_Temp_Gain |
+| `0xFF8374` | MAF_AirFlow_Byte | byte | raw |  | input of Fuel_Vmax_Limiter_Injection_Factor; input of Lambda2_Trim_Step; input of Lambda_Trans_Delay_Throttle; input of TPS_Temp_Gain |
 | `0xFF8378` | `BYTE_00ff8378` | byte | raw |  | input of MAF_Correction_IAT_Airmass |
-| `0xFF8379` | Engine_Lambda2_Target | byte | raw |  | output of Lambda2_Running |
-| `0xFF837C` | Engine_Load | byte | x × 0.715 | kg/h | input of Catalyst_Monitor_Ratio_Threshold; input of Desired_Injection; input of EVAP_Purge_Duty_Max; input of Fallback_Injection; input of Ignition_Idle; input of Ignition_Knock_Prevention; input of Ignition_Normal; input of Ignition_Normal_Coolant; input of Ignition_Normal_IAT; input of Ignition_WO |
+| `0xFF8379` | Engine_Lambda2_Target | byte | raw |  | output of MAF_AlphaN_Load |
+| `0xFF837C` | Engine_Load | byte | x × 0.715 | kg/h | input of Catalyst_Monitor_Ratio_Threshold; input of Desired_Injection; input of EVAP_Purge_Duty_Max; input of Ignition_Idle; input of Ignition_Knock_Prevention; input of Ignition_Normal; input of Ignition_Normal_Coolant; input of Ignition_Normal_IAT; input of Ignition_WOT; input of Ignition_WOT_Cool |
 | `0xFF8388` | Engine_Airflow | byte | raw |  | input of MAF_Correction |
-| `0xFF8389` | Dummy_Result | byte | raw | * | output of Baro_Correction_Throttle_Max; output of Baro_Correction_Throttle_Min; output of Crank_End_RPM_Threshold; output of ICV_Base_DGain_Falling; output of ICV_Base_DGain_Rising; output of ICV_Crank_HoldOff_Time; output of Idle_Periodic_Pulse_Duration; output of Idle_Periodic_Pulse_Interval; outp |
+| `0xFF8389` | Dummy_Result | byte | raw | * | output of Baro_Correction_Throttle_Max; output of Baro_Correction_Throttle_Min; output of Crank_End_RPM_Threshold; output of ICV_Base_DGain_Falling; output of ICV_Base_DGain_Rising; output of ICV_Crank_HoldOff_Time; output of Idle_Periodic_Ignition_Offset; output of Idle_Periodic_Pulse_Duration; out |
 | `0xFF838A` | `WORD_00ff838a` | word | raw |  | output of ICV_Base_IGain_StepDown; output of ICV_Base_IGain_StepUp; output of ICV_Base_PGain; output of ICV_Correction_AFR |
 | `0xFF838C` | MAF_Filter_Normal | word | raw |  | output of MAF_Filter_Normal |
 | `0xFF838E` | MAF_Filter_Idle | word | raw |  | output of MAF_Filter_Idle |
@@ -41,7 +41,7 @@ Scaling: `physical = raw × factor + offset`.
 | `0xFF8395` | Engine_Crank_Load | byte | raw |  | output of MAF_Crank_Load |
 | `0xFF8396` | MAF_Load_Max | byte | raw |  | output of MAF_Load_Max_RPM |
 | `0xFF83A4` | Knock_Window_Start | byte | raw |  | output of Knock_Window_Start |
-| `0xFF83A5` | Engine_Ignition_Closed | byte | x × 0.75 − 22.5 | ° | output of Ignition_Closed_Throttle |
+| `0xFF83A5` | Engine_Ignition_Closed | byte | x × 0.75 − 22.5 | ° | output of Knock_Window_Length |
 | `0xFF83A6` | Knock_Retard_Recovery_Count | byte | raw |  | output of Knock_Retard_Recovery_Count |
 | `0xFF83A7` | Knock_Retard_Recovery_Count_Dyn | byte | raw |  | output of Knock_Retard_Recovery_Count_Dyn |
 | `0xFF83A8` | Knock_Retard_Step | byte | raw |  | output of Knock_Retard_Step |
@@ -58,7 +58,7 @@ Scaling: `physical = raw × factor + offset`.
 | `0xFF83B4` | Knock_Adapt_Load_Breakpoint2 | byte | raw |  | output of Knock_Adapt_Load_Breakpoint2 |
 | `0xFF83B5` | Injection_Enrich_Ignition_Threshold_WOT | byte | raw |  | output of Injection_Enrich_Ignition_Threshold_WOT |
 | `0xFF83B6` | Injection_Enrich_Ignition_Gain | byte | raw |  | output of Injection_Enrich_Ignition_Gain |
-| `0xFF83B7` | Injection_Enrich_Ignition_Threshold | byte | raw |  | output of Fallback_Injection |
+| `0xFF83B7` | Injection_Enrich_Ignition_Threshold | byte | raw |  | output of Injection_Enrich_Ignition_Threshold |
 | `0xFF83B8` | Knock_Sensor_Diag_Noise_Max | byte | raw |  | output of Knock_Sensor_Diag_Noise_Max |
 | `0xFF83B9` | Knock_Sensor_Diag_Signal_Min | byte | raw |  | output of Knock_Sensor_Diag_Signal_Min |
 | `0xFF83BA` | Knock_Noise_Level_Band1 | byte | raw |  | output of Knock_Noise_Level_Band1 |
@@ -114,21 +114,21 @@ Scaling: `physical = raw × factor + offset`.
 | `0xFF846C` | ICV_Added_Min_Duty | byte | raw |  | input of ICV_IdlePulse_Duty_Ramp; output of ICV_Added_Min_Duty |
 | `0xFF846D` | ICV_IdlePulse_Duty_Ramp | byte | raw |  | output of ICV_IdlePulse_Duty_Ramp |
 | `0xFF846E` | ICV_IdlePulse_Ignition_Duty | byte | raw |  | output of ICV_IdlePulse_Ignition_Duty |
-| `0xFF8476` | Engine_Ignition_Advance_CYL1 | byte | x × 0.75 − 22.5 | ° | input of Injection_Enrich_Ignition_Gain |
-| `0xFF8478` | Warmup_ICV_Index | byte | raw |  | input of ICV_CatHeat_Min_Duty; input of ICV_CatHeat_Retard_Duty |
+| `0xFF8476` | Ignition_Advance_Mean | byte | x × 0.75 − 22.5 | ° | input of Injection_Enrich_Ignition_Gain |
+| `0xFF8478` | Warmup_Ignition_Offset | byte | x × 0.75 − 22.5 | ° | input of ICV_CatHeat_Min_Duty; input of ICV_CatHeat_Retard_Duty |
 | `0xFF847D` | `BYTE_00ff847d` | byte | raw |  | output of Warmup_Phase1_Duration |
-| `0xFF847E` | `BYTE_00ff847e` | byte | raw |  | output of Warmup_ICV_Idle_Duration |
-| `0xFF847F` | `BYTE_00ff847f` | byte | raw |  | output of Warmup_ICV_PartLoad_Duration |
-| `0xFF8480` | `BYTE_00ff8480` | byte | raw |  | output of Warmup_ICV_PartLoad_Weight |
-| `0xFF8481` | `BYTE_00ff8481` | byte | raw |  | output of Warmup_ICV_PartLoad_Offset |
+| `0xFF847E` | `BYTE_00ff847e` | byte | raw |  | output of Warmup_Ignition_Offset_Idle_Duration |
+| `0xFF847F` | `BYTE_00ff847f` | byte | raw |  | output of Warmup_Ignition_Offset_PartLoad_Duration |
+| `0xFF8480` | `BYTE_00ff8480` | byte | raw |  | output of Warmup_Ignition_Offset_PartLoad_Weight |
+| `0xFF8481` | `BYTE_00ff8481` | byte | raw |  | output of Warmup_Ignition_Offset_PartLoad |
 | `0xFF8482` | `BYTE_00ff8482` | byte | raw |  | output of Warmup_Enrich_RPM_Load |
 | `0xFF8483` | `BYTE_00ff8483` | byte | raw |  | output of Warmup_Enrich_Idle_Load |
 | `0xFF8484` | `BYTE_00ff8484` | byte | raw |  | output of Warmup_Enrich_Coolant |
 | `0xFF8485` | `BYTE_00ff8485` | byte | raw |  | output of Warmup_Enrich_Idle_Coolant |
 | `0xFF8486` | `BYTE_00ff8486` | byte | raw |  | output of Warmup_Enrich_RPM_Load_Phase1 |
 | `0xFF8487` | `BYTE_00ff8487` | byte | raw |  | output of Warmup_Enrich_Coolant_Phase1 |
-| `0xFF8489` | Idle_Periodic_Pulse_Index | byte | raw |  | input of ICV_IdlePulse_Ignition_Duty |
-| `0xFF848E` | Engine_Throttle_Angle | byte | x × 0.391 | ° | input of ICV_AC_Correction_Throttle; input of Lambda2_Running; input of MAF_Correction; input of MAF_Limp_Mode; input of Throttle_Correction_AFR |
+| `0xFF8489` | Idle_Periodic_Ignition_Offset | byte | x × 0.75 − 22.5 | ° | input of ICV_IdlePulse_Ignition_Duty |
+| `0xFF848E` | Engine_Throttle_Angle | byte | x × 0.391 | ° | input of ICV_AC_Correction_Throttle; input of MAF_AlphaN_Load; input of MAF_Correction; input of MAF_Limp_Mode; input of Throttle_Correction_AFR |
 | `0xFF8499` | Throttle_Angle_Idle | byte | x × 0.898544 | ° | output of Throttle_Angle_Idle |
 | `0xFF849A` | Throttle_Angle_WOT | byte | x × 0.898544 | ° | output of Throttle_Angle_WOT |
 | `0xFF84A6` | Cranking_Timer | byte | x × 2 | ms | input of Start_Crank_Fuel_Time_Factor |
@@ -138,8 +138,8 @@ Scaling: `physical = raw × factor + offset`.
 | `0xFF84AA` | Manifold_Drying_Delay | byte | x × 0.15625 | ms | output of Manifold_Drying_Delay |
 | `0xFF84B0` | Injection_Correction | byte | x − 128 | ms | output of Injection_Idle; output of Injection_Idle_No_ICV; output of Injection_Normal; output of Injection_WOT |
 | `0xFF84B1` | Injector_Latency | byte | raw | ms | output of Injector_Latency |
-| `0xFF84B2` | Injection_Target | byte | x − 128 | ms | output of Injection_Idle_Coolant; output of Injection_Timing_Base |
-| `0xFF84BC` | Injection_Cold_Enrich | byte | x − 128 | ms | output of Injection_Cold_Enrichment |
+| `0xFF84B2` | Injection_Target | byte | x − 128 | ms | output of Injection_Timing_Base; output of Injection_Timing_Idle_Coolant |
+| `0xFF84BC` | Injection_Cold_Enrich | byte | x − 128 | ms | output of Injection_Timing_Coolant |
 | `0xFF84C0` | `BYTE_00ff84c0` | byte | raw |  | output of Start_AfterStart_Enrich_Coolant |
 | `0xFF84C1` | Start_AfterStart_Decay_Rate_Map | byte | raw |  | output of Start_AfterStart_Decay_Rate |
 | `0xFF84CA` | Injector_Crank_Period | word | raw | ms | output of Injector_Crank_Period |
@@ -151,7 +151,7 @@ Scaling: `physical = raw × factor + offset`.
 | `0xFF84E0` | Decel_Reinstate_Fuel_Factor_Dyn | byte | raw |  | output of Decel_Reinstate_Fuel_Factor_Dyn |
 | `0xFF84E1` | Decel_Reinstate_Fuel_Factor | byte | raw |  | output of Decel_Reinstate_Fuel_Factor |
 | `0xFF84E2` | Decel_Reinstate_Ignition_Retard | byte | raw |  | output of Decel_Reinstate_Ignition_Retard |
-| `0xFF84E3` | Fuel_Vmax_Limiter_Load_Threshold | byte | raw |  | output of Fuel_Cut_Deceleration |
+| `0xFF84E3` | Fuel_Vmax_Limiter_Load_Threshold | byte | raw |  | output of Fuel_Vmax_Limiter_Load_Threshold |
 | `0xFF84E4` | Fuel_Vmax_Limiter_Injection_Factor | byte | raw |  | output of Fuel_Vmax_Limiter_Injection_Factor |
 | `0xFF84E7` | Decel_Reinstate_Step_Counter | byte | raw |  | input of Decel_Reinstate_Fuel_Factor; input of Decel_Reinstate_Fuel_Factor_Dyn |
 | `0xFF84F9` | Lambda_Base_PGain | byte | raw |  | output of Lambda_PGain |
@@ -199,9 +199,9 @@ Scaling: `physical = raw × factor + offset`.
 | `0xFF8614` | `BYTE_00ff8614` | byte | raw |  | output of Lambda2_Trim_Step |
 | `0xFF8615` | Lambda_Trans_Delay_Throttle | byte | raw |  | output of Lambda_Trans_Delay_Throttle |
 | `0xFF862A` | `BYTE_00ff862a` | byte | raw |  | output of Catalyst_Monitor_Ratio_Threshold |
-| `0xFF8640` | `BYTE_00ff8640` | byte | raw |  | input of Unknown_098BC |
-| `0xFF8641` | `BYTE_00ff8641` | byte | raw |  | input of Unknown_098BC |
-| `0xFF8642` | `BYTE_00ff8642` | byte | raw |  | output of Unknown_098BC |
+| `0xFF8640` | `BYTE_00ff8640` | byte | raw |  | input of Catalyst_Monitor_Cell_Adapt_Init |
+| `0xFF8641` | `BYTE_00ff8641` | byte | raw |  | input of Catalyst_Monitor_Cell_Adapt_Init |
+| `0xFF8642` | `BYTE_00ff8642` | byte | raw |  | output of Catalyst_Monitor_Cell_Adapt_Init |
 | `0xFF8654` | Altitude_Adaptation_Factor | word | raw |  | input of SAI_Diag_Max_AirMass_Altitude |
 | `0xFF8656` | Engine_Throttle_Percentage2 | byte | x × 0.391 | % | input of Throttle_Response_Time; output of Throttle_Correction_AFR |
 | `0xFF8657` | Engine_Throttle_Response_Time | byte | raw | ms | output of Throttle_Response_Time |

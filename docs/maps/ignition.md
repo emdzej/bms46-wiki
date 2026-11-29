@@ -213,7 +213,13 @@ FUN_0001f460: uVar11=v_BYTE_83a4*0x20+0x1400; DAT_ffffa0=uVar11; DAT_ffffa4=uVar
 | Data | `0x09F66` |
 | Used by | `FUN_200D8` |
 
-### Ignition_Closed_Throttle
+### Knock_Window_Length
+
+::: tip Identified from the decompiled program (confidence: high)
+Its only consumers are knock code. FUN_0001f460: window end DAT_ffffa4 = start(83a4*0x20+0x1400) + v_Engine_Ignition_Closed*0x20; the knock self-test normalises by it (83f4 = RPM*(sig-ref)/83a5). FUN_00020472 inits it to 0x38 together with the other knock params. It is not used in the ignition calculation (FUN_00015f8a/FUN_00017314). Review: FUN_0001f460: ffffa4 = start(83a4*0x20+0x1400) + 83a5*0x20; also normaliser in knock self-test (83f4). Not in ignition sum FUN_00017314. Data 49..68 x0.75 deg = ~37..51 deg CA window.
+:::
+
+*Previously named `Ignition_Closed_Throttle` (corrected).*
 
 | | |
 |---|---|

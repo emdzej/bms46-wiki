@@ -4,7 +4,7 @@
     <flags>0x1</flags>
     <fileversion>1.0</fileversion>
     <deftitle>BMS46 01119700F000 (partial 32 KB)</deftitle>
-    <description>BMS46 (M43TU) calibration family 01119700F000*. 32 KB partial (calibration) dump, file offset = ROM address - 0x8010.&#013;&#010;Natural 68k (big-endian) byte order. A 16-bit byte-swapped file (ident reads '101179000F00...') must be un-swapped first.&#013;&#010;After editing, the calibration CRC-16/ARC at ROM 0xFFFA (over 0x8040-0xFFF9) MUST be recomputed: bms46_checksum.py --fix (https://bms46-wiki.emdzej.pl/tools/bms46_checksum.py).&#013;&#010;Not valid for the 01119700EF00* family (different layout).</description>
+    <description>BMS46 (M43TU) calibration family 01119700F000*. 32 KB partial (calibration) dump, file offset = ROM address - 0x8010.&#013;&#010;Natural 68k (big-endian) byte order. A 16-bit byte-swapped file (ident reads '101179000F00...') must be un-swapped first.&#013;&#010;After editing, the calibration CRC-16/ARC at ROM 0xFFFA (over 0x8040-0xFFF9) MUST be recomputed: bms46_checksum.py --fix (https://bms46-wiki.emdzej.pl/tools/bms46_checksum.py).&#013;&#010;Not valid for the 01119700EF00* family (different addresses).</description>
     <author>nfsx (generated from BMS46-Wiki maps.json, see docs/bms46)</author>
     <BASEOFFSET offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="1" signed="0" lsbfirst="0" float="0" />
@@ -918,7 +918,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1016" flags="0x0">
     <title>TPS_Temp_Gain</title>
-    <description>Calculates Engine_Temp increase when the Engine is not CUTOFF (only temporary result / dummy)&#013;&#010;Dummy_Result = f(Engine_TPS_Voltage_Byte)&#013;&#010;Byte 2D 8x1, struct @0x0855A (ROM)</description>
+    <description>Calculates Engine_Temp increase when the Engine is not CUTOFF (only temporary result / dummy)&#013;&#010;Dummy_Result = f(MAF_AirFlow_Byte)&#013;&#010;Byte 2D 8x1, struct @0x0855A (ROM)</description>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x554" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -1710,20 +1710,20 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x102B" flags="0x0">
     <title>ICV_CatHeat_Min_Duty</title>
-    <description>Minimum ICV base duty while the warm-up (catalyst-heating) ignition offset v_BYTE_00ff8478 is active, as a function of that offset; all zero in Q28G (disabled).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;ICV_CatHeat_Min_Duty = f(Warmup_ICV_Index)&#013;&#010;Byte 2D 6x1, struct @0x088A0 (ROM)</description>
+    <description>Minimum ICV base duty while the warm-up (catalyst-heating) ignition offset v_BYTE_00ff8478 is active, as a function of that offset; all zero in Q28G (disabled).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;ICV_CatHeat_Min_Duty = f(Warmup_Ignition_Offset)&#013;&#010;Byte 2D 6x1, struct @0x088A0 (ROM)</description>
     <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x89A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units />
+      <units>°</units>
       <indexcount>6</indexcount>
-      <decimalpl>0</decimalpl>
-      <min>0</min>
-      <max>255</max>
+      <decimalpl>2</decimalpl>
+      <min>-22.5</min>
+      <max>168.75</max>
       <outputtype>1</outputtype>
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="X"><VAR id="X" /></MATH>
+      <MATH equation="X*0.75-22.5"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
@@ -2160,20 +2160,20 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1037" flags="0x0">
     <title>ICV_CatHeat_Retard_Duty</title>
-    <description>ICV duty addition compensating the warm-up/catalyst-heating ignition retard: offset v_BYTE_00ff8478 (30 = 0 deg, lower = retard) -&gt; added duty (40 at &gt;=17 deg retard, 0 at none), applied at idle.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;ICV_CatHeat_Retard_Duty = f(Warmup_ICV_Index)&#013;&#010;Byte 2D 8x1, struct @0x089DA (ROM)</description>
+    <description>ICV duty addition compensating the warm-up/catalyst-heating ignition retard: offset v_BYTE_00ff8478 (30 = 0 deg, lower = retard) -&gt; added duty (40 at &gt;=17 deg retard, 0 at none), applied at idle.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;ICV_CatHeat_Retard_Duty = f(Warmup_Ignition_Offset)&#013;&#010;Byte 2D 8x1, struct @0x089DA (ROM)</description>
     <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x9D4" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units />
+      <units>°</units>
       <indexcount>8</indexcount>
-      <decimalpl>0</decimalpl>
-      <min>0</min>
-      <max>255</max>
+      <decimalpl>2</decimalpl>
+      <min>-22.5</min>
+      <max>168.75</max>
       <outputtype>1</outputtype>
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="X"><VAR id="X" /></MATH>
+      <MATH equation="X*0.75-22.5"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
@@ -2789,20 +2789,20 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1048" flags="0x0">
     <title>ICV_IdlePulse_Ignition_Duty</title>
-    <description>ICV duty addition at idle during the periodic idle ignition-offset phase: ignition offset v_BYTE_00ff8489 (30 = 0) -&gt; added duty; all zero in Q28G.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;ICV_IdlePulse_Ignition_Duty = f(Idle_Periodic_Pulse_Index)&#013;&#010;Byte 2D 6x1, struct @0x08B76 (ROM)</description>
+    <description>ICV duty addition at idle during the periodic idle ignition-offset phase: ignition offset v_BYTE_00ff8489 (30 = 0) -&gt; added duty; all zero in Q28G.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;ICV_IdlePulse_Ignition_Duty = f(Idle_Periodic_Ignition_Offset)&#013;&#010;Byte 2D 6x1, struct @0x08B76 (ROM)</description>
     <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB70" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units />
+      <units>°</units>
       <indexcount>6</indexcount>
-      <decimalpl>0</decimalpl>
-      <min>0</min>
-      <max>255</max>
+      <decimalpl>2</decimalpl>
+      <min>-22.5</min>
+      <max>168.75</max>
       <outputtype>1</outputtype>
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="X"><VAR id="X" /></MATH>
+      <MATH equation="X*0.75-22.5"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
@@ -3497,8 +3497,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105B" flags="0x0">
-    <title>Warmup_ICV_Idle_Duration</title>
-    <description>Duration (x10 run-time units) of the post-start idle air-increase (8D6E offset) vs coolant; 102 only in 18.75-31.5 C start window, 0 elsewhere.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff847e = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D3A (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <title>Warmup_Ignition_Offset_Idle_Duration</title>
+    <description>Duration (x10 run-time units) of the post-start idle ignition offset (map 8D6E) vs coolant; after it expires bit 0x10 of ff847c drops the offset.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Previously named Warmup_ICV_Idle_Duration.&#013;&#010;BYTE_00ff847e = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D3A (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD34" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3534,8 +3534,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105C" flags="0x0">
-    <title>Warmup_ICV_PartLoad_Duration</title>
-    <description>Duration (x10 run-time units) of the off-idle 8D98x8E68 warm-up air index offset vs coolant; 102 only in 18.75-31.5 C start window.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff847f = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D54 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <title>Warmup_Ignition_Offset_PartLoad_Duration</title>
+    <description>Duration (x10 run-time units) of the post-start part-load ignition offset (map 8D98 x 8E68) vs coolant.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Previously named Warmup_ICV_PartLoad_Duration.&#013;&#010;BYTE_00ff847f = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D54 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD4E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3571,8 +3571,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105D" flags="0x0">
-    <title>Warmup_ICV_Idle_Offset</title>
-    <description>Post-start idle air-index offset vs coolant (30 neutral, 17 at ~18-40 C -&gt; ~+20 ICV duty via 89DA) active until timer 8D3A expires; likely catalyst-heating idle air increase in the cold-start test window.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D6E (ROM)</description>
+    <title>Warmup_Ignition_Offset_Idle</title>
+    <description>Post-start idle ignition offset vs coolant, written to ff8478 (30 raw = 0 deg, 0.75 deg/bit). 17 at ~18-40 C = about -9.75 deg: cold-start catalyst-heating retard. ICV map 89DA adds air to compensate.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Previously named Warmup_ICV_Idle_Offset.&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D6E (ROM)</description>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD68" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3608,8 +3608,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105E" flags="0x0">
-    <title>Warmup_ICV_Idle_Base</title>
-    <description>Base warm-up air index (v_BYTE_00ff8478, 30 = neutral) at idle vs coolant (flat 30).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 3x1, struct @0x08D88 (ROM)</description>
+    <title>Warmup_Ignition_Offset_Idle_Base</title>
+    <description>Base value of the idle ignition offset ff8478 (30 = neutral; flat 30 in Q28G).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Previously named Warmup_ICV_Idle_Base.&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 3x1, struct @0x08D88 (ROM)</description>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD82" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3645,8 +3645,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105F" flags="0x0">
-    <title>Warmup_ICV_PartLoad_Offset</title>
-    <description>Off-idle warm-up air-index target vs coolant (30 neutral, down to 0 at ~28-50 C); (value-30) weighted by 8E68 and added to the index while timer 8D54 runs.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff8481 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 10x1, struct @0x08D98 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <title>Warmup_Ignition_Offset_PartLoad</title>
+    <description>Post-start part-load ignition offset vs coolant (30 = 0; down to about -22.5 deg at 36-50 C), weighted by 8E68 and added to ff8478 while timer 8D54 runs.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Previously named Warmup_ICV_PartLoad_Offset.&#013;&#010;BYTE_00ff8481 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 10x1, struct @0x08D98 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD92" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3682,8 +3682,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1060" flags="0x0">
-    <title>Warmup_ICV_PartLoad_Base</title>
-    <description>Off-idle base warm-up air index vs coolant (36 cold -&gt; 30), used only when RPM &lt;= c_8CD6 and Load &lt;= c_8CD7 (c_8CD7=0, so effectively unused); else 30.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08DB6 (ROM)</description>
+    <title>Warmup_Ignition_Offset_PartLoad_Base</title>
+    <description>Off-idle base of the ignition offset ff8478; only used when RPM &lt;= c_8CD6 and load &lt;= c_8CD7 (0 in Q28G), so effectively never.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Previously named Warmup_ICV_PartLoad_Base.&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08DB6 (ROM)</description>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xDB0" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3799,8 +3799,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1063" flags="0x0">
-    <title>Warmup_ICV_PartLoad_Weight</title>
-    <description>RPM x load window weight (/256; 0 outside ~1200-2800 rpm / mid load, up to 255 inside) of the off-idle warm-up air-index offset 8D98.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff8480 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 6x6, struct @0x08E68 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <title>Warmup_Ignition_Offset_PartLoad_Weight</title>
+    <description>RPM x load weight (/256) applied to the part-load warm-up ignition offset 8D98; active window about 1200-2800 rpm / 23-69 load.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Previously named Warmup_ICV_PartLoad_Weight.&#013;&#010;BYTE_00ff8480 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 6x6, struct @0x08E68 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xE6C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -3839,8 +3839,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1064" flags="0x0">
-    <title>Idle_Periodic_Pulse_Level</title>
-    <description>Value of v_BYTE_00ff8489 (index into ICV map 8B76) during the periodic idle intervention vs coolant (flat 30 = neutral).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08EA6 (ROM)</description>
+    <title>Idle_Periodic_Ignition_Offset</title>
+    <description>Ignition offset written to ff8489 during the periodic idle intervention (30 = 0; flat 30 in Q28G, so inert). Also indexes ICV map 8B76.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Previously named Idle_Periodic_Pulse_Level.&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08EA6 (ROM)</description>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xEA0" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -4141,9 +4141,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x106C" flags="0x0">
-    <title>Lambda2_Running</title>
-    <description>0fe0&#013;&#010;Engine_Lambda2_Target = f(Engine_RPM [rows], Engine_Throttle_Angle [cols])&#013;&#010;Byte 3D 6x7, struct @0x08FF0 (ROM)</description>
-    <CATEGORYMEM index="0" category="5" />
+    <title>MAF_AlphaN_Load</title>
+    <description>0fe0&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Previously named Lambda2_Running.&#013;&#010;Engine_Lambda2_Target = f(Engine_RPM [rows], Engine_Throttle_Angle [cols])&#013;&#010;Byte 3D 6x7, struct @0x08FF0 (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xFF4" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°</units>
@@ -4794,8 +4794,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x107D" flags="0x0">
-    <title>Injection_Idle_Coolant</title>
-    <description>Injection target on Idle indexed by Engine_Coolant_Temp, for some reason hard coded on every firmware&#013;&#010;Injection_Target = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x093E2 (ROM)</description>
+    <title>Injection_Timing_Idle_Coolant</title>
+    <description>Injection target on Idle indexed by Engine_Coolant_Temp, for some reason hard coded on every firmware&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Previously named Injection_Idle_Coolant.&#013;&#010;Injection_Target = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x093E2 (ROM)</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x13DC" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -4831,8 +4831,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x107E" flags="0x0">
-    <title>Injection_Cold_Enrichment</title>
-    <description>Injection correction indexed by Engine_Coolant_Temp&#013;&#010;Injection_Cold_Enrich = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x093F8 (ROM)</description>
+    <title>Injection_Timing_Coolant</title>
+    <description>Injection correction indexed by Engine_Coolant_Temp&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Previously named Injection_Cold_Enrichment.&#013;&#010;Injection_Cold_Enrich = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x093F8 (ROM)</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x13F2" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -5661,7 +5661,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1094" flags="0x0">
     <title>Lambda2_Trim_Step</title>
-    <description>Integration step of the post-cat lambda trim integrator ff8610 vs signal ff8374 (labelled Engine_TPS_Voltage_Byte).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8614 = f(Engine_TPS_Voltage_Byte)&#013;&#010;Byte 2D 5x1, struct @0x097EE (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <description>Integration step of the post-cat lambda trim integrator ff8610 vs signal ff8374 (labelled Engine_TPS_Voltage_Byte).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8614 = f(MAF_AirFlow_Byte)&#013;&#010;Byte 2D 5x1, struct @0x097EE (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x17E8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -5778,7 +5778,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1097" flags="0x0">
     <title>Lambda_Trans_Delay_Throttle</title>
-    <description>Throttle based correction of delay of exhaust gas propagation to the Lambda sensor&#013;&#010;Lambda_Trans_Delay_Throttle = f(Engine_TPS_Voltage_Byte)&#013;&#010;Byte 2D 5x1, struct @0x09882 (ROM)</description>
+    <description>Throttle based correction of delay of exhaust gas propagation to the Lambda sensor&#013;&#010;Lambda_Trans_Delay_Throttle = f(MAF_AirFlow_Byte)&#013;&#010;Byte 2D 5x1, struct @0x09882 (ROM)</description>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x187C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -5854,9 +5854,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1099" flags="0x0">
-    <title>Unknown_098BC</title>
-    <description>BYTE_00ff8642 = f(BYTE_00ff8641 [rows], BYTE_00ff8640 [cols])&#013;&#010;Byte 3D 3x3, struct @0x098BC (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Catalyst_Monitor_Cell_Adapt_Init</title>
+    <description>Init vector (9 bytes, -99/256 each) for the catalyst-monitor per-cell learned offsets ff9824/ff982e; copied at power-up (c_97C2 = 0) and on fault-memory clear. Never used as a lookup table.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8642 = f(BYTE_00ff8641 [rows], BYTE_00ff8640 [cols])&#013;&#010;Byte 3D 3x3, struct @0x098BC (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x18BD" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -7222,8 +7222,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10BD" flags="0x0">
-    <title>Ignition_Closed_Throttle</title>
-    <description>Engine_Ignition_Closed = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09F6E (ROM)</description>
+    <title>Knock_Window_Length</title>
+    <description>Identified from the decompiled program (confidence: high).&#013;&#010;Previously named Ignition_Closed_Throttle.&#013;&#010;Engine_Ignition_Closed = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09F6E (ROM)</description>
     <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F68" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7895,7 +7895,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10CF" flags="0x0">
     <title>Injection_Enrich_Ignition_Gain</title>
-    <description>Gain (vs mean ignition angle and RPM) that turns per-cylinder ignition retard below the threshold into fuel enrichment (component/exhaust-temperature protection). It is larger at retarded angles and higher RPM.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Injection_Enrich_Ignition_Gain = f(Engine_Ignition_Advance_CYL1 [rows], Engine_RPM [cols])&#013;&#010;Byte 3D 8x8, struct @0x0A230 (ROM)</description>
+    <description>Gain (vs mean ignition angle and RPM) that turns per-cylinder ignition retard below the threshold into fuel enrichment (component/exhaust-temperature protection). It is larger at retarded angles and higher RPM.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Injection_Enrich_Ignition_Gain = f(Ignition_Advance_Mean [rows], Engine_RPM [cols])&#013;&#010;Byte 3D 8x8, struct @0x0A230 (ROM)</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2236" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7934,8 +7934,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10D0" flags="0x0">
-    <title>Fallback_Injection</title>
-    <description>Injection_Enrich_Ignition_Threshold = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 16x12, struct @0x0A28E (ROM)</description>
+    <title>Injection_Enrich_Ignition_Threshold</title>
+    <description>Identified from the decompiled program (confidence: high).&#013;&#010;Previously named Fallback_Injection.&#013;&#010;Injection_Enrich_Ignition_Threshold = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 16x12, struct @0x0A28E (ROM)</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x229C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -8307,8 +8307,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10DA" flags="0x0">
-    <title>Fuel_Cut_Deceleration</title>
-    <description>Fuel_Vmax_Limiter_Load_Threshold = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x0A468 (ROM)</description>
+    <title>Fuel_Vmax_Limiter_Load_Threshold</title>
+    <description>Identified from the decompiled program (confidence: high).&#013;&#010;Previously named Fuel_Cut_Deceleration.&#013;&#010;Fuel_Vmax_Limiter_Load_Threshold = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x0A468 (ROM)</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2462" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -8345,7 +8345,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10DB" flags="0x0">
     <title>Fuel_Vmax_Limiter_Injection_Factor</title>
-    <description>Stage-1 vehicle-speed-limiter injection factor (x/128, 98 = 0.77), vs TPS voltage (flat here).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Fuel_Vmax_Limiter_Injection_Factor = f(Engine_TPS_Voltage_Byte)&#013;&#010;Byte 2D 2x1, struct @0x0A47A (ROM)</description>
+    <description>Stage-1 vehicle-speed-limiter injection factor (x/128, 98 = 0.77), vs TPS voltage (flat here).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Fuel_Vmax_Limiter_Injection_Factor = f(MAF_AirFlow_Byte)&#013;&#010;Byte 2D 2x1, struct @0x0A47A (ROM)</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2474" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />

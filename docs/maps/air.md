@@ -22,7 +22,7 @@ Calculates Engine_Temp increase when the Engine is not CUTOFF (only temporary re
 | Type | Byte 2D, 8 × 1 |
 | Struct (ROM) | `0x0855A` |
 | Struct (32 KB partial) | `0x054A` |
-| Input | **Engine_TPS_Voltage_Byte** · raw — axis @ `0x08564` |
+| Input | **MAF_AirFlow_Byte** · raw — axis @ `0x08564` |
 | Output | **Dummy_Result** [*] · raw |
 | Data | `0x0856C` |
 | Used by | `FUN_177F0` |
@@ -187,6 +187,27 @@ Struct: in_x=ff8322 (IAT), in_z=ff8378, out=ff8392. FUN_0001cfe8: uVar7 = byte 0
 | Output | **MAF_Correction_IAT_Airmass** · raw |
 | Data | `0x08FE3` |
 | Used by | `FUN_1D388` |
+
+### MAF_AlphaN_Load
+
+0fe0
+
+::: tip Identified from the decompiled program (confidence: medium)
+FUN_0001cf5c: output x IAT correction -> DAT_00ff8385/8386, replaced by v_Engine_Load in MAF fault states; data monotonic in throttle (17..230). No lambda use seen. Review: FUN_0001cf5c: RPM x throttle (ff848e), data 17..230 monotonic in throttle, x ff8391 (map 9048) -> 8385/8386; replaced by v_Engine_Load in MAF fault states. Caveat: no reader of 8385/8386 outside FUN_0001cf5c in app code.
+:::
+
+*Previously named `Lambda2_Running` (corrected).*
+
+| | |
+|---|---|
+| Type | Byte 3D, 6 × 7 |
+| Struct (ROM) | `0x08FF0` |
+| Struct (32 KB partial) | `0x0FE0` |
+| Rows (X) | **Engine_RPM** [RPM] · x × 40 — axis @ `0x08FFE` |
+| Columns (Z) | **Engine_Throttle_Angle** [°] · x × 0.391 — axis @ `0x09004` |
+| Output | **Engine_Lambda2_Target** · raw |
+| Data | `0x0900B` |
+| Used by | `FUN_1CF5C` |
 
 ### MAF_Crank_Load
 

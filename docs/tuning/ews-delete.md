@@ -3,10 +3,11 @@
 ::: danger EXPERIMENTAL — not verified on hardware
 The code analysis below is solid, but the byte patch has **not been tested
 on a running BMS46**. A wrong flash can leave the ECU unable to start or
-brick it. Only attempt this on a **bench / swap ECU you can afford to
+brick it. The patch below has 7 sites and replaces the earlier 3-site
+version (see the warning in [The patch](#the-patch)). Only attempt this on a **bench / swap ECU you can afford to
 lose**, keep an untouched backup, and validate before putting it in a car.
 This patch modifies the **program** region, so it needs a full-flash write
-path — it is not a calibration-only change.
+path — it is not a calibration-only change. See [Flashing](/communication/flashing).
 :::
 
 The BMS46 is immobilized by **EWS3** (Elektronische Wegfahrsperre): at
@@ -25,9 +26,11 @@ All addresses are ROM (full-dump) offsets in `01119700F000Q28G`;
 
 ### The arming gate
 
-Injection and ignition are scheduled by four channel-setup routines
-(`FUN_0001A6E8`, `FUN_0001A76C` — ignition banks; `FUN_0001B6C8`,
-`FUN_0001B7D6` — injection). Each arms its TPU output **only** when:
+Injection and ignition are armed by three channel-setup routines
+(`FUN_0001A6E8`, `FUN_0001A76C` — ignition banks; `FUN_0001B6C8` —
+injection channel 1), plus the periodic injection dispatcher
+`FUN_0001B7D6` (see [The patch](#the-patch)).
+Each setup routine arms its TPU output **only** when:
 
 ```c
 if ((ff8a40 & 1) != 0      /* engine-run permission */
@@ -77,8 +80,11 @@ doing its job, and it's why a delete has to change the firmware.
 
 ## The patch
 
-The delete removes the **EWS half** of the arming gate, leaving the
-engine-run permission (`ff8a40 & 1`) intact. In each gate the sequence is:
+The delete makes every consumer of the release bit behave as if EWS had
+released, leaving the engine-run permission (`ff8a40 & 1`) intact. There are
+**two kinds of gate**.
+
+### 1. Simple gates (ignition A/B, injection channel 1)
 
 ```
 btst #0,(ff8a40).l     ; run permission
@@ -89,25 +95,72 @@ beq  skip              ← NOP this out
 skip:
 ```
 
-Replacing the `beq` **after the `ff8682` test** with a `nop`
-(`0x4E71`) makes the channel arm whenever run-permission is set,
-regardless of EWS. The `ff8a40` test is untouched, so normal run gating
-still applies.
+### 2. The injection dispatcher `FUN_0001B7D6`
 
-| ROM offset | Instruction | Stock | Patched | Gate |
-|---|---|---|---|---|
-| `0x1A74E` | `beq` after `btst #7,(ff8682)` | `67 0E` | `4E 71` | Ignition bank A (`FUN_0001A6E8`) |
-| `0x1A7D0` | `beq` after `btst #7,(ff8682)` | `67 0E` | `4E 71` | Ignition bank B (`FUN_0001A76C`) |
-| `0x1B774` | `beq` after `btst #7,(ff8682)` | `67 1C` | `4E 71` | Injection (`FUN_0001B6C8`) |
+`FUN_0001B7D6` runs periodically and schedules both injection channels. It
+loads `A4 = ff8682` and tests bit 7 through `(A4)` at four places. That is
+why a scan for the absolute address `ff8682` didn't find them. It has two
+regimes:
 
-::: warning Two more gate sites
-`FUN_0001B7D6` guards the injection path with the **inverted** form
-`if ((ff8a40 & 1) == 0 || (ff8682 & 0x80) == 0) …`, at `0x1B7FA`
-(`67 0C`) and `0x1B840` (`67 0A`). Because `FUN_0001B7D6` also calls
-`FUN_0001B6C8`, the three patches above may be sufficient, or these two
-may need patching too — **this is exactly what has to be confirmed on a
-bench.** Watch for: engine fires but cuts out, or one bank dead.
+- **Released** (bit 7 set): it arms the channel when the phase probe
+  `FUN_00018674` returns 0, and a `bne` skips the "locked" block.
+- **Locked** (bit 7 clear): it runs a block that arms on the **opposite**
+  phase result, and it can divert to `FUN_0001BC48` (injection off) when
+  `ff980d & 0x80`.
+
+With only the simple gates patched, bit 7 stays clear, so the dispatcher stays
+**locked**. Injection then fires on the wrong or half phases and can be cut.
+Those are the classic *cranks but won't fire*, *starts then cuts* and *one bank
+dead* symptoms. The patch forces the released path: it NOPs the inverted
+`beq` and turns the `bne` re-test into an unconditional `bra` (opcode byte
+`66` → `60`, same displacement).
+
+### Patch table
+
+| # | ROM offset | Instruction | Stock | Patched | Gate |
+|---|---|---|---|---|---|
+| 1 | `0x1A74E` | `beq` after `btst #7,(ff8682)` | `67 0E` | `4E 71` | Ignition bank A (`FUN_0001A6E8`) |
+| 2 | `0x1A7D0` | `beq` after `btst #7,(ff8682)` | `67 0E` | `4E 71` | Ignition bank B (`FUN_0001A76C`) |
+| 3 | `0x1B774` | `beq` after `btst #7,(ff8682)` | `67 1C` | `4E 71` | Injection ch. 1 setup (`FUN_0001B6C8`) |
+| 4 | `0x1B7FA` | `beq` after `btst #7,(A4)` | `67 0C` | `4E 71` | Dispatcher ch. 1: released path |
+| 5 | `0x1B80C` | `bne` after `btst #7,(A4)` | `66 24` | `60 24` | Dispatcher ch. 1: skip locked / cut block |
+| 6 | `0x1B840` | `beq` after `btst #7,(A4)` | `67 0A` | `4E 71` | Dispatcher ch. 0: released path |
+| 7 | `0x1B850` | `bne` after `btst #7,(A4)` | `66 22` | `60 22` | Dispatcher ch. 0: skip locked / cut block |
+
+All seven sites are **byte-identical in every known `01119700F000` dump**
+(O2AG, P2AG, P2FG, Q22I, Q28G, Q2AG, Q2CG), so the patch is not tied to one
+calibration. It does **not** apply to `01119700EF00`, whose program differs.
+
+::: warning Earlier version of this page
+Until 2026-11-29 this page and the XDF listed only patches 1–3. Those fix
+ignition, but they leave injection in the locked regime described above. If
+you flashed the 3-patch version, re-apply with all seven.
 :::
+
+### Alternative: patch the source (only with an EWS box present)
+
+The release bit is set in exactly one place, the telegram decoder:
+
+```
+29684 cmp.l (ff86a4),D0     ; decoded ISN vs reference
+2968A bne   296A8           ; mismatch → no release   (66 1C)
+2968C ori.b #0x80,(ff8682)  ; RELEASE
+```
+
+NOPing `0x2968A` (`66 1C` → `4E 71`) releases on **any** decoded telegram.
+That reproduces the factory "released" flow everywhere and also stops DTC
+`0x2C`. It does nothing **without** an EWS module, though: no telegram means
+the decoder never reaches the compare, and nothing else ever writes
+`ff8682`. Use it only for an EWS box that is present but unsynced.
+
+### Bench-test plan
+
+1. Flash patches 1–4 + 6 and fix the CRC. Crank. If it starts and then cuts,
+   or one bank is dead, that confirms the locked-dispatch interaction.
+2. Add 5 + 7 and re-flash. Crank, idle for 5 minutes and do several rev/decel
+   cycles to exercise the `ff980d` path. Check that both banks fire.
+3. Sanity check: pulling run permission must still prevent starting (the
+   `ff8a40` gate is intact).
 
 After patching the program, the **program CRC** must be recomputed
 (the patched bytes are inside the CRC range `0x10000–0x3755F`):

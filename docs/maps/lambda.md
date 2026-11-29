@@ -49,21 +49,6 @@
 | Data | `0x08BB2` |
 | Used by | `FUN_29EC6` |
 
-### Lambda2_Running
-
-0fe0
-
-| | |
-|---|---|
-| Type | Byte 3D, 6 × 7 |
-| Struct (ROM) | `0x08FF0` |
-| Struct (32 KB partial) | `0x0FE0` |
-| Rows (X) | **Engine_RPM** [RPM] · x × 40 — axis @ `0x08FFE` |
-| Columns (Z) | **Engine_Throttle_Angle** [°] · x × 0.391 — axis @ `0x09004` |
-| Output | **Engine_Lambda2_Target** · raw |
-| Data | `0x0900B` |
-| Used by | `FUN_1CF5C` |
-
 ### Lambda_OL_Load_Threshold
 
 | | |
@@ -171,7 +156,7 @@ FUN_0002b212 disassembly @0x2b262/0x2b274: 'move.b (0x18,A2)=ff8614' pushed as s
 | Type | Byte 2D, 5 × 1 |
 | Struct (ROM) | `0x097EE` |
 | Struct (32 KB partial) | `0x17DE` |
-| Input | **Engine_TPS_Voltage_Byte** · raw — axis @ `0x097F8` |
+| Input | **MAF_AirFlow_Byte** · raw — axis @ `0x097F8` |
 | Output | `BYTE_00ff8614` *(unidentified, raw)* |
 | Data | `0x097FD` |
 | Used by | `FUN_2B212` |
@@ -223,7 +208,7 @@ Throttle based correction of delay of exhaust gas propagation to the Lambda sens
 | Type | Byte 2D, 5 × 1 |
 | Struct (ROM) | `0x09882` |
 | Struct (32 KB partial) | `0x1872` |
-| Input | **Engine_TPS_Voltage_Byte** · raw — axis @ `0x0988C` |
+| Input | **MAF_AirFlow_Byte** · raw — axis @ `0x0988C` |
 | Output | **Lambda_Trans_Delay_Throttle** · raw |
 | Data | `0x09891` |
 | Used by | `FUN_2B2AE` |

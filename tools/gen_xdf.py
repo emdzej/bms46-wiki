@@ -6,6 +6,11 @@ BMS46 01119700F000 calibration family.
 Usage:
     python3 -I gen_xdf.py <reference_full_dump.bin>
 
+The family (01119700F000 or 01119700EF00) is detected from the reference's
+calibration ident. EF00 uses the same map structs as F000 at shifted
+addresses with partly relocated RAM variables; the translation comes from
+data/ef00_maps.json (see docs/layout/variants.md).
+
 The reference must be an un-swapped (natural 68k byte order) 256 KB dump
 of a 01119700F000* ECU. Map *structures* (pointers, dimensions) are
 parsed out of that dump and cross-checked against data/maps.json; the
@@ -33,7 +38,9 @@ _IDENT_PATH = ROOT / "data" / "identified.json"
 IDENT = json.loads(_IDENT_PATH.read_text()) if _IDENT_PATH.exists() else {}
 for _k, _v in IDENT.get("variables", {}).items():
     if _k in VARS and _v.get("name"):
-        VARS[_k] = dict(VARS[_k], name=_v["name"])
+        # name always; scaling only where the review established it
+        VARS[_k] = dict(VARS[_k], name=_v["name"],
+                        **{f: _v[f] for f in ("factor", "off", "unit") if f in _v})
 
 FULL_SIZE = 0x40000
 PARTIAL_BASE = 0x8010  # ROM address of byte 0 in a 32 KB "partial" dump
@@ -41,6 +48,30 @@ PARTIAL_SIZE = 0x8000
 CAL_CRC_ADDR = 0xFFFA
 
 PLACEHOLDER = re.compile(r"^[0-9a-f]{8}$")
+
+# Per-family constants. F000 is the native layout of maps.json/variables.json.
+FAMILIES = {
+    "F000": dict(prog_crc=0x37560, prog_end=0x3755F, prog_ptr=0x3755C, ews=True),
+    "EF00": dict(prog_crc=0x37006, prog_end=0x37005, prog_ptr=0x37002, ews=False),
+}
+FAM = "F000"
+
+
+def use_ef00():
+    """Re-key MAPS / VARS / identified maps from F000 to EF00 addresses."""
+    global MAPS, VARS, FAM
+    ef = json.loads((ROOT / "data" / "ef00_maps.json").read_text())
+    vmap = {"%06x" % int(e, 16): "%06x" % int(f, 16) for f, e in ef["ram_var_map_f000_to_ef00"].items()}
+    new_maps, new_ident = {}, {}
+    for e_addr, m in ef["maps"].items():
+        f_key, e_key = "%06x" % int(m["f000_address"], 16), "%06x" % int(e_addr, 16)
+        new_maps[e_key] = dict(MAPS[f_key], size_x=m["size_x"], size_z=m["size_z"])
+        extra = IDENT.get("maps", {}).get(f_key)
+        if extra:
+            new_ident[e_key] = extra
+    VARS = {e: VARS[f] for e, f in vmap.items()}
+    MAPS, FAM = new_maps, "EF00"
+    IDENT["maps"] = new_ident
 
 
 def u16(d, o):
@@ -219,6 +250,8 @@ def describe(addr, entry, m, base):
         parts.append(summary)
     if extra:
         parts.append("Identified from the decompiled program (confidence: %s)." % extra.get("confidence", "?"))
+        if extra.get("previous_name"):
+            parts.append("Previously named %s." % extra["previous_name"])
     if m["kind"] == "3D":
         vz = var(m["in_z"])
         parts.append("%s = f(%s [rows], %s [cols])" % (var(m["out"])["name"], vin["name"], vz["name"]))
@@ -313,14 +346,19 @@ def ident_table_xml(uid, title, desc, addr, length):
     ])
 
 
-# EWS-delete patch: NOP the `beq` after `btst #7,(ff8682)` (the EWS
-# "released" test) in the ignition/injection arming gates. Program region,
-# full dump only. EXPERIMENTAL — see docs/tuning/ews-delete.md. basedata is
-# the stock bytes so TunerPro can revert.
+# EWS-delete patch: neutralise every test of the EWS "released" bit
+# (ff8682 bit 7) in the ignition/injection arming paths. Program region,
+# full dump only. EXPERIMENTAL - see docs/tuning/ews-delete.md. basedata is
+# the stock bytes so TunerPro can revert. Byte-identical across all known
+# 01119700F000 program versions.
 EWS_PATCH = [
-    ("Ignition bank A gate", 0x1A74E, "4E71", "670E"),
-    ("Ignition bank B gate", 0x1A7D0, "4E71", "670E"),
-    ("Injection gate",       0x1B774, "4E71", "671C"),
+    ("Ignition bank A gate (beq->nop)",          0x1A74E, "4E71", "670E"),
+    ("Ignition bank B gate (beq->nop)",          0x1A7D0, "4E71", "670E"),
+    ("Injection FUN_1B6C8 gate (beq->nop)",      0x1B774, "4E71", "671C"),
+    ("Injection FUN_1B7D6 gate 1 (beq->nop)",    0x1B7FA, "4E71", "670C"),
+    ("Injection FUN_1B7D6 re-test 1 (bne->bra)", 0x1B80C, "6024", "6624"),
+    ("Injection FUN_1B7D6 gate 2 (beq->nop)",    0x1B840, "4E71", "670A"),
+    ("Injection FUN_1B7D6 re-test 2 (bne->bra)", 0x1B850, "6022", "6622"),
 ]
 
 
@@ -340,7 +378,8 @@ def ews_patch_xml(uid, ref):
         "matching EWS module. Bench/standalone use only; can prevent starting if wrong.",
         "Program region - requires a full-flash write, not calibration-only. Recompute the "
         "program CRC after applying (bms46_checksum.py --fix).",
-        "FUN_0001B7D6 (inverted gate, 0x1B7FA / 0x1B840) may also need patching; validate on a bench.",
+        "7 sites: both ignition gates, the FUN_0001B6C8 injection gate and the four bit-7 tests in the "
+        "injection dispatcher FUN_0001B7D6. Validate on a bench before use in a car.",
         "See https://bms46-wiki.emdzej.pl/tuning/ews-delete",
     ])
     return "\n".join([
@@ -379,12 +418,15 @@ def build(ref, partial):
     kind = "32 KB partial (calibration) dump, file offset = ROM address - 0x8010" if partial \
         else "256 KB full dump, file offset = ROM address"
     desc = "&#013;&#010;".join(escape(s) for s in [
-        "BMS46 (M43TU) calibration family 01119700F000*. %s." % kind,
+        "BMS46 (M43TU) calibration family 01119700%s*. %s." % (FAM, kind),
         "Natural 68k (big-endian) byte order. A 16-bit byte-swapped file (ident reads '101179000F00...') must be un-swapped first.",
         "After editing, the calibration CRC-16/ARC at ROM 0xFFFA (over 0x8040-0xFFF9) MUST be recomputed: bms46_checksum.py --fix (https://bms46-wiki.emdzej.pl/tools/bms46_checksum.py).",
-        "Not valid for the 01119700EF00* family (different layout).",
+        ("Not valid for the 01119700EF00* family (different addresses)." if FAM == "F000" else
+         "EF00 layout: same maps as F000, 4-18 bytes earlier, partly relocated RAM variables. "
+         "Names inherited from F000 via aligned code; generated from one EF00 calibration (Q20G). "
+         "Not valid for 01119700F000*."),
     ])
-    parts = [header("BMS46 01119700F000 (%s)" % ("partial 32 KB" if partial else "full 256 KB"),
+    parts = [header("BMS46 01119700%s (%s)" % (FAM, "partial 32 KB" if partial else "full 256 KB"),
                     PARTIAL_SIZE if partial else FULL_SIZE, desc)]
     uid = 0x100
     parts.append(ident_table_xml(uid, "Calibration ident (Datenstand)",
@@ -397,10 +439,13 @@ def build(ref, partial):
                               "CRC-16/ARC (poly 0xA001 reflected, init 0) over ROM 0x8040-0xFFF9, stored big-endian. Informational: TunerPro will not recompute it.",
                               CAL_CRC_ADDR - base, 16)); uid += 1
     if not partial:
+        f = FAMILIES[FAM]
         parts.append(constant_xml(uid, "Program CRC-16 (stored)",
-                                  "CRC-16/ARC over ROM 0x10000-0x14453 + 0x144D0-0x3755F, stored at 0x37560 (location from the end pointer at 0x3755C).",
-                                  0x37560, 16)); uid += 1
-        parts.append(ews_patch_xml(uid, ref)); uid += 1
+                                  "CRC-16/ARC over ROM 0x10000-0x14453 + 0x144D0-0x%05X, stored at 0x%05X (location from the end pointer at 0x%05X)."
+                                  % (f["prog_end"], f["prog_crc"], f["prog_ptr"]),
+                                  f["prog_crc"], 16)); uid += 1
+        if f["ews"]:
+            parts.append(ews_patch_xml(uid, ref)); uid += 1
     count = 0
     for a, e in sorted(MAPS.items(), key=lambda kv: int(kv[0], 16)):
         addr = int(a, 16)
@@ -449,9 +494,12 @@ def main():
     ref = Path(sys.argv[1]).read_bytes()
     if len(ref) != FULL_SIZE:
         raise SystemExit("reference must be a 256 KB full dump")
-    if not ref[0x8010:0x801C] == b"01119700F000":
-        raise SystemExit("reference is not a 01119700F000 calibration (or is byte-swapped): %r"
+    fam = ref[0x8018:0x801C].decode("ascii", "replace")
+    if ref[0x8010:0x8018] != b"01119700" or fam not in FAMILIES:
+        raise SystemExit("reference is not a 01119700F000/EF00 calibration (or is byte-swapped): %r"
                          % ref[0x8010:0x8020])
+    if fam == "EF00":
+        use_ef00()
     # Cross-check every map struct against maps.json before emitting.
     for a, e in MAPS.items():
         addr = int(a, 16)
@@ -465,8 +513,8 @@ def main():
             var(p)
     full, n_full = build(ref, partial=False)
     part, n_part = build(ref, partial=True)
-    (ROOT / "docs" / "public" / "xdf" / "BMS46_01119700F000_full.xdf").write_text(full)
-    (ROOT / "docs" / "public" / "xdf" / "BMS46_01119700F000_partial.xdf").write_text(part)
+    (ROOT / "docs" / "public" / "xdf" / ("BMS46_01119700%s_full.xdf" % FAM)).write_text(full)
+    (ROOT / "docs" / "public" / "xdf" / ("BMS46_01119700%s_partial.xdf" % FAM)).write_text(part)
     # maps catalogue pages are produced by scripts/generate_site.py
     print("full.xdf: %d tables, partial.xdf: %d tables, maps.md: %d rows" % (n_full, n_part, len(MAPS)))
 

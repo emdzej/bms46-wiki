@@ -1,0 +1,389 @@
+
+// ===== 0x17d4 PROGRAM PRIMITIVE(RAM) entry=000017d4
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined2 FUN_000017d4(ushort *param_1,int param_2)
+
+{
+  undefined2 uVar1;
+  ushort uVar2;
+  char in_XF;
+  
+  uVar2 = Ram00fffa4e;
+  Ram00fffa4e = uVar2 | 0x6000;
+  _DAT_00005554 = 0x55;
+  _DAT_0000aaaa = 0xa0;
+  uVar2 = (ushort)param_2;
+  *param_1 = uVar2;
+  do {
+    DAT_fffffa27 = 0xaa;
+    if ((*param_1 & 0x80) == (uVar2 & 0x80)) {
+      uVar1 = 0;
+      goto LAB_00001856;
+    }
+  } while ((*param_1 & 0x20) == 0);
+  if ((*param_1 & 0x80) == (uVar2 & 0x80)) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = 1;
+    *param_1 = 0xf0;
+  }
+LAB_00001856:
+  uVar2 = Ram00fffa4e;
+  Ram00fffa4e = uVar2 & 0x9fff;
+  DAT_00ff82e2 = (ushort)(byte)(in_XF << 4 | (param_2 < 0) << 3 | (param_2 == 0) << 2);
+  return uVar1;
+}
+
+
+
+// ===== 0x1872 ERASE PRIMITIVE(RAM) entry=00001872
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+ushort FUN_00001872(ushort *param_1,undefined2 *param_2)
+
+{
+  ushort uVar1;
+  ushort uVar2;
+  undefined2 uVar3;
+  char in_XF;
+  char in_NF;
+  char in_ZF;
+  char in_VF;
+  byte in_CF;
+  
+  uVar2 = Ram00fffa4e;
+  Ram00fffa4e = uVar2 | 0x6000;
+  _DAT_0000aaaa = 0xaa;
+  _DAT_00005554 = 0x55;
+  *param_1 = 0x30;
+  do {
+    DAT_fffffa27 = 0xaa;
+    uVar2 = *param_1 & 0x80;
+    if (uVar2 != 0) {
+      uVar3 = 0;
+      goto LAB_000018e8;
+    }
+    uVar2 = *param_1 & 0x20;
+  } while (uVar2 == 0);
+  uVar3 = 2;
+  *param_1 = 0xf0;
+LAB_000018e8:
+  *(ushort **)(param_2 + 1) = param_1;
+  *(undefined4 *)(param_2 + 3) = 0;
+  *param_2 = uVar3;
+  uVar1 = Ram00fffa4e;
+  Ram00fffa4e = uVar1 & 0x9fff;
+  DAT_00ff82e2 = (ushort)(byte)(in_XF << 4 | in_NF << 3 | in_ZF << 2 | in_VF << 1 | in_CF);
+  return uVar2;
+}
+
+
+
+// ===== 0x34ca RAM copy entry=000034ca
+
+void FUN_000034ca(undefined1 *param_1,undefined1 *param_2,short param_3)
+
+{
+  param_3 = param_3 + -1;
+  do {
+    *param_1 = *param_2;
+    param_3 = param_3 + -1;
+    param_2 = param_2 + 1;
+    param_1 = param_1 + 1;
+  } while (param_3 != -1);
+  return;
+}
+
+
+
+// ===== 0x1e62 baud handler entry=00001e62
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00001e62(void)
+
+{
+  short sVar1;
+  short sVar2;
+  
+  sVar1 = 0;
+  for (sVar2 = 0;
+      (sVar2 < 0x13 &&
+      ((((&DAT_00003f20)[sVar2] != *(char *)(_DAT_00ff83a2 + 3) ||
+        ((&DAT_00003f21)[sVar2] != *(char *)(_DAT_00ff83a2 + 4))) ||
+       ((&DAT_00003f22)[sVar2] != *(char *)(_DAT_00ff83a2 + 5))))); sVar2 = sVar2 + 3) {
+    sVar1 = sVar1 + 1;
+  }
+  if (((sVar2 < 0x13) && (*(char *)(_DAT_00ff83a2 + 6) != '\0')) &&
+     (*(byte *)(_DAT_00ff83a2 + 6) < 0x1a)) {
+    DAT_00ff839c = (&DAT_00003f36)[sVar1];
+    v_WORD_00ff838a = *(undefined1 *)(_DAT_00ff83a2 + 6);
+    DAT_00ff839b = 1;
+    *(undefined1 *)(_v_BYTE_00ff83a6 + 2) = 0xa0;
+  }
+  else {
+    *(undefined1 *)(_v_BYTE_00ff83a6 + 2) = 0xb0;
+  }
+  v_BYTE_00ff83aa = 0;
+  return;
+}
+
+
+
+// ===== 0x1956 erase call wrap entry=00001956
+
+void FUN_00001956(void)
+
+{
+  FUN_00001ab0();
+  (*DAT_00ff883c)();
+  return;
+}
+
+
+
+// ===== 0x1b52 frame parse entry=00001b52
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_00001b52(void)
+
+{
+  DAT_00ff83a0 = 1;
+  DAT_00ff83a1 = 0;
+  _DAT_00ff83a2 = 0;
+  _v_BYTE_00ff83a6 = 0;
+  v_BYTE_00ff83ab = 0;
+  v_Engine_Knock1 = 0;
+  v_Engine_Knock4 = 0;
+  FUN_00003002();
+  if ((v_BYTE_00ff83b8 & 1) == 0) {
+    FUN_00003094();
+    FUN_00001f40();
+  }
+  else {
+    FUN_000030c0();
+    if ((DAT_00ff8000 & 0x20) != 0) {
+      v_BYTE_00ff83b8 = v_BYTE_00ff83b8 | 0x20;
+    }
+    FUN_00001f02();
+  }
+  FUN_00002fe2();
+  return 0;
+}
+
+
+
+// ===== 0xfd8 frame recv? entry=00000fd8
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00000fd8(undefined4 param_1,undefined4 param_2)
+
+{
+  _DAT_00ff83a2 = param_1;
+  _v_BYTE_00ff83a6 = param_2;
+  return;
+}
+
+
+
+// ===== 0x12a0 reset sci init entry=00001112
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00001112(void)
+
+{
+  int iVar1;
+  
+  iVar1 = DAT_00ff82d4;
+  if ((((DAT_00ff8375 & 0x10) != 0) && (_DAT_00ff8386 <= DAT_00ff82d4)) &&
+     (DAT_00ff82d4 - _DAT_00ff8386 < 0x14)) {
+    DAT_00ff8375 = DAT_00ff8375 & 0xef;
+    FUN_00001660(4);
+  }
+  if ((((DAT_00ff8375 & 1) != 0) && (_DAT_00ff8376 <= iVar1)) && (iVar1 - _DAT_00ff8376 < 0x14)) {
+    DAT_00ff8375 = DAT_00ff8375 & 0xfe;
+    FUN_00001660(2);
+  }
+  if ((((DAT_00ff8375 & 2) != 0) && (_DAT_00ff837a <= iVar1)) && (iVar1 - _DAT_00ff837a < 0x19)) {
+    DAT_00ff8375 = DAT_00ff8375 & 0xfd;
+  }
+  if (((DAT_00ff836a & 2) != 0) && ((DAT_00ff836a & 4) != 0)) {
+    FUN_00001398(DAT_00ff836c);
+    DAT_00ff836a = DAT_00ff836a & 0xfd;
+    DAT_00ff836c = 0;
+  }
+  if ((DAT_00ff8375 & 4) != 0) {
+    if ((DAT_00ff836a & 4) == 0) {
+      if ((_DAT_00ff837e <= iVar1) && (iVar1 - _DAT_00ff837e < 500)) {
+        DAT_00ff8375 = DAT_00ff8375 & 0xfb;
+        DAT_00ff8361 = DAT_00ff8361 | 1;
+        DAT_00ff839e = 1;
+      }
+    }
+    else {
+      DAT_00ff8361 = DAT_00ff8361 | 2;
+      DAT_00ff8375 = DAT_00ff8375 & 0xfb;
+    }
+  }
+  if ((((DAT_00ff8375 & 8) != 0) && (_DAT_00ff8382 <= iVar1)) && (iVar1 - _DAT_00ff8382 < 30000)) {
+    DAT_00ff8375 = DAT_00ff8375 & 0xf7;
+    DAT_00ff836a = DAT_00ff836a | 8;
+    FUN_00000fea();
+  }
+  if ((DAT_00ff8361 != 0) && ((DAT_00ff8375 & 2) == 0)) {
+    FUN_00000e88();
+  }
+  if (DAT_00ff8375 == 0) {
+    if (DAT_00ff836a != 0) {
+      if ((DAT_00ff836a & 0x10) == 0) {
+        return;
+      }
+      if (DAT_00ff836c != 0) {
+        FUN_00001398(DAT_00ff836c);
+        DAT_00ff836c = 0;
+      }
+      if (_DAT_00ff8370 != 0) {
+        FUN_00000e5a(_DAT_00ff8370);
+        _DAT_00ff8370 = 0;
+      }
+      DAT_00ff836a = 0;
+    }
+    v_Engine_TPS_Voltage_Byte = 0;
+    FUN_000008ee(0x5b4);
+  }
+  return;
+}
+
+
+
+// ===== 0x1750 sci tx/rx entry=000016ec
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_000016ec(void)
+
+{
+  int iVar1;
+  
+  iVar1 = _v_BYTE_00ff8396;
+  if ((v_MAF_Limp_Mode == '\x02') && (_v_BYTE_00ff8396 != 0)) {
+    _v_BYTE_00ff8396 = 0;
+    FUN_00000be4(iVar1);
+  }
+  iVar1 = _v_BYTE_00ff8396;
+  if (_v_BYTE_00ff8396 != 0) {
+    if (((*(short *)(_v_BYTE_00ff8396 + 0x108) != 0) &&
+        (*(int *)(_v_BYTE_00ff8396 + 0x104) + 0x14U <= DAT_00ff82d4)) &&
+       ((DAT_00ff82d4 - *(int *)(_v_BYTE_00ff8396 + 0x104)) - 0x14 < 0x14)) {
+      _v_BYTE_00ff8396 = 0;
+      v_MAF_Limp_Mode = 2;
+      FUN_00000be4(iVar1);
+      return;
+    }
+    v_MAF_Limp_Mode = '\x01';
+  }
+  return;
+}
+
+
+
+// ===== 0x33d0 sci reinit entry=00003292
+
+void FUN_00003292(void)
+
+{
+  Ram00fff200 = 0x4006;
+  Ram00fff204 = 0x4044;
+  DAT_00fff208 = 0;
+  Ram00fff20a = 0xb3;
+  Ram00fff230 = 0xf9;
+  Ram00fff232 = 0x3f;
+  Ram00fff234 = 0;
+  Ram00fff236 = 0;
+  Ram00fff238 = 0;
+  Ram00fff23a = 0;
+  Ram00fff23c = 0;
+  Ram00fff23e = 0;
+  Ram00fff240 = 0;
+  Ram00fff242 = 0;
+  Ram00fff244 = 0xf9;
+  Ram00fff246 = 0xfb;
+  Ram00fff248 = 0xc0;
+  Ram00fff24a = 0xf8;
+  Ram00fff24c = 0xf4;
+  Ram00fff24e = 0xf5;
+  Ram00fff250 = 0xf6;
+  Ram00fff252 = 0xfa;
+  Ram00fff254 = 0xf2;
+  Ram00fff256 = 0xc2;
+  Ram00fff258 = 0xf1;
+  Ram00fff25a = 0xf7;
+  Ram00fff25c = 0xc1;
+  Ram00fff25e = 0xc3;
+  Ram00fff260 = 0xf0;
+  Ram00fff262 = 0xf3;
+  Ram00fff264 = 0x3f;
+  Ram00fff266 = 0;
+  Ram00fff268 = 0;
+  Ram00fff26a = 0;
+  Ram00fff26c = 0;
+  Ram00fff26e = 0;
+  Ram00fff270 = 0;
+  Ram00fff272 = 0;
+  Ram00fff274 = 0;
+  Ram00fff276 = 0;
+  Ram00fff278 = 0;
+  Ram00fff27a = 0;
+  Ram00fff27c = 0;
+  Ram00fff27e = 0;
+  DAT_00fff20c = 0xa3;
+  Ram00fff20e = 0x110a;
+  return;
+}
+
+
+
+============ callers of key fns ============
+
+-- callers of 0x22e8 write-dispatch --
+
+-- callers of 0x1e62 baud --
+
+-- callers of 0x2a70 finalize --
+  from 000024c8 in 000022e8 UNCONDITIONAL_CALL
+
+-- callers of 0x1910 flashdrv --
+  from 00003076 in 00003002 UNCONDITIONAL_CALL
+  from 00002b56 in 00002a70 UNCONDITIONAL_CALL
+  from 00002ae4 in 00002a70 UNCONDITIONAL_CALL
+  from 00002b16 in 00002a70 UNCONDITIONAL_CALL
+  from 00002b86 in 00002a70 UNCONDITIONAL_CALL
+  from 00002bda in 00002a70 UNCONDITIONAL_CALL
+  from 00002c22 in 00002a70 UNCONDITIONAL_CALL
+  from 00002c6c in 00002a70 UNCONDITIONAL_CALL
+  from 00002cb8 in 00002a70 UNCONDITIONAL_CALL
+  from 0000244e in 000022e8 UNCONDITIONAL_CALL
+  from 00002536 in 000022e8 UNCONDITIONAL_CALL
+  from 0000259c in 000022e8 UNCONDITIONAL_CALL
+  from 000025e0 in 000022e8 UNCONDITIONAL_CALL
+  from 000026b4 in 000022e8 UNCONDITIONAL_CALL
+
+-- callers of 0x1b52 frameparse --
+  from 00000f8c in 00000f8a UNCONDITIONAL_CALL
+
+-- callers of 0xfd8 fd8 --
+  from 00000cb8 in 00000be4 UNCONDITIONAL_CALL
+
+============ raw bytes ============
+baudtab 0x3f20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+range-table 0x36e0 0x36e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+uprog/erase 0x373a: 00 00 00 00 00 00
+
+============ seed/key hunt (boot refs to BMW / 0x90 handler) ============

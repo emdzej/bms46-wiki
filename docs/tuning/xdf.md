@@ -1,11 +1,19 @@
 # TunerPro XDF
 
-Definitions for the **`01119700F000`** program family (all known calibrations except the `EF00` program).
+Definitions for both known program families. Pick the one matching the ident at ROM `0x8010`:
+`01119700F000…` or `01119700EF00…`.
 
 | File | For | Contents |
 |---|---|---|
 | [BMS46_01119700F000_full.xdf](/xdf/BMS46_01119700F000_full.xdf) | 256 KB full dump (file offset = ROM address) | 241 tables, 2 constants |
 | [BMS46_01119700F000_partial.xdf](/xdf/BMS46_01119700F000_partial.xdf) | 32 KB partial / "cal" dump (file offset 0 = ROM `0x8010`) | 238 tables, 1 constant |
+| [BMS46_01119700EF00_full.xdf](/xdf/BMS46_01119700EF00_full.xdf) | EF00, 256 KB full dump | 241 tables, 2 constants (no EWS patch) |
+| [BMS46_01119700EF00_partial.xdf](/xdf/BMS46_01119700EF00_partial.xdf) | EF00, 32 KB partial dump | 238 tables, 1 constant |
+
+The EF00 XDFs use the same map names as F000, at EF00 addresses and with the
+relocated RAM variables (see [Variants](/layout/variants#the-ef00-family)). The
+names are carried over from F000 through aligned code, and the XDFs were generated
+from a single EF00 calibration (Q20G).
 
 The partial XDF leaves out the three sensor linearisation tables, which live in the program area.
 
@@ -13,7 +21,7 @@ The partial XDF leaves out the three sensor linearisation tables, which live in 
 
 - Every map struct as an `XDFTABLE`. **Axes are read from the binary** (`mmedaddress` on the X/Y axes), because BMS46 stores breakpoints inside each map struct. Big-endian, unsigned, 8- or 16-bit.
 - Physical scaling (`MATH`) and units taken from the map's input/output RAM variables. Unidentified variables are exposed raw (`X`).
-- Categories matching the [map catalogue](/maps/). Unidentified maps are titled `Unknown_<address>`.
+- Categories matching the [map catalogue](/maps/). Every map is now named; maps renamed after review keep their old name in the description ("Previously named …").
 - Calibration ident, Kennung and stored CRC words, for information.
 
 ## Workflow

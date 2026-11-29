@@ -656,13 +656,15 @@ Looked up once at crank end in FUN_0001be92; FUN_000174e2: if (847d*10 < (timer-
 | Data | `0x08D35` |
 | Used by | `FUN_1BE92` |
 
-### Warmup_ICV_Idle_Duration
+### Warmup_Ignition_Offset_Idle_Duration
 
-Duration (x10 run-time units) of the post-start idle air-increase (8D6E offset) vs coolant; 102 only in 18.75-31.5 C start window, 0 elsewhere.
+Duration (x10 run-time units) of the post-start idle ignition offset (map 8D6E) vs coolant; after it expires bit 0x10 of ff847c drops the offset.
 
 ::: tip Identified from the decompiled program (confidence: medium)
-Looked up at crank end (FUN_0001be92); FUN_000174e2: time > 847e*10 sets 847c bit 0x10, which disables the 8D6E offset in the idle branch.
+FUN_000174e2: time > 847e*10 sets 847c|0x10, which drops map 8D6E from the idle value of 8478. 8478 is an ignition offset (FUN_00017314: ign = 8489+8478+8419-60-84f0-840c), not an ICV/air index.
 :::
+
+*Previously named `Warmup_ICV_Idle_Duration`.*
 
 | | |
 |---|---|
@@ -674,13 +676,15 @@ Looked up at crank end (FUN_0001be92); FUN_000174e2: time > 847e*10 sets 847c bi
 | Data | `0x08D4C` |
 | Used by | `FUN_1BE92` |
 
-### Warmup_ICV_PartLoad_Duration
+### Warmup_Ignition_Offset_PartLoad_Duration
 
-Duration (x10 run-time units) of the off-idle 8D98x8E68 warm-up air index offset vs coolant; 102 only in 18.75-31.5 C start window.
+Duration (x10 run-time units) of the post-start part-load ignition offset (map 8D98 x 8E68) vs coolant.
 
 ::: tip Identified from the decompiled program (confidence: medium)
-Looked up at crank end (FUN_0001be92); FUN_000174e2: time > 847f*10 sets 847c bit 0x80, which skips the 8D98*8E68 term.
+FUN_000174e2: time > 847f*10 sets 847c|0x80, which skips (8D98-30)*8E68 term of ignition offset 8478 (see FUN_00017314).
 :::
+
+*Previously named `Warmup_ICV_PartLoad_Duration`.*
 
 | | |
 |---|---|
@@ -692,13 +696,15 @@ Looked up at crank end (FUN_0001be92); FUN_000174e2: time > 847f*10 sets 847c bi
 | Data | `0x08D66` |
 | Used by | `FUN_1BE92` |
 
-### Warmup_ICV_Idle_Offset
+### Warmup_Ignition_Offset_Idle
 
-Post-start idle air-index offset vs coolant (30 neutral, 17 at ~18-40 C -> ~+20 ICV duty via 89DA) active until timer 8D3A expires; likely catalyst-heating idle air increase in the cold-start test window.
+Post-start idle ignition offset vs coolant, written to ff8478 (30 raw = 0 deg, 0.75 deg/bit). 17 at ~18-40 C = about -9.75 deg: cold-start catalyst-heating retard. ICV map 89DA adds air to compensate.
 
 ::: tip Identified from the decompiled program (confidence: medium)
-FUN_000174e2: if !(847c&0x10) uVar2 = map8D6E + map8D88 - 30 (clamped >=0) -> v_BYTE_00ff8478 -> ICV map 89DA in FUN_00016452.
+FUN_000174e2 idle branch: 8478 = 8D88 + 8D6E - 30 until 8D3A timer; 8478 is added to ignition in FUN_00017314 (30 = 0). Data 17 at 18..40 C = -13 counts (~-9.75 deg at 0.75 deg/bit) = cat-heating retard; ICV compensates via 89DA.
 :::
+
+*Previously named `Warmup_ICV_Idle_Offset`.*
 
 | | |
 |---|---|
@@ -710,13 +716,15 @@ FUN_000174e2: if !(847c&0x10) uVar2 = map8D6E + map8D88 - 30 (clamped >=0) -> v_
 | Data | `0x08D80` |
 | Used by | `FUN_174E2` |
 
-### Warmup_ICV_Idle_Base
+### Warmup_Ignition_Offset_Idle_Base
 
-Base warm-up air index (v_BYTE_00ff8478, 30 = neutral) at idle vs coolant (flat 30).
+Base value of the idle ignition offset ff8478 (30 = neutral; flat 30 in Q28G).
 
 ::: tip Identified from the decompiled program (confidence: medium)
-FUN_000174e2 idle branch: cVar7 = map8D88 [+ map8D6E - 30 while 847e timer active] -> v_BYTE_00ff8478; FUN_00016452 (ICV) adds map89DA(8478) (40 at index 5 -> 0 at 30) to idle duty when 847c&0x40 (8478 != 30).
+FUN_000174e2: idle base of ignition offset 8478 (30 = neutral, flat 30 in Q28G). Output goes to ignition (FUN_00017314), not ICV.
 :::
+
+*Previously named `Warmup_ICV_Idle_Base`.*
 
 | | |
 |---|---|
@@ -728,13 +736,15 @@ FUN_000174e2 idle branch: cVar7 = map8D88 [+ map8D6E - 30 while 847e timer activ
 | Data | `0x08D95` |
 | Used by | `FUN_174E2` |
 
-### Warmup_ICV_PartLoad_Offset
+### Warmup_Ignition_Offset_PartLoad
 
-Off-idle warm-up air-index target vs coolant (30 neutral, down to 0 at ~28-50 C); (value-30) weighted by 8E68 and added to the index while timer 8D54 runs.
+Post-start part-load ignition offset vs coolant (30 = 0; down to about -22.5 deg at 36-50 C), weighted by 8E68 and added to ff8478 while timer 8D54 runs.
 
 ::: tip Identified from the decompiled program (confidence: medium)
-FUN_000174e2: if !(847c&0x80) uVar2 += (map8D98-30)*lookup3D(8E68)>>8 -> v_BYTE_00ff8478; off idle 8478 only feeds ICV map 88A0 (all zeros), so inert in this cal.
+FUN_000174e2 off-idle: 8478 += (8D98-30)*8E68/256 while 8D54 timer runs; data 30 -> 0 (up to -30 counts ~ -22.5 deg) at 36..50 C. Feeds ignition sum in FUN_00017314 (live), not only ICV map 88A0.
 :::
+
+*Previously named `Warmup_ICV_PartLoad_Offset`.*
 
 | | |
 |---|---|
@@ -746,13 +756,15 @@ FUN_000174e2: if !(847c&0x80) uVar2 += (map8D98-30)*lookup3D(8E68)>>8 -> v_BYTE_
 | Data | `0x08DAC` |
 | Used by | `FUN_174E2` |
 
-### Warmup_ICV_PartLoad_Base
+### Warmup_Ignition_Offset_PartLoad_Base
 
-Off-idle base warm-up air index vs coolant (36 cold -> 30), used only when RPM <= c_8CD6 and Load <= c_8CD7 (c_8CD7=0, so effectively unused); else 30.
+Off-idle base of the ignition offset ff8478; only used when RPM <= c_8CD6 and load <= c_8CD7 (0 in Q28G), so effectively never.
 
 ::: tip Identified from the decompiled program (confidence: medium)
-FUN_000174e2: if (c_8CD6 < RPM || c_8CD7 < Load) uVar2 = 0x1e else uVar2 = map8DB6, 847c|=0x20.
+FUN_000174e2: off-idle base of 8478 used only when RPM <= c_8CD6(0xA3) and Load <= c_8CD7(0) -> effectively never; else 30. Ignition offset, not air index.
 :::
+
+*Previously named `Warmup_ICV_PartLoad_Base`.*
 
 | | |
 |---|---|
@@ -802,13 +814,15 @@ FUN_000174e2: used with 8CE6 when !(847c&2); same axes and data as 8DCC.
 | Data | `0x08E36` |
 | Used by | `FUN_174E2` |
 
-### Warmup_ICV_PartLoad_Weight
+### Warmup_Ignition_Offset_PartLoad_Weight
 
-RPM x load window weight (/256; 0 outside ~1200-2800 rpm / mid load, up to 255 inside) of the off-idle warm-up air-index offset 8D98.
+RPM x load weight (/256) applied to the part-load warm-up ignition offset 8D98; active window about 1200-2800 rpm / 23-69 load.
 
 ::: tip Identified from the decompiled program (confidence: medium)
-FUN_000174e2: ((map8D98-30) * lookup3D(8E68)) >> 8.
+FUN_000174e2: ((8D98-30)*lookup(8E68))>>8 added to ignition offset 8478; RPM x load window ~1200-2800 rpm / 23-69 load.
 :::
+
+*Previously named `Warmup_ICV_PartLoad_Weight`.*
 
 | | |
 |---|---|
@@ -821,13 +835,15 @@ FUN_000174e2: ((map8D98-30) * lookup3D(8E68)) >> 8.
 | Data | `0x08E82` |
 | Used by | `FUN_174E2` |
 
-### Idle_Periodic_Pulse_Level
+### Idle_Periodic_Ignition_Offset
 
-Value of v_BYTE_00ff8489 (index into ICV map 8B76) during the periodic idle intervention vs coolant (flat 30 = neutral).
+Ignition offset written to ff8489 during the periodic idle intervention (30 = 0; flat 30 in Q28G, so inert). Also indexes ICV map 8B76.
 
 ::: tip Identified from the decompiled program (confidence: medium)
-FUN_00017732: when idle counter 848a expires, 8488|=0x80 and 8489 = map8EA6; FUN_00016452 adds map8B76(8489) and forces ICV_Added_Min_Duty while 8488&0x80 (both ICV maps all zero -> feature inert in this cal).
+FUN_00017732: at pulse start 8489 = map8EA6, reset to 30 at end; 8489 is added to the ignition sum in FUN_00017314 (30 = 0). Also indexes ICV map 8B76. Flat 30 -> inert.
 :::
+
+*Previously named `Idle_Periodic_Pulse_Level`.*
 
 | | |
 |---|---|
@@ -893,6 +909,24 @@ FUN_0002b45a: RPM breakpoints c_98A4..A7 and load c_98A8..AB (= map axes) select
 | Output | `BYTE_00ff862a` *(unidentified, raw)* |
 | Data | `0x098AC` |
 | Used by | `FUN_2B45A` |
+
+### Catalyst_Monitor_Cell_Adapt_Init
+
+Init vector (9 bytes, -99/256 each) for the catalyst-monitor per-cell learned offsets ff9824/ff982e; copied at power-up (c_97C2 = 0) and on fault-memory clear. Never used as a lookup table.
+
+::: tip Identified from the decompiled program (confidence: high)
+FUN_0002aca2 @0x2acb2 'movea.l #0x98d0,A1' (0x98D0 = this struct's data area) copies the 9 data bytes to ff9824[9] and as sign-extended <<4 words to ff982e[9] whenever c_97C2 == 0 (it is 0 in Q28G). Callers: power-up init list at 0x107a8 and fault-memory/adaptation clear FUN_00026d3e @0x26fbe. ff982e[cell] is the per-cell learned offset of the catalyst-efficiency monitor FUN_0002b45a (cells chosen via map 0x9896, ratio post/pre-cat activity, DTC 0x41); ff9824 is the byte copy, saved to ff9790 by FUN_000251ce and read out by FUN_00033eaa/33f10. Data 9 x 0x9D = -99/256 (~-0.39 ratio) initial offset. The header (in_x ff8641, in_z ff8640, out ff8642, axes 1/2/3) is never interpreted: no pea/move of 0x98BC, no lookup call, and ff8640..42 have no code refs.
+:::
+
+| | |
+|---|---|
+| Type | Byte 3D, 3 × 3 |
+| Struct (ROM) | `0x098BC` |
+| Struct (32 KB partial) | `0x18AC` |
+| Rows (X) | `BYTE_00ff8641` *(unidentified, raw)* — axis @ `0x098CA` |
+| Columns (Z) | `BYTE_00ff8640` *(unidentified, raw)* — axis @ `0x098CD` |
+| Output | `BYTE_00ff8642` *(unidentified, raw)* |
+| Data | `0x098D0` |
 
 ### Decel_Reinstate_Fuel_Factor_Dyn
 
