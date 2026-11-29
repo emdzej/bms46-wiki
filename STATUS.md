@@ -24,7 +24,7 @@ Three repos are involved — this one (the wiki), **nfsx** (read support),
 ## Repos & latest commits (all `main`, pushed)
 
 - **bms46-wiki** — the wiki (see `git log`).
-- **nfsx** @ `5b071dd` — BMS46 read-only directmode (`--variant BMS46`), docs snapshot in `docs/bms46/` pointing here. Only untracked `apps/web/dist-embedded/` (build output).
+- **nfsx** @ `1a468c5` — BMS46 read-only directmode (`--variant BMS46`). `docs/bms46/README.md` is only a pointer here: **all BMS46 knowledge lives in this wiki**, don't duplicate it in nfsx. Only untracked `apps/web/dist-embedded/` (build output).
 - **tunex** @ `277b08d` — "read XDF axis breakpoints from the binary". Only untracked `apps/web/dist-embedded/`.
 
 ## What's reproducible from this repo
