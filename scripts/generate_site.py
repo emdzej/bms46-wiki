@@ -21,6 +21,7 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -209,16 +210,60 @@ def write_variables():
 
 TYPE_LABEL = {"power": "Power", "mass": "Ground", "analog": "Analog in", "digital_pwm": "PWM",
               "digital_bit": "Digital", "digital_data": "Data bus"}
+# Colours chosen to read on both light and dark themes.
+TYPE_COLOR = {"power": "#c0392b", "mass": "#555b61", "analog": "#2d8a4e", "digital_pwm": "#b5820a",
+              "digital_bit": "#8e44ad", "digital_data": "#1c6ef2", "": "#888888"}
+
+
+def _pin_grid_svg(mod, pins):
+    """One module as a grid of pin cells coloured by signal type."""
+    per_row = 13
+    cw, ch, gap, pad, top = 46, 34, 4, 2, 22
+    keys = sorted(pins, key=int)
+    rows = (len(keys) + per_row - 1) // per_row
+    w = pad * 2 + per_row * (cw + gap)
+    h = top + pad * 2 + rows * (ch + gap)
+    out = ['<svg viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" role="img" '
+           'aria-label="BMS46 connector module %s" style="max-width:%dpx;width:100%%;height:auto">'
+           % (w, h, mod, w)]
+    out.append('<text x="%d" y="15" font-size="13" font-weight="600" fill="currentColor" '
+               'font-family="sans-serif">Module %s (%d pins)</text>' % (pad, mod, len(keys)))
+    for i, k in enumerate(keys):
+        d = pins[k]
+        col, row = i % per_row, i // per_row
+        x = pad + col * (cw + gap)
+        y = top + pad + row * (ch + gap)
+        fill = TYPE_COLOR.get(d.get("type"), "#888888")
+        out.append('<rect x="%d" y="%d" width="%d" height="%d" rx="4" fill="%s"><title>Pin %s: %s - %s</title></rect>'
+                   % (x, y, cw, ch, fill, k, escape(d["name"]), escape(d.get("fullname", ""))))
+        out.append('<text x="%d" y="%d" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="monospace">%s</text>'
+                   % (x + cw / 2, y + 13, k))
+        nm = d["name"]
+        nm = nm if len(nm) <= 7 else nm[:6] + "\u2026"
+        out.append('<text x="%d" y="%d" font-size="8" fill="#fff" text-anchor="middle" font-family="monospace">%s</text>'
+                   % (x + cw / 2, y + 26, escape(nm)))
+    out.append("</svg>")
+    return "".join(out)
+
+
+def _legend():
+    items = "".join(
+        '<span style="display:inline-flex;align-items:center;gap:.35em;margin-right:1em">'
+        '<span style="width:.85em;height:.85em;border-radius:3px;background:%s;display:inline-block"></span>%s</span>'
+        % (TYPE_COLOR[t], lbl) for t, lbl in TYPE_LABEL.items())
+    return '<p style="line-height:2">%s</p>' % items
 
 
 def write_pinout():
     lines = ["# ECU pinout", "",
              "BMS46 harness connector, five modules. Pin data from",
              "[Bartek0x00/BMS46-Wiki](https://github.com/Bartek0x00/BMS46-Wiki). **Software** names the MC68336",
-             "peripheral driving the pin where known (QSM = queued serial module, TPU = time processor unit, …).", "",
-             "![BMS46 connector](/img/connector.svg)", ""]
+             "peripheral driving the pin where known (QSM = queued serial module, TPU = time processor unit, SCI,",
+             "QADC, \u2026). Hover a cell in the diagrams for the full signal name.", "",
+             _legend(), ""]
     for m in sorted(PINS, key=int):
-        lines += ["## Module %s" % m, "", "| Pin | Signal | Description | Type | Direction | Software |", "|---|---|---|---|---|---|"]
+        lines += ['<figure style="margin:0 0 1.5rem">', _pin_grid_svg(m, PINS[m]), "</figure>", ""]
+        lines += ["| Pin | Signal | Description | Type | Direction | Software |", "|---|---|---|---|---|---|"]
         for p in sorted(PINS[m], key=int):
             d = PINS[m][p]
             sw = d.get("software", "")

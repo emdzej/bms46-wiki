@@ -7,7 +7,7 @@ This wiki stands on other people's reverse-engineering work.
 The original BMS46 research project, MIT licensed. Used here:
 
 - **Map definitions** (`maps.json`: 239 map structs, names, summaries) and **RAM variables** (`variables.json`: 253 variables with scaling). These are the basis of the [map catalogue](/maps/), [variables](/variables) and the XDFs.
-- **Pinout** (`connector_map.json`, connector drawing) on the [pinout page](/pinout).
+- **Pinout** (`connector_map.json`) on the [pinout page](/pinout).
 - Map struct formats and lookup-routine analysis (`notes.c`, map viewer), the CRC-16/ARC table (`checksum.py`), the decompiled SGBD used for the [DS2 page](/communication/ds2), and the reference dumps used for validation.
 
 ## [XeTK/BMW-BMS46-Flasher](https://github.com/XeTK/BMW-BMS46-Flasher)

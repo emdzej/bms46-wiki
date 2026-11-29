@@ -87,6 +87,14 @@
     <DALINK index="0" />
     <MATH equation="X"><VAR id="X" /></MATH>
   </XDFCONSTANT>
+  <XDFPATCH uniqueid="0x104">
+    <title>[PATCH] EWS delete (EXPERIMENTAL)</title>
+    <description>EXPERIMENTAL, NOT verified on hardware. Removes the EWS/immobilizer 'released' test from the ignition and injection arming gates so the engine runs without a matching EWS module. Bench/standalone use only; can prevent starting if wrong.&#013;&#010;Program region - requires a full-flash write, not calibration-only. Recompute the program CRC after applying (bms46_checksum.py --fix).&#013;&#010;FUN_0001B7D6 (inverted gate, 0x1B7FA / 0x1B840) may also need patching; validate on a bench.&#013;&#010;See https://bms46-wiki.emdzej.pl/tuning/ews-delete</description>
+    <CATEGORYMEM index="0" category="13" />
+    <XDFPATCHENTRY name="Ignition bank A gate" address="0x1A74E" datasize="0x2" patchdata="4E71" basedata="670E" />
+    <XDFPATCHENTRY name="Ignition bank B gate" address="0x1A7D0" datasize="0x2" patchdata="4E71" basedata="670E" />
+    <XDFPATCHENTRY name="Injection gate" address="0x1B774" datasize="0x2" patchdata="4E71" basedata="671C" />
+  </XDFPATCH>
   <XDFTABLE uniqueid="0x1000" flags="0x0">
     <title>DISA_Enable</title>
     <description>Engine_RPM based threshold needed to activate DISA in normal run (disabled/closed -&gt; enabled/open)&#013;&#010;Engine_DISA_ON_Load = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x08164 (ROM)</description>

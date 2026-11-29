@@ -1,5 +1,5 @@
-maps.json, variables.json and connector_map.json in this directory, and
-docs/public/img/connector.svg, are taken from BMS46-Wiki by Bartek0x00:
+maps.json, variables.json and connector_map.json in this directory are taken
+from BMS46-Wiki by Bartek0x00:
 https://github.com/Bartek0x00/BMS46-Wiki
 
 MIT License

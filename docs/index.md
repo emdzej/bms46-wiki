@@ -28,7 +28,7 @@ features:
     details: All five connector modules with signal names and the MC68336 peripheral behind each pin.
     link: /pinout
   - title: Read it with nfsx
-    details: Dump a BMS46 over K-line from the command line or the browser with nfsx.
+    details: Dump a BMS46 over K-line from the command line, or in the browser at nfsx.bimmerz.app.
     link: /tools/nfsx
   - title: TunerPro XDF
     details: Definitions for full and partial dumps of the 01119700F000 family. Also loads in tunex.

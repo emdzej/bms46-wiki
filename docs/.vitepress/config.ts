@@ -17,6 +17,7 @@ export default defineConfig({
       { text: 'Pinout', link: '/pinout' },
       { text: 'XDF', link: '/tuning/xdf' },
       { text: 'nfsx', link: '/tools/nfsx' },
+      { text: 'nfsx app ↗', link: 'https://nfsx.bimmerz.app' },
     ],
     sidebar: [
       { text: 'ECU', items: [
@@ -34,6 +35,7 @@ export default defineConfig({
       { text: 'Tools & tuning', items: [
         { text: 'Reading with nfsx', link: '/tools/nfsx' },
         { text: 'TunerPro XDF', link: '/tuning/xdf' },
+        { text: 'EWS delete', link: '/tuning/ews-delete' },
       ] },
       { text: 'About', items: [
         { text: 'Research notes', link: '/research/notes' },
@@ -45,6 +47,7 @@ export default defineConfig({
     editLink: { pattern: 'https://github.com/emdzej/bms46-wiki/edit/main/docs/:path' },
     footer: {
       message: 'Built on <a href="https://github.com/Bartek0x00/BMS46-Wiki">Bartek0x00/BMS46-Wiki</a> and <a href="https://github.com/XeTK/BMW-BMS46-Flasher">XeTK/BMW-BMS46-Flasher</a>. Not affiliated with BMW.',
+      copyright: '© Michał Jaskólski · <a href="https://emdzej.pl">emdzej.pl</a>',
     },
   },
 })

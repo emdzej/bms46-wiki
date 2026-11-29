@@ -28,6 +28,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MAPS = json.loads((ROOT / "data" / "maps.json").read_text())
 VARS = json.loads((ROOT / "data" / "variables.json").read_text())
+# Optional overlay: names/descriptions recovered from the decompiled program.
+_IDENT_PATH = ROOT / "data" / "identified.json"
+IDENT = json.loads(_IDENT_PATH.read_text()) if _IDENT_PATH.exists() else {}
+for _k, _v in IDENT.get("variables", {}).items():
+    if _k in VARS and _v.get("name"):
+        VARS[_k] = dict(VARS[_k], name=_v["name"])
 
 FULL_SIZE = 0x40000
 PARTIAL_BASE = 0x8010  # ROM address of byte 0 in a 32 KB "partial" dump
@@ -112,7 +118,14 @@ def scaled_range(v, w):
     return min(a, b), max(a, b)
 
 
+def ident_of(addr):
+    return IDENT.get("maps", {}).get("%06x" % addr)
+
+
 def title_of(addr, entry):
+    extra = ident_of(addr)
+    if extra and extra.get("name"):
+        return extra["name"]
     n = entry["name"]
     return "Unknown_%05X" % addr if PLACEHOLDER.match(n) else n
 
@@ -134,8 +147,9 @@ UNIDENTIFIED = "Unidentified (address only)"
 CATEGORIES = [c for c, _ in CATEGORY_RULES] + [OTHER, UNIDENTIFIED, "Identification / checksum"]
 
 
-def category_of(entry):
-    n = entry["name"]
+def category_of(entry, addr=None):
+    extra = ident_of(addr) if addr is not None else None
+    n = extra["name"] if extra and extra.get("name") else entry["name"]
     if PLACEHOLDER.match(n):
         return UNIDENTIFIED
     for cat, prefixes in CATEGORY_RULES:
@@ -199,8 +213,12 @@ def label_axis_xml(axis_id, label):
 def describe(addr, entry, m, base):
     vin = var(m["in_x"])
     parts = []
-    if entry["summary"]:
-        parts.append(entry["summary"])
+    extra = ident_of(addr)
+    summary = (extra or {}).get("summary") or entry["summary"]
+    if summary:
+        parts.append(summary)
+    if extra:
+        parts.append("Identified from the decompiled program (confidence: %s)." % extra.get("confidence", "?"))
     if m["kind"] == "3D":
         vz = var(m["in_z"])
         parts.append("%s = f(%s [rows], %s [cols])" % (var(m["out"])["name"], vin["name"], vz["name"]))
@@ -208,7 +226,7 @@ def describe(addr, entry, m, base):
         parts.append("%s = f(%s)" % (var(m["out"])["name"], vin["name"]))
     parts.append("%s %s %dx%d, struct @0x%05X (ROM)" % (
         entry["datatype"], entry["dim"], m["nx"], m["nz"], addr))
-    if PLACEHOLDER.match(entry["name"]):
+    if PLACEHOLDER.match(entry["name"]) and not extra:
         parts.append("Not yet identified - name is the struct address.")
     if any(var_is_placeholder(var(p)) for p in m["ptrs"]):
         parts.append("One or more variables are unidentified; their scaling is raw (X).")
@@ -224,7 +242,7 @@ def table_xml(uid, addr, entry, m, base):
         '  <XDFTABLE uniqueid="0x%X" flags="0x0">' % uid,
         "    <title>%s</title>" % escape(title),
         "    <description>%s</description>" % describe(addr, entry, m, base),
-        '    <CATEGORYMEM index="0" category="%d" />' % cat_index(category_of(entry)),
+        '    <CATEGORYMEM index="0" category="%d" />' % cat_index(category_of(entry, addr)),
     ]
     if m["kind"] == "3D":
         # data[nx][nz] row-major: rows follow the first axis (in_x),
@@ -295,6 +313,46 @@ def ident_table_xml(uid, title, desc, addr, length):
     ])
 
 
+# EWS-delete patch: NOP the `beq` after `btst #7,(ff8682)` (the EWS
+# "released" test) in the ignition/injection arming gates. Program region,
+# full dump only. EXPERIMENTAL — see docs/tuning/ews-delete.md. basedata is
+# the stock bytes so TunerPro can revert.
+EWS_PATCH = [
+    ("Ignition bank A gate", 0x1A74E, "4E71", "670E"),
+    ("Ignition bank B gate", 0x1A7D0, "4E71", "670E"),
+    ("Injection gate",       0x1B774, "4E71", "671C"),
+]
+
+
+def ews_patch_xml(uid, ref):
+    entries = []
+    for name, addr, patch, base in EWS_PATCH:
+        got = "%02X%02X" % (ref[addr], ref[addr + 1])
+        if got != base:
+            raise SystemExit("EWS patch: stock bytes at 0x%05X are %s, expected %s "
+                             "(wrong reference dump?)" % (addr, got, base))
+        entries.append(
+            '    <XDFPATCHENTRY name="%s" address="0x%X" datasize="0x2" patchdata="%s" basedata="%s" />'
+            % (name, addr, patch, base))
+    desc = "&#013;&#010;".join(escape(s) for s in [
+        "EXPERIMENTAL, NOT verified on hardware. Removes the EWS/immobilizer 'released' "
+        "test from the ignition and injection arming gates so the engine runs without a "
+        "matching EWS module. Bench/standalone use only; can prevent starting if wrong.",
+        "Program region - requires a full-flash write, not calibration-only. Recompute the "
+        "program CRC after applying (bms46_checksum.py --fix).",
+        "FUN_0001B7D6 (inverted gate, 0x1B7FA / 0x1B840) may also need patching; validate on a bench.",
+        "See https://bms46-wiki.emdzej.pl/tuning/ews-delete",
+    ])
+    return "\n".join([
+        '  <XDFPATCH uniqueid="0x%X">' % uid,
+        "    <title>[PATCH] EWS delete (EXPERIMENTAL)</title>",
+        "    <description>%s</description>" % desc,
+        '    <CATEGORYMEM index="0" category="%d" />' % cat_index("Identification / checksum"),
+        *entries,
+        "  </XDFPATCH>",
+    ])
+
+
 def header(title, size, desc):
     cats = "\n".join('    <CATEGORY index="0x%X" name="%s" />' % (i, escape(c))
                      for i, c in enumerate(CATEGORIES))
@@ -342,6 +400,7 @@ def build(ref, partial):
         parts.append(constant_xml(uid, "Program CRC-16 (stored)",
                                   "CRC-16/ARC over ROM 0x10000-0x14453 + 0x144D0-0x3755F, stored at 0x37560 (location from the end pointer at 0x3755C).",
                                   0x37560, 16)); uid += 1
+        parts.append(ews_patch_xml(uid, ref)); uid += 1
     count = 0
     for a, e in sorted(MAPS.items(), key=lambda kv: int(kv[0], 16)):
         addr = int(a, 16)
