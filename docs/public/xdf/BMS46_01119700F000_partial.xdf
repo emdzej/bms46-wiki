@@ -261,9 +261,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1005" flags="0x0">
-    <title>Unknown_081FE</title>
-    <description>BYTE_00ff856e = f(BYTE_00ff856c)&#013;&#010;Byte 2D 13x1, struct @0x081FE (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Thermostat_PTerm_TempError</title>
+    <description>Map-cooling thermostat P-term characteristic: (target coolant temp - coolant temp + 100) -&gt; P value (100 = 0); P term = c_823A*(out*10-1000), clamped -200..+1000, summed with I/hot-start terms into the thermostat-heater duty (STAT_KFK_TV).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Thermostat_PTerm_Raw = f(Thermostat_Temp_Error)&#013;&#010;Byte 2D 13x1, struct @0x081FE (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -284,7 +284,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff856e" />
+      <LABEL index="0" value="Thermostat_PTerm_Raw" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -298,9 +298,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1006" flags="0x0">
-    <title>Unknown_0823C</title>
-    <description>BYTE_00ff856d = f(BYTE_00ff856a)&#013;&#010;Byte 2D 8x1, struct @0x0823C (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Thermostat_HotStart_IPreload</title>
+    <description>Hot-start (coolant &gt;= c_8257 = 105 degC) thermostat logic: time the coolant took to fall halfway from start temp toward target -&gt; I-term preload (DAT_00ff8558 = -10*out, i.e. 40..100 % heater duty) when switching to normal control.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Thermostat_HotStart_IPreload = f(Thermostat_HotStart_Cooldown_Time)&#013;&#010;Byte 2D 8x1, struct @0x0823C (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x236" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -321,7 +321,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff856d" />
+      <LABEL index="0" value="Thermostat_HotStart_IPreload" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -452,9 +452,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x100A" flags="0x0">
-    <title>Unknown_082E4</title>
-    <description>It's based on Engine_RPM and Throttle_Angle and then the offset from either `Torque_Offset_AC` or `Torque_Offset_No_AC` map is added, but is it Torque?...&#013;&#010;BYTE_00ff85e1 = f(Engine_RPM [rows], Engine_Throttle_Angle [cols])&#013;&#010;Byte 3D 3x4, struct @0x082E4 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ICV_AC_Correction_Throttle</title>
+    <description>Extra ICV duty with the A/C compressor on, as a function of RPM x throttle angle; added to ICV_Correction_AC/No_AC and ramped into the ICV feed-forward term DAT_00ff85dc.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;ICV_AC_Correction_Throttle = f(Engine_RPM [rows], Engine_Throttle_Angle [cols])&#013;&#010;Byte 3D 3x4, struct @0x082E4 (ROM)</description>
+    <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2E5" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°</units>
@@ -492,9 +492,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x100B" flags="0x0">
-    <title>Unknown_08322</title>
-    <description>Calculates some sort of theoritical Torque output (without any real-life losses) based on Engine_RPM and Engine_Load&#013;&#010;BYTE_00ff8758 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 4x2, struct @0x08322 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_Detection_RPM_Delta_Max</title>
+    <description>Maximum engine-speed gradient (Engine_RPM_Delta) vs RPM x Load for misfire detection; larger dynamics suspend evaluation.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8758 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 4x2, struct @0x08322 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x324" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -532,9 +532,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x100C" flags="0x0">
-    <title>Unknown_08344</title>
-    <description>Maybe Torque compensation based on Coolant_Temp?&#013;&#010;BYTE_00ff876c = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08344 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_Threshold_Coolant_Offset</title>
+    <description>Coolant-temperature-dependent additive offset to the roughness misfire threshold (all zeros in Q28G = inactive).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff876c = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08344 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x33E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -569,9 +569,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x100D" flags="0x0">
-    <title>Unknown_0835A</title>
-    <description>Related to `008344` map&#013;&#010;BYTE_00ff876d = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x0835A (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_Detection_Load_Min</title>
+    <description>Minimum engine load vs RPM for misfire detection; at or below it the roughness evaluation is suspended (overrun/low load).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff876d = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x0835A (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x354" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -606,9 +606,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x100E" flags="0x0">
-    <title>Unknown_0836C</title>
-    <description>Added to `008344` map, maybe this is Torque compensation based on Temp when Cooling Fan is available?&#013;&#010;BYTE_00ff876e = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 8x8, struct @0x0836C (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_Roughness_Threshold</title>
+    <description>Base running-roughness (LUT) misfire threshold vs RPM x Load, used when CAN-EGS flag (ff8736 bit0) is clear (manual gearbox / no EGS). Sum with 0x8344 (+0x8486, -0x8498 share) gives the per-event threshold ff8752 that each cylinder's roughness value ff8726[cyl] is compared to.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff876e = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 8x8, struct @0x0836C (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x372" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -646,9 +646,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x100F" flags="0x0">
-    <title>Unknown_083CA</title>
-    <description>Added to `008344` map, maybe this is Torque compensation based on Temp when Cooling Fan is not available?&#013;&#010;BYTE_00ff876f = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 8x8, struct @0x083CA (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_Roughness_Threshold_EGS</title>
+    <description>Alternative roughness misfire threshold vs RPM x Load used when CAN-EGS status flag ff8736 bit0 is set (automatic transmission message present, bit7 of EGS byte clear); values ~10-20% higher than 0x836C at mid/high load.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff876f = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 8x8, struct @0x083CA (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3D0" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -686,9 +686,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1010" flags="0x0">
-    <title>Unknown_08428</title>
-    <description>BYTE_00ff8770 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 8x8, struct @0x08428 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_Roughness_Mean_Limit</title>
+    <description>RPM x Load level for the low-pass-filtered mean roughness: if the filtered roughness ff8786 exceeds this (slew-limited) level ff8787, the misfire threshold is reduced by the fraction 0x8498/256 (makes detection more sensitive when the whole engine runs rough, e.g. multiple/continuous misfire). Not a per-cylinder misfire threshold itself.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff8770 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 8x8, struct @0x08428 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x42E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -726,9 +726,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1011" flags="0x0">
-    <title>Unknown_08486</title>
-    <description>BYTE_00ff8771 = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x08486 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_Threshold_Unadapted_Offset</title>
+    <description>RPM-dependent extra threshold added while the crank sensor-wheel segment adaptation is not within tolerance (ff8732 bit3 clear); 2/74/230/246 at 800/3000/4520/6000 rpm.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff8771 = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x08486 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x480" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -763,9 +763,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1012" flags="0x0">
-    <title>Unknown_08498</title>
-    <description>BYTE_00ff8772 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 4x4, struct @0x08498 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_Threshold_Reduction_Factor</title>
+    <description>RPM x Load fraction (x1/256, 93..205 = 36..80%) by which the misfire threshold is lowered when the filtered mean roughness exceeds 0x8428.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff8772 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 4x4, struct @0x08498 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x49A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -803,9 +803,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1013" flags="0x0">
-    <title>Unknown_084C8</title>
-    <description>BYTE_00ff8773 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 4x4, struct @0x084C8 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_CatDamage_Weight</title>
+    <description>Weight (RPM x Load, 19..244, rising strongly with load/RPM) added per detected misfire to the per-cylinder and total catalyst-damage accumulators of the 400-ignition window.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8773 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 4x4, struct @0x084C8 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4CA" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -843,9 +843,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1014" flags="0x0">
-    <title>Unknown_084F4</title>
-    <description>Dummy_Result = f(Vehicle_Speed)&#013;&#010;Byte 2D 4x1, struct @0x084F4 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_RoughRoad_Threshold</title>
+    <description>Rough-road detection limit vs vehicle speed: if any wheel/vehicle-speed fluctuation index (ff8743, ff8744 from CAN ASC wheel speeds, ff874a from speed-sensor period) exceeds it, misfire detection is suspended. Output struct var is v_Dummy_Result but the lookup's return value IS used.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Dummy_Result = f(Vehicle_Speed)&#013;&#010;Byte 2D 4x1, struct @0x084F4 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4EE" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>km/h</units>
@@ -880,9 +880,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1015" flags="0x0">
-    <title>Unknown_08524</title>
-    <description>WORD_00ff8754 = f(WORD_00ff87f2)&#013;&#010;Word 2D 6x1, struct @0x08524 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Misfire_CatTemp_Class_Unused</title>
+    <description>Word map: modelled catalyst temperature ff87f2 (axis 0xD400..0xE580, i.e. hot) -&gt; class 0/1/2 into ff8754. Looked up once per 400-ignition misfire window, but neither the return value nor ff8754 is read anywhere -&gt; dead/vestigial in this software.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Misfire_CatTemp_Class_Unused = f(CatTemp_Model)&#013;&#010;Word 2D 6x1, struct @0x08524 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x51E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -903,7 +903,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="WORD_00ff8754" />
+      <LABEL index="0" value="Misfire_CatTemp_Class_Unused" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -1219,9 +1219,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x101E" flags="0x0">
-    <title>Unknown_086C0</title>
-    <description>related to Engine_Torque&#013;&#010;BYTE_00ff87d9 = f(BYTE_00ff85bc)&#013;&#010;Byte 2D 4x1, struct @0x086C0 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ExhTemp_Model_IgnEff_Increase</title>
+    <description>Exhaust-temperature increase (relative, x1/256) vs ignition efficiency ff85bc (output of Ignition_Efficiency): 92 at 40% efficiency -&gt; 0 at 100% (retarded ignition = hotter exhaust).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff87d9 = f(BYTE_00ff85bc)&#013;&#010;Byte 2D 4x1, struct @0x086C0 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6BA" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -1256,9 +1256,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x101F" flags="0x0">
-    <title>Unknown_086D2</title>
-    <description>related to Engine_Torque&#013;&#010;BYTE_00ff87d8 = f(BYTE_00ff87e6)&#013;&#010;Byte 2D 4x1, struct @0x086D2 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ExhTemp_Model_Enrich_Decrease</title>
+    <description>Exhaust-temperature decrease (relative, x1/256) vs mean enrichment factor ff87e6 (128 = lambda 1.0; 0 at 1.0 -&gt; 38 at 1.35): enrichment cools the exhaust.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff87d8 = f(ExhTemp_Model_Enrich_Mean)&#013;&#010;Byte 2D 4x1, struct @0x086D2 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6CC" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -1293,9 +1293,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1020" flags="0x0">
-    <title>Unknown_086E4</title>
-    <description>related to Engine_Torque and Vehicle_Speed&#013;&#010;BYTE_00ff87db = f(Vehicle_Speed)&#013;&#010;Byte 2D 4x1, struct @0x086E4 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ExhTemp_Model_Speed_Cooling</title>
+    <description>Vehicle-speed-dependent scaling (x1/128, 134..122 for 30..180 km/h) of the exhaust temperature above a 0x0C00 base: head-wind cooling of the exhaust pipe -&gt; ff97ee.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff87db = f(Vehicle_Speed)&#013;&#010;Byte 2D 4x1, struct @0x086E4 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6DE" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>km/h</units>
@@ -1330,9 +1330,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1021" flags="0x0">
-    <title>Unknown_086F6</title>
-    <description>related to Engine_Torque&#013;&#010;BYTE_00ff87dc = f(BYTE_00ff87fb)&#013;&#010;Byte 2D 4x1, struct @0x086F6 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ExhTemp_Model_Rate</title>
+    <description>Filter step (time constant) of the exhaust-temperature model vs averaged load ff87fb (4..21: faster at higher flow).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff87dc = f(ExhTemp_Model_Load_Mean)&#013;&#010;Byte 2D 4x1, struct @0x086F6 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6F0" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -1367,9 +1367,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1022" flags="0x0">
-    <title>Unknown_08708</title>
-    <description>related to Engine_Torque&#013;&#010;BYTE_00ff87f8 = f(Engine_RPM [rows], BYTE_00ff87fb [cols])&#013;&#010;Byte 3D 4x7, struct @0x08708 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ExhTemp_Model_Base</title>
+    <description>Steady-state exhaust-gas temperature base vs RPM x averaged load signal ff87fb (75..224, prob. ~4 degC/bit): core of the exhaust/catalyst temperature model.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff87f8 = f(Engine_RPM [rows], ExhTemp_Model_Load_Mean [cols])&#013;&#010;Byte 3D 4x7, struct @0x08708 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x70A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -1407,9 +1407,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1023" flags="0x0">
-    <title>Unknown_0873E</title>
-    <description>related to Engine_Torque&#013;&#010;BYTE_00ff87dd = f(BYTE_00ff87fb)&#013;&#010;Byte 2D 4x1, struct @0x0873E (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>CatTemp_Model_Rate</title>
+    <description>Filter step of the catalyst-temperature model ff87f2 vs averaged load ff87fb (1..51: thermal inertia, faster at high flow).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff87dd = f(ExhTemp_Model_Load_Mean)&#013;&#010;Byte 2D 4x1, struct @0x0873E (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x738" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -1444,9 +1444,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1024" flags="0x0">
-    <title>Unknown_08750</title>
-    <description>related to Engine_Torque&#013;&#010;BYTE_00ff87fa = f(BYTE_00ff87e6)&#013;&#010;Byte 2D 4x1, struct @0x08750 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>CatTemp_Model_Exotherm_Enrich</title>
+    <description>Catalyst exotherm temperature rise vs mean enrichment ff87e6 (24 at lambda 1.0 -&gt; 8 when rich); min() with 0x8762 gives the exotherm target added to exhaust temperature.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff87fa = f(ExhTemp_Model_Enrich_Mean)&#013;&#010;Byte 2D 4x1, struct @0x08750 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x74A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -1481,9 +1481,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1025" flags="0x0">
-    <title>Unknown_08762</title>
-    <description>related to Engine_Torque&#013;&#010;BYTE_00ff87f9 = f(BYTE_00ff85bc)&#013;&#010;Byte 2D 4x1, struct @0x08762 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>CatTemp_Model_Exotherm_IgnEff</title>
+    <description>Catalyst exotherm temperature rise vs ignition efficiency ff85bc (13 at 40-60% -&gt; 24 at 100%); min() with 0x8750.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff87f9 = f(BYTE_00ff85bc)&#013;&#010;Byte 2D 4x1, struct @0x08762 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x75C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -1518,9 +1518,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1026" flags="0x0">
-    <title>Unknown_08774</title>
-    <description>related to Engine_Torque and Engine_RPM&#013;&#010;BYTE_00ff87da = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x08774 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ExhTemp_Model_Overrun</title>
+    <description>Exhaust-temperature target vs RPM used during overrun fuel cut (ff84e5 bit7) instead of the fired model.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff87da = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x08774 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x76E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -1709,9 +1709,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x102B" flags="0x0">
-    <title>Unknown_088A0</title>
-    <description>BYTE_00ff8434 = f(BYTE_00ff8478)&#013;&#010;Byte 2D 6x1, struct @0x088A0 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ICV_CatHeat_Min_Duty</title>
+    <description>Minimum ICV base duty while the warm-up (catalyst-heating) ignition offset v_BYTE_00ff8478 is active, as a function of that offset; all zero in Q28G (disabled).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;ICV_CatHeat_Min_Duty = f(Warmup_ICV_Index)&#013;&#010;Byte 2D 6x1, struct @0x088A0 (ROM)</description>
+    <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x89A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -1732,7 +1732,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8434" />
+      <LABEL index="0" value="ICV_CatHeat_Min_Duty" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -2159,9 +2159,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1037" flags="0x0">
-    <title>Unknown_089DA</title>
-    <description>BYTE_00ff844b = f(BYTE_00ff8478)&#013;&#010;Byte 2D 8x1, struct @0x089DA (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ICV_CatHeat_Retard_Duty</title>
+    <description>ICV duty addition compensating the warm-up/catalyst-heating ignition retard: offset v_BYTE_00ff8478 (30 = 0 deg, lower = retard) -&gt; added duty (40 at &gt;=17 deg retard, 0 at none), applied at idle.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;ICV_CatHeat_Retard_Duty = f(Warmup_ICV_Index)&#013;&#010;Byte 2D 8x1, struct @0x089DA (ROM)</description>
+    <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x9D4" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -2182,7 +2182,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff844b" />
+      <LABEL index="0" value="ICV_CatHeat_Retard_Duty" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -2751,9 +2751,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1047" flags="0x0">
-    <title>Unknown_08B60</title>
-    <description>BYTE_00ff846d = f(ICV_Added_Min_Duty)&#013;&#010;Byte 2D 6x1, struct @0x08B60 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ICV_IdlePulse_Duty_Ramp</title>
+    <description>ICV duty target (ramped at c_8B8C into DAT_00ff8470, a summed ICV term) during the periodic idle ignition-offset phase (DAT_00ff8488 bit7), as a function of v_ICV_Added_Min_Duty; all zero in Q28G.&#013;&#010;Identified from the decompiled program (confidence: low).&#013;&#010;ICV_IdlePulse_Duty_Ramp = f(ICV_Added_Min_Duty)&#013;&#010;Byte 2D 6x1, struct @0x08B60 (ROM)</description>
+    <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB5A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -2774,7 +2774,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff846d" />
+      <LABEL index="0" value="ICV_IdlePulse_Duty_Ramp" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -2788,9 +2788,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1048" flags="0x0">
-    <title>Unknown_08B76</title>
-    <description>BYTE_00ff846e = f(BYTE_00ff8489)&#013;&#010;Byte 2D 6x1, struct @0x08B76 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>ICV_IdlePulse_Ignition_Duty</title>
+    <description>ICV duty addition at idle during the periodic idle ignition-offset phase: ignition offset v_BYTE_00ff8489 (30 = 0) -&gt; added duty; all zero in Q28G.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;ICV_IdlePulse_Ignition_Duty = f(Idle_Periodic_Pulse_Index)&#013;&#010;Byte 2D 6x1, struct @0x08B76 (ROM)</description>
+    <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB70" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -2811,7 +2811,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff846e" />
+      <LABEL index="0" value="ICV_IdlePulse_Ignition_Duty" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -2899,9 +2899,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x104B" flags="0x0">
-    <title>Unknown_08BCC</title>
-    <description>BYTE_00ff84a7 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08BCC (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Start_Crank_Fuel_Coolant</title>
+    <description>Base cranking fuel multiplier vs coolant temp (131 at -20 C -&gt; 11 at 108 C; effective factor = value/8, i.e. ~16x cold to ~1.4x hot) applied to the load-based pulse while cranking.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff84a7 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08BCC (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xBC6" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -2936,9 +2936,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x104C" flags="0x0">
-    <title>Unknown_08BE2</title>
-    <description>BYTE_00ff84a8 = f(Engine_RPM)&#013;&#010;Byte 2D 2x1, struct @0x08BE2 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Start_Crank_Fuel_RPM_Factor</title>
+    <description>Crank-fuel multiplier vs Engine_RPM (255 at 480 rpm -&gt; 161 at 880 rpm): reduces cranking fuel as the engine speeds up.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff84a8 = f(Engine_RPM)&#013;&#010;Byte 2D 2x1, struct @0x08BE2 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xBDC" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -2973,9 +2973,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x104D" flags="0x0">
-    <title>Unknown_08BF0</title>
-    <description>BYTE_00ff84a9 = f(Cranking_Timer)&#013;&#010;Byte 2D 2x1, struct @0x08BF0 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Start_Crank_Fuel_Time_Factor</title>
+    <description>Crank-fuel multiplier vs v_Cranking_Timer (243 -&gt; 92): decays cranking fuel the longer cranking lasts (anti-flooding).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff84a9 = f(Cranking_Timer)&#013;&#010;Byte 2D 2x1, struct @0x08BF0 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xBEA" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>ms</units>
@@ -3010,9 +3010,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x104E" flags="0x0">
-    <title>Unknown_08BFE</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 2x1, struct @0x08BFE (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Start_Crank_Detect_RPM</title>
+    <description>RPM threshold (x40 rpm; 360 rpm cold -&gt; 440 rpm warm) vs coolant; when Engine_RPM exceeds it during start state, the crank-enrichment decay phase (DAT_00ff84a2 bit 2) begins.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 2x1, struct @0x08BFE (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xBF8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3084,9 +3084,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1050" flags="0x0">
-    <title>Unknown_08C22</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x08C22 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Start_Crank_Fuel_Restart_Factor</title>
+    <description>Crank-fuel reduction factor vs coolant (164/256=0.64 cold -&gt; 1.0 hot) applied when the previous start was aborted before warm-up timers expired (manifold still wet) and the cranking timer is &lt;= c_8BCB.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x08C22 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xC1C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3121,9 +3121,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1051" flags="0x0">
-    <title>Unknown_08C34</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x08C34 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Start_AfterStart_Enrich_Restart_Factor</title>
+    <description>Scaling of the after-start enrichment amount vs coolant (flat 205/256 = 0.8) used when the previous run ended before warm-up timer c_8C48 expired (repeat/hot restart).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x08C34 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xC2E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3195,9 +3195,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1053" flags="0x0">
-    <title>Unknown_08C5C</title>
-    <description>BYTE_00ff84c0 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08C5C (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Start_AfterStart_Enrich_Coolant</title>
+    <description>Initial after-start enrichment vs coolant (62 at -30 C -&gt; 18 at 80 C; factor = 1 + value/128, i.e. +48%..+14%) latched at crank end and then decayed.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff84c0 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08C5C (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xC56" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3232,9 +3232,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1054" flags="0x0">
-    <title>Unknown_08C72</title>
-    <description>BYTE_00ff84c1 = f(Engine_IAT [rows], Engine_Coolant_Temp [cols])&#013;&#010;Byte 3D 4x4, struct @0x08C72 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Start_AfterStart_Decay_Rate</title>
+    <description>Per-task exponential decay coefficient (/65536) of the after-start enrichment vs IAT (rows) x coolant (cols); larger when warm (27..110).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Start_AfterStart_Decay_Rate_Map = f(Engine_IAT [rows], Engine_Coolant_Temp [cols])&#013;&#010;Byte 3D 4x4, struct @0x08C72 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xC74" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3272,9 +3272,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1055" flags="0x0">
-    <title>Unknown_08C98</title>
-    <description>Dummy_Result = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 6x6, struct @0x08C98 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Start_AfterStart_Enrich_RPM_Load</title>
+    <description>RPM x load weighting of the remaining after-start enrichment (flat 128 = 1.0 in this cal).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Dummy_Result = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 6x6, struct @0x08C98 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xC9C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -3312,9 +3312,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1056" flags="0x0">
-    <title>Unknown_08CD8</title>
-    <description>BYTE_00ff8483 = f(Engine_Load)&#013;&#010;Byte 2D 2x1, struct @0x08CD8 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_Enrich_Idle_Load</title>
+    <description>Load weighting (64 -&gt; 219 /128 over load raw 84-130) of idle/overrun warm-up enrichment.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8483 = f(Engine_Load)&#013;&#010;Byte 2D 2x1, struct @0x08CD8 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xCD2" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -3349,9 +3349,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1057" flags="0x0">
-    <title>Unknown_08CE6</title>
-    <description>BYTE_00ff8487 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 5x1, struct @0x08CE6 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_Enrich_Coolant_Phase1</title>
+    <description>Off-idle warm-up enrichment amount vs coolant (167 -&gt; 0) used during warm-up phase 1 (start-window timer 8D26 not expired); slightly leaner than 8D10 in the 18-31 C window.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8487 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 5x1, struct @0x08CE6 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xCE0" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3386,9 +3386,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1058" flags="0x0">
-    <title>Unknown_08CFA</title>
-    <description>BYTE_00ff8485 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08CFA (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_Enrich_Idle_Coolant</title>
+    <description>Idle warm-up enrichment amount vs coolant (103 at -30 C -&gt; 0 at 80 C), multiplied by 8CD8; factor = 1 + a*b/32768.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8485 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08CFA (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xCF4" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3423,9 +3423,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1059" flags="0x0">
-    <title>Unknown_08D10</title>
-    <description>BYTE_00ff8484 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08D10 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_Enrich_Coolant</title>
+    <description>Off-idle warm-up enrichment amount vs coolant (164 at -30 C -&gt; 0 at 80 C), normal (post-phase-1) case, multiplied by RPM x load map 8DCC.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8484 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08D10 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD0A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3460,9 +3460,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105A" flags="0x0">
-    <title>Unknown_08D26</title>
-    <description>BYTE_00ff847d = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 5x1, struct @0x08D26 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_Phase1_Duration</title>
+    <description>Duration (x10, compared with run time since crank end &gt;&gt;8) of warm-up phase 1 vs coolant; non-zero (102) only in the 18.75-31.5 C start window (emissions-test cold-start window), 0 elsewhere.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff847d = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 5x1, struct @0x08D26 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD20" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3497,9 +3497,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105B" flags="0x0">
-    <title>Unknown_08D3A</title>
-    <description>BYTE_00ff847e = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D3A (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_ICV_Idle_Duration</title>
+    <description>Duration (x10 run-time units) of the post-start idle air-increase (8D6E offset) vs coolant; 102 only in 18.75-31.5 C start window, 0 elsewhere.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff847e = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D3A (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD34" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3534,9 +3534,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105C" flags="0x0">
-    <title>Unknown_08D54</title>
-    <description>BYTE_00ff847f = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D54 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_ICV_PartLoad_Duration</title>
+    <description>Duration (x10 run-time units) of the off-idle 8D98x8E68 warm-up air index offset vs coolant; 102 only in 18.75-31.5 C start window.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff847f = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D54 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD4E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3571,9 +3571,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105D" flags="0x0">
-    <title>Unknown_08D6E</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D6E (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_ICV_Idle_Offset</title>
+    <description>Post-start idle air-index offset vs coolant (30 neutral, 17 at ~18-40 C -&gt; ~+20 ICV duty via 89DA) active until timer 8D3A expires; likely catalyst-heating idle air increase in the cold-start test window.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 8x1, struct @0x08D6E (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD68" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3608,9 +3608,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105E" flags="0x0">
-    <title>Unknown_08D88</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 3x1, struct @0x08D88 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_ICV_Idle_Base</title>
+    <description>Base warm-up air index (v_BYTE_00ff8478, 30 = neutral) at idle vs coolant (flat 30).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 3x1, struct @0x08D88 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD82" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3645,9 +3645,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x105F" flags="0x0">
-    <title>Unknown_08D98</title>
-    <description>BYTE_00ff8481 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 10x1, struct @0x08D98 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_ICV_PartLoad_Offset</title>
+    <description>Off-idle warm-up air-index target vs coolant (30 neutral, down to 0 at ~28-50 C); (value-30) weighted by 8E68 and added to the index while timer 8D54 runs.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff8481 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 10x1, struct @0x08D98 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xD92" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3682,9 +3682,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1060" flags="0x0">
-    <title>Unknown_08DB6</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08DB6 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_ICV_PartLoad_Base</title>
+    <description>Off-idle base warm-up air index vs coolant (36 cold -&gt; 30), used only when RPM &lt;= c_8CD6 and Load &lt;= c_8CD7 (c_8CD7=0, so effectively unused); else 30.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08DB6 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xDB0" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3719,9 +3719,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1061" flags="0x0">
-    <title>Unknown_08DCC</title>
-    <description>BYTE_00ff8482 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 7x7, struct @0x08DCC (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_Enrich_RPM_Load</title>
+    <description>RPM x load weighting (/128) of off-idle warm-up enrichment, normal phase (more at high load/low rpm, up to 218).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8482 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 7x7, struct @0x08DCC (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xDD1" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -3759,9 +3759,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1062" flags="0x0">
-    <title>Unknown_08E1A</title>
-    <description>BYTE_00ff8486 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 7x7, struct @0x08E1A (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_Enrich_RPM_Load_Phase1</title>
+    <description>RPM x load weighting of off-idle warm-up enrichment during phase 1 (data identical to 8DCC in this cal).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8486 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 7x7, struct @0x08E1A (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xE1F" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -3799,9 +3799,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1063" flags="0x0">
-    <title>Unknown_08E68</title>
-    <description>BYTE_00ff8480 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 6x6, struct @0x08E68 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Warmup_ICV_PartLoad_Weight</title>
+    <description>RPM x load window weight (/256; 0 outside ~1200-2800 rpm / mid load, up to 255 inside) of the off-idle warm-up air-index offset 8D98.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff8480 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 6x6, struct @0x08E68 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xE6C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -3839,9 +3839,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1064" flags="0x0">
-    <title>Unknown_08EA6</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08EA6 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Idle_Periodic_Pulse_Level</title>
+    <description>Value of v_BYTE_00ff8489 (index into ICV map 8B76) during the periodic idle intervention vs coolant (flat 30 = neutral).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08EA6 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xEA0" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3876,9 +3876,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1065" flags="0x0">
-    <title>Unknown_08EBC</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08EBC (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Idle_Periodic_Pulse_Interval</title>
+    <description>Idle time (in 10-call ticks of FUN_00017732) between periodic idle-air interventions vs coolant (flat 24).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08EBC (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xEB6" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -3913,9 +3913,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1066" flags="0x0">
-    <title>Unknown_08ED2</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08ED2 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Idle_Periodic_Pulse_Duration</title>
+    <description>Duration (10-call ticks) of each periodic idle-air intervention vs coolant (flat 24).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x08ED2 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xECC" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -4064,9 +4064,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x106A" flags="0x0">
-    <title>Unknown_08FB8</title>
-    <description>BYTE_00ff8396 = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x08FB8 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>MAF_Load_Max_RPM</title>
+    <description>Upper limit (x16) of the filtered MAF-derived load vs RPM (flat 255 = no limit in this cal).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;MAF_Load_Max = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x08FB8 (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xFB2" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -4087,7 +4087,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8396" />
+      <LABEL index="0" value="MAF_Load_Max" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -4101,9 +4101,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x106B" flags="0x0">
-    <title>Unknown_08FCE</title>
-    <description>BYTE_00ff8392 = f(Engine_IAT [rows], BYTE_00ff8378 [cols])&#013;&#010;Byte 3D 3x4, struct @0x08FCE (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>MAF_Correction_IAT_Airmass</title>
+    <description>MAF signal multiplier (/128, 126..132) vs IAT x air mass flow (v_BYTE_00ff8378 = filtered load x RPM).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;MAF_Correction_IAT_Airmass = f(Engine_IAT [rows], BYTE_00ff8378 [cols])&#013;&#010;Byte 3D 3x4, struct @0x08FCE (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xFCF" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -4218,9 +4218,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x106E" flags="0x0">
-    <title>Unknown_09048</title>
-    <description>Engine_Lambda2_Correction = f(Engine_IAT)&#013;&#010;Byte 2D 3x1, struct @0x09048 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>MAF_AlphaN_Load_IAT_Correction</title>
+    <description>IAT density correction (/128, flat 1.0) of the throttle/RPM model load (map 0x8FF0 'Lambda2_Running').&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;MAF_AlphaN_IAT_Correction = f(Engine_IAT)&#013;&#010;Byte 2D 3x1, struct @0x09048 (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1042" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -4241,7 +4241,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="Engine_Lambda2_Correction" />
+      <LABEL index="0" value="MAF_AlphaN_IAT_Correction" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -4606,9 +4606,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1078" flags="0x0">
-    <title>Unknown_09336</title>
-    <description>BYTE_00ff8537 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 6x6, struct @0x09336 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>EVAP_Purge_Duty_Max</title>
+    <description>Max tank-purge valve duty (RPM x Load); scaled by the purge ramp state and sent to output channel 0xD (tank vent valve) in the purge controller.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;EVAP_Purge_Duty_Max = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 6x6, struct @0x09336 (ROM)</description>
+    <CATEGORYMEM index="0" category="8" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x133A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -5022,9 +5022,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1083" flags="0x0">
-    <title>Unknown_09568</title>
-    <description>Injection_Target = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 8x8, struct @0x09568 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Timing_Base</title>
+    <description>Base injection phase-angle offset vs RPM x load (signed, -128 offset, +17..-35 units of ~3 deg CA), added to the coolant offset and c_9390 to give the injector TPU angle.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Injection_Target = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 8x8, struct @0x09568 (ROM)</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x156E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -5099,9 +5099,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1085" flags="0x0">
-    <title>Unknown_09600</title>
-    <description>BYTE_00ff883e = f(Engine_Load)&#013;&#010;Byte 2D 17x1, struct @0x09600 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Transient_Load_Film</title>
+    <description>Non-linear transform of Engine_Load (0..175 -&gt; 0..99) into wall-film base quantity; its per-cycle change drives the transient (wall-film) fuel compensation. Return value used (output RAM var ff883e itself never read).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff883e = f(Engine_Load)&#013;&#010;Byte 2D 17x1, struct @0x09600 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x15FA" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -5136,9 +5136,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1086" flags="0x0">
-    <title>Unknown_0962C</title>
-    <description>BYTE_00ff883f = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x0962C (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Transient_Decel_FastFraction</title>
+    <description>Fraction (x1/256, constant 82 = 32%) of the deceleration film quantity assigned to the fast film state vs RPM.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff883f = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x0962C (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1626" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -5173,9 +5173,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1087" flags="0x0">
-    <title>Unknown_09642</title>
-    <description>BYTE_00ff8840 = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x09642 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Transient_Accel_FastFraction</title>
+    <description>Fraction (x1/256, 64..90 = 25..35%) of the acceleration film quantity assigned to the fast (quickly decaying) film state vs RPM; rest goes to the slow state.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff8840 = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x09642 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x163C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -5210,9 +5210,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1088" flags="0x0">
-    <title>Unknown_09658</title>
-    <description>BYTE_00ff8841 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09658 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Transient_Decay_Neg</title>
+    <description>Per-cycle decay rate (x1/2048) of a negative (lean) slow wall-film state vs coolant temperature.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff8841 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09658 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1652" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -5247,9 +5247,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1089" flags="0x0">
-    <title>Unknown_0966E</title>
-    <description>BYTE_00ff8842 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x0966E (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Transient_Decay_Pos</title>
+    <description>Per-cycle decay rate (x1/2048) of a positive (rich) slow wall-film state vs coolant temperature.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;BYTE_00ff8842 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x0966E (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1668" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -5284,9 +5284,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x108A" flags="0x0">
-    <title>Unknown_09684</title>
-    <description>BYTE_00ff8843 = f(Engine_RPM [rows], Engine_Coolant_Temp [cols])&#013;&#010;Byte 3D 6x8, struct @0x09684 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Transient_Accel_Gain</title>
+    <description>Wall-film compensation gain for load increase (acceleration enrichment) vs RPM x Coolant (large cold, ~5 hot).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8843 = f(Engine_RPM [rows], Engine_Coolant_Temp [cols])&#013;&#010;Byte 3D 6x8, struct @0x09684 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1688" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -5324,9 +5324,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x108B" flags="0x0">
-    <title>Unknown_096D0</title>
-    <description>BYTE_00ff8844 = f(Engine_RPM [rows], Engine_Coolant_Temp [cols])&#013;&#010;Byte 3D 6x8, struct @0x096D0 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Transient_Decel_Gain</title>
+    <description>Wall-film compensation gain for load decrease (deceleration enleanment) vs RPM x Coolant.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8844 = f(Engine_RPM [rows], Engine_Coolant_Temp [cols])&#013;&#010;Byte 3D 6x8, struct @0x096D0 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x16D4" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -5364,9 +5364,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x108C" flags="0x0">
-    <title>Unknown_0971C</title>
-    <description>BYTE_00ff8845 = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x0971C (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Async_RPM_Factor</title>
+    <description>RPM factor of the asynchronous (extra, between-cycle) acceleration injection pulse.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8845 = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x0971C (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1716" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -5401,9 +5401,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x108D" flags="0x0">
-    <title>Unknown_09732</title>
-    <description>BYTE_00ff8846 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09732 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Async_Coolant_Factor</title>
+    <description>Coolant factor of the asynchronous acceleration injection pulse (92 cold -&gt; 15 hot).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8846 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09732 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x172C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -5438,9 +5438,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x108E" flags="0x0">
-    <title>Unknown_0974A</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x0974A (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Transient_AfterStart_Gain</title>
+    <description>After-start extra gain for the acceleration wall-film compensation vs coolant (x1/128), initialised at start and decayed afterwards. Output var is v_Dummy_Result but return value is stored in ff884d.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x0974A (ROM)</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1744" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -5475,9 +5475,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x108F" flags="0x0">
-    <title>Unknown_09760</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09760 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Transient_AfterStart_Delay</title>
+    <description>Hold time (calls) before the after-start accel-film gain 0x974A starts decaying, vs coolant.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09760 (ROM)</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x175A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -5512,9 +5512,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1090" flags="0x0">
-    <title>Unknown_09776</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09776 (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Async_AfterStart_Gain</title>
+    <description>After-start extra gain (x1/128) for the asynchronous acceleration injection pulse vs coolant; decays after delay 0x978C.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09776 (ROM)</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1770" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -5549,9 +5549,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1091" flags="0x0">
-    <title>Unknown_0978C</title>
-    <description>Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x0978C (ROM)&#013;&#010;Not yet identified - name is the struct address.</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Async_AfterStart_Delay</title>
+    <description>Hold time before the after-start async-injection gain 0x9776 starts decaying, vs coolant.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Dummy_Result = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x0978C (ROM)</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1786" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -5623,9 +5623,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1093" flags="0x0">
-    <title>Unknown_097DC</title>
-    <description>BYTE_00ff8604 = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x097DC (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Lambda2_Diag_Load_Max</title>
+    <description>Upper engine-load limit vs RPM of the operating window for the post-catalyst lambda sensor monitoring/trim (lower limit = Min_Closed_Loop_Load).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8604 = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x097DC (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x17D6" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -5660,9 +5660,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1094" flags="0x0">
-    <title>Unknown_097EE</title>
-    <description>BYTE_00ff8614 = f(Engine_TPS_Voltage_Byte)&#013;&#010;Byte 2D 5x1, struct @0x097EE (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Lambda2_Trim_Step</title>
+    <description>Integration step of the post-cat lambda trim integrator ff8610 vs signal ff8374 (labelled Engine_TPS_Voltage_Byte).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff8614 = f(Engine_TPS_Voltage_Byte)&#013;&#010;Byte 2D 5x1, struct @0x097EE (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x17E8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -5697,9 +5697,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1095" flags="0x0">
-    <title>Unknown_09802</title>
-    <description>BYTE_00ff860e = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 4x4, struct @0x09802 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Lambda2_Trim_Voltage_Target</title>
+    <description>Post-catalyst sensor voltage setpoint (8-bit, ff8608&gt;&gt;6) vs RPM x Load for the post-cat lambda trim: sensor below target = lean -&gt; integrator up, above = rich -&gt; down.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff860e = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 4x4, struct @0x09802 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1804" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -5737,9 +5737,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1096" flags="0x0">
-    <title>Unknown_09828</title>
-    <description>BYTE_00ff860f = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 10x6, struct @0x09828 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Lambda2_Trim_Gain</title>
+    <description>Gain (RPM x Load) converting the post-cat trim integrator (ff8610-0x8000) into the pre-cat controller offset ff8612; all zeros in Q28G = post-cat trim has no effect.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff860f = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 10x6, struct @0x09828 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1830" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -5814,9 +5814,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1098" flags="0x0">
-    <title>Unknown_09896</title>
-    <description>BYTE_00ff862a = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 4x4, struct @0x09896 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Catalyst_Monitor_Ratio_Threshold</title>
+    <description>Catalyst-efficiency monitor: expected post-cat/pre-cat sensor signal-activity ratio per RPM x Load cell (x1/256, 44..53 = ~0.17..0.21; 9 active cells, last row/col 0). Not interpolated: firmware picks cells via the map's own axis/data bytes (c_98A4..c_98B6).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;BYTE_00ff862a = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 4x4, struct @0x09896 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1898" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -6005,9 +6005,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x109D" flags="0x0">
-    <title>Unknown_09950</title>
-    <description>WORD_00ff892c = f(Engine_Coolant_Temp)&#013;&#010;Word 2D 4x1, struct @0x09950 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>SAI_Enrich_Start_Time</title>
+    <description>Coolant-dependent time after start (DAT_00ff8254 ticks) after which the injection correction factor applied during secondary-air operation ramps up toward SAI_Enrich_Max.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;SAI_Enrich_Start_Time = f(Engine_Coolant_Temp)&#013;&#010;Word 2D 4x1, struct @0x09950 (ROM)</description>
+    <CATEGORYMEM index="0" category="8" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x194A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -6028,7 +6028,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="WORD_00ff892c" />
+      <LABEL index="0" value="SAI_Enrich_Start_Time" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6042,9 +6042,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x109E" flags="0x0">
-    <title>Unknown_0996A</title>
-    <description>WORD_00ff892e = f(Engine_Coolant_Temp)&#013;&#010;Word 2D 4x1, struct @0x0996A (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>SAI_Enrich_End_Time</title>
+    <description>Coolant-dependent time after start after which the SAI injection correction factor ramps back down to 1.0 (0x80).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;SAI_Enrich_End_Time = f(Engine_Coolant_Temp)&#013;&#010;Word 2D 4x1, struct @0x0996A (ROM)</description>
+    <CATEGORYMEM index="0" category="8" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1964" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -6065,7 +6065,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="WORD_00ff892e" />
+      <LABEL index="0" value="SAI_Enrich_End_Time" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6079,9 +6079,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x109F" flags="0x0">
-    <title>Unknown_09984</title>
-    <description>BYTE_00ff8930 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x09984 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>SAI_Enrich_Max</title>
+    <description>Coolant-dependent upper limit of the SAI injection correction factor DAT_00ff8928 (128 = 1.0; 143 = +11.7 %).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;SAI_Enrich_Max = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x09984 (ROM)</description>
+    <CATEGORYMEM index="0" category="8" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x197E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -6102,7 +6102,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8930" />
+      <LABEL index="0" value="SAI_Enrich_Max" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6116,9 +6116,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10A0" flags="0x0">
-    <title>Unknown_09996</title>
-    <description>BYTE_00ff8931 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x09996 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>SAI_Enrich_Ramp_Up</title>
+    <description>Coolant-dependent ramp-up step (1/256 of factor per tick) of the SAI injection correction factor.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;SAI_Enrich_Ramp_Up = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x09996 (ROM)</description>
+    <CATEGORYMEM index="0" category="8" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1990" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -6139,7 +6139,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8931" />
+      <LABEL index="0" value="SAI_Enrich_Ramp_Up" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6153,9 +6153,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10A1" flags="0x0">
-    <title>Unknown_099A8</title>
-    <description>BYTE_00ff8932 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x099A8 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>SAI_Enrich_Ramp_Down</title>
+    <description>Coolant-dependent ramp-down step of the SAI injection correction factor after SAI_Enrich_End_Time.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;SAI_Enrich_Ramp_Down = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x099A8 (ROM)</description>
+    <CATEGORYMEM index="0" category="8" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x19A2" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -6176,7 +6176,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8932" />
+      <LABEL index="0" value="SAI_Enrich_Ramp_Down" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6190,9 +6190,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10A2" flags="0x0">
-    <title>Unknown_099E2</title>
-    <description>WORD_00ff8956 = f(WORD_00ff8654)&#013;&#010;Word 2D 4x1, struct @0x099E2 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>SAI_Diag_Max_AirMass_Altitude</title>
+    <description>SAI plausibility-diagnosis enable threshold: max corrected MAF air mass (_DAT_00ff8372) vs altitude-adaptation factor v_WORD_00ff8654 (0x8000 = 1.0); diagnosis runs only while air mass &lt; out (4000 raw, constant).&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;SAI_Diag_Max_AirMass = f(Altitude_Adaptation_Factor)&#013;&#010;Word 2D 4x1, struct @0x099E2 (ROM)</description>
+    <CATEGORYMEM index="0" category="8" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x19DC" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -6213,7 +6213,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="WORD_00ff8956" />
+      <LABEL index="0" value="SAI_Diag_Max_AirMass" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6338,9 +6338,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10A6" flags="0x0">
-    <title>Unknown_09A82</title>
-    <description>BYTE_00ff8583 = f(BYTE_00ff859f)&#013;&#010;Byte 2D 11x1, struct @0x09A82 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Torque_Ignition_Retard_Efficiency</title>
+    <description>Inverse of Ignition_Efficiency: maps the required torque ratio (requested/actual torque x256) to the ignition retard from optimum that produces it. Used for ASC/EGS torque reduction by ignition.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Torque_Ignition_Retard_Efficiency = f(Torque_Ratio_Request)&#013;&#010;Byte 2D 11x1, struct @0x09A82 (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1A7C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -6361,7 +6361,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8583" />
+      <LABEL index="0" value="Torque_Ignition_Retard_Efficiency" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6375,9 +6375,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10A7" flags="0x0">
-    <title>Unknown_09AA2</title>
-    <description>roundup&#013;&#010;BYTE_00ff8584 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09AA2 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Torque_FuelCut_Min_Steps</title>
+    <description>Coolant-dependent minimum number of injection-suppression steps (1/16 of injections, rounded-up lookup) needed before the torque intervention actually uses injection cut-off; all zero in Q28G.&#013;&#010;Identified from the decompiled program (confidence: low).&#013;&#010;Torque_FuelCut_Min_Steps = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09AA2 (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1A9C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -6398,7 +6398,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8584" />
+      <LABEL index="0" value="Torque_FuelCut_Min_Steps" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6412,9 +6412,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10A8" flags="0x0">
-    <title>Unknown_09AB8</title>
-    <description>BYTE_00ff8585 = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09AB8 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Torque_Loss_Coolant</title>
+    <description>Coolant-dependent friction torque component (Nm, offset +20: 60 at -30 degC -&gt; 20 at 100 degC, i.e. +40..0 Nm) of the engine torque loss sent on CAN.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Torque_Loss_Coolant = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09AB8 (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1AB2" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -6435,7 +6435,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8585" />
+      <LABEL index="0" value="Torque_Loss_Coolant" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6449,9 +6449,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10A9" flags="0x0">
-    <title>Unknown_09ACE</title>
-    <description>BYTE_00ff85cf = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x09ACE (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Torque_Loss_AC_CAN_RPM_Factor</title>
+    <description>RPM-dependent factor (64 = 1.0) applied to the A/C compressor torque received over CAN (v_Vehicle_Torque_Correction_AC) when c_85D4 bit3 is set.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Torque_Loss_AC_CAN_RPM_Factor = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x09ACE (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1AC8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -6472,7 +6472,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff85cf" />
+      <LABEL index="0" value="Torque_Loss_AC_CAN_RPM_Factor" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6526,9 +6526,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10AB" flags="0x0">
-    <title>Unknown_09B72</title>
-    <description>BYTE_00ff8587 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 11x7, struct @0x09B72 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Torque_Ignition_Optimum</title>
+    <description>Optimum (reference/MBT) ignition angle vs RPM x load used by the torque model: efficiency = Ignition_Efficiency(optimum - actual advance) scales v_Engine_Torque into actual torque, and the ASC/MSR ignition intervention retards from this angle.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Torque_Ignition_Optimum = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 11x7, struct @0x09B72 (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1B7B" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -6566,9 +6566,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10AC" flags="0x0">
-    <title>Unknown_09BE0</title>
-    <description>BYTE_00ff8588 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 11x7, struct @0x09BE0 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Torque_Ignition_Min_Limit</title>
+    <description>Absolute minimum ignition angle (max retard) allowed for torque intervention vs RPM x load; the torque achievable at this angle decides whether injection cut-off is also needed. 1 = -21.75 deg everywhere in Q28G.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Torque_Ignition_Min_Limit = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 11x7, struct @0x09BE0 (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1BE9" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -6606,9 +6606,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10AD" flags="0x0">
-    <title>Unknown_09C4E</title>
-    <description>BYTE_00ff8589 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 11x7, struct @0x09C4E (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Torque_Ignition_Min_FuelCut</title>
+    <description>Ignition retard limit used when torque intervention combines ignition retard with injection cut-off (RPM x load; 10..36 = -15..+4.5 deg); the remaining torque reduction below this angle is done by cutting injections.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Torque_Ignition_Min_FuelCut = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 11x7, struct @0x09C4E (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1C57" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -6646,9 +6646,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10AE" flags="0x0">
-    <title>Unknown_09CBC</title>
-    <description>BYTE_00ff858a = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 9x4, struct @0x09CBC (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Torque_Loss_Friction</title>
+    <description>Engine friction/pumping torque loss (Nm) vs RPM x load (14..50 Nm), main component of the torque-loss value DAT_00ff85b8 sent on CAN.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Torque_Loss_Friction = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 9x4, struct @0x09CBC (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1CC3" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -6686,9 +6686,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10AF" flags="0x0">
-    <title>Unknown_09CFC</title>
-    <description>BYTE_00ff858b = f(Engine_RPM [rows], Engine_IAT [cols])&#013;&#010;Byte 3D 4x4, struct @0x09CFC (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Torque_Loss_AC_Compressor</title>
+    <description>Modelled A/C compressor torque loss (Nm) vs RPM x intake air temp, used when the A/C torque is not taken from CAN (c_85D4 bit3 clear); 2..22 Nm, rising with IAT, falling with RPM.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Torque_Loss_AC_Compressor = f(Engine_RPM [rows], Engine_IAT [cols])&#013;&#010;Byte 3D 4x4, struct @0x09CFC (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1CFE" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -6766,9 +6766,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B1" flags="0x0">
-    <title>Unknown_09D60</title>
-    <description>BYTE_00ff858d = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09D60 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Torque_Coolant_Factor_Unused</title>
+    <description>Coolant-dependent byte factor (128 = 1.0, all 128 in Q28G) computed in the torque block; output v_BYTE_00ff858d has no reader in the firmware.&#013;&#010;Identified from the decompiled program (confidence: low).&#013;&#010;Torque_Coolant_Factor_Unused = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 6x1, struct @0x09D60 (ROM)</description>
+    <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1D5A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -6789,7 +6789,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff858d" />
+      <LABEL index="0" value="Torque_Coolant_Factor_Unused" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6803,9 +6803,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B2" flags="0x0">
-    <title>Unknown_09D78</title>
-    <description>BYTE_00ff840e = f(Engine_RPM)&#013;&#010;Byte 2D 16x1, struct @0x09D78 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_TipIn_Throttle_Rate_Threshold</title>
+    <description>RPM-dependent throttle-opening-rate threshold. When DAT_849b (dTPS/dt) exceeds it, the tip-in transient is detected (dynamic knock mode plus transient ignition retard).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_TipIn_Throttle_Rate_Threshold = f(Engine_RPM)&#013;&#010;Byte 2D 16x1, struct @0x09D78 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1D72" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -6826,7 +6826,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff840e" />
+      <LABEL index="0" value="Knock_TipIn_Throttle_Rate_Threshold" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6840,9 +6840,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B3" flags="0x0">
-    <title>Unknown_09DA2</title>
-    <description>BYTE_00ff840f = f(Engine_IAT)&#013;&#010;Byte 2D 4x1, struct @0x09DA2 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_TipIn_Ignition_Retard_IAT</title>
+    <description>Ignition retard applied during and after a tip-in transient, vs intake air temp (8..21 counts = 6..15.75 deg).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_TipIn_Ignition_Retard = f(Engine_IAT)&#013;&#010;Byte 2D 4x1, struct @0x09DA2 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1D9C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -6863,7 +6863,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff840f" />
+      <LABEL index="0" value="Knock_TipIn_Ignition_Retard" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6877,9 +6877,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B4" flags="0x0">
-    <title>Unknown_09DB4</title>
-    <description>BYTE_00ff8411 = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x09DB4 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_TipIn_Hold_Time</title>
+    <description>Hold-off counter loaded at the start of a tip-in transient (RPM-dependent, 4..12). It keeps the dynamic knock mode and the transient retard active after the trigger ends.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_TipIn_Hold_Time = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x09DB4 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1DAE" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -6900,7 +6900,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8411" />
+      <LABEL index="0" value="Knock_TipIn_Hold_Time" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6914,9 +6914,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B5" flags="0x0">
-    <title>Unknown_09DC6</title>
-    <description>BYTE_00ff8412 = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x09DC6 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_RPM_Dynamic_Hold_Time</title>
+    <description>Hold-off counter (RPM-dependent, 4..25) loaded when a fast RPM rise is detected. It keeps the dynamic knock-detection mode (840d bits 2/3) active.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_RPM_Dynamic_Hold_Time = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x09DC6 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1DC0" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -6937,7 +6937,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8412" />
+      <LABEL index="0" value="Knock_RPM_Dynamic_Hold_Time" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6951,9 +6951,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B6" flags="0x0">
-    <title>Unknown_09DD8</title>
-    <description>BYTE_00ff8410 = f(Engine_RPM)&#013;&#010;Byte 2D 5x1, struct @0x09DD8 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_RPM_Dynamic_Threshold</title>
+    <description>RPM-gradient threshold vs RPM. A larger v_Engine_RPM_Delta switches knock control into dynamic mode (detection-threshold factor c_9DF9, faster reference adaptation 0A37C).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_RPM_Dynamic_Threshold = f(Engine_RPM)&#013;&#010;Byte 2D 5x1, struct @0x09DD8 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1DD2" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -6974,7 +6974,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8410" />
+      <LABEL index="0" value="Knock_RPM_Dynamic_Threshold" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -6988,9 +6988,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B7" flags="0x0">
-    <title>Unknown_09E0C</title>
-    <description>roundup&#013;&#010;BYTE_00ff83b0 = f(Engine_RPM)&#013;&#010;Byte 2D 3x1, struct @0x09E0C (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_IC_Config_RPM</title>
+    <description>4-bit knock-IC setting vs RPM (step lookup: 11/2/4). Written to SIM port E bits 2..5 (0xFFFA11) on every knock-window event; probably the knock IC's integrator time-constant or filter select.&#013;&#010;Identified from the decompiled program (confidence: low).&#013;&#010;Knock_IC_Config = f(Engine_RPM)&#013;&#010;Byte 2D 3x1, struct @0x09E0C (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1E06" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7011,7 +7011,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83b0" />
+      <LABEL index="0" value="Knock_IC_Config" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7185,9 +7185,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10BC" flags="0x0">
-    <title>Unknown_09F54</title>
-    <description>BYTE_00ff83a4 = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09F54 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Window_Start</title>
+    <description>Knock measurement window start angle vs RPM. The TPU angle is 83a4*0x20+0x1400; the window end is start + length (v_Engine_Ignition_Closed*0x20).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Window_Start = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09F54 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F4E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7208,7 +7208,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83a4" />
+      <LABEL index="0" value="Knock_Window_Start" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7259,9 +7259,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10BE" flags="0x0">
-    <title>Unknown_09F88</title>
-    <description>BYTE_00ff83a6 = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09F88 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Retard_Recovery_Count</title>
+    <description>Number of knock-free combustions (vs RPM, 14..78) before a cylinder's knock retard is reduced by one step (normal mode).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Retard_Recovery_Count = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09F88 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F82" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7282,7 +7282,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83a6" />
+      <LABEL index="0" value="Knock_Retard_Recovery_Count" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7296,9 +7296,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10BF" flags="0x0">
-    <title>Unknown_09FA2</title>
-    <description>BYTE_00ff83a7 = f(Engine_RPM)&#013;&#010;Byte 2D 10x1, struct @0x09FA2 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Retard_Recovery_Count_Dyn</title>
+    <description>Knock-free combustion count before retard decay, used in dynamic mode (tip-in, 840d&amp;2) or right after an adaptation-cell change (83bf&amp;0x20).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Retard_Recovery_Count_Dyn = f(Engine_RPM)&#013;&#010;Byte 2D 10x1, struct @0x09FA2 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F9C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7319,7 +7319,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83a7" />
+      <LABEL index="0" value="Knock_Retard_Recovery_Count_Dyn" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7333,9 +7333,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10C0" flags="0x0">
-    <title>Unknown_09FC0</title>
-    <description>roundup&#013;&#010;BYTE_00ff83a8 = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09FC0 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Retard_Step</title>
+    <description>Ignition retard added to a cylinder per detected knock event, vs RPM (3..5 counts of 0.75 deg).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Retard_Step = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09FC0 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1FBA" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7356,7 +7356,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83a8" />
+      <LABEL index="0" value="Knock_Retard_Step" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7370,9 +7370,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10C1" flags="0x0">
-    <title>Unknown_09FDA</title>
-    <description>BYTE_00ff83a9 = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09FDA (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Retard_Max</title>
+    <description>Maximum per-cylinder knock retard vs RPM (34..21 counts = 25.5..15.75 deg), normal case.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Retard_Max = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09FDA (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1FD4" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7393,7 +7393,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83a9" />
+      <LABEL index="0" value="Knock_Retard_Max" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7407,9 +7407,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10C2" flags="0x0">
-    <title>Unknown_09FF4</title>
-    <description>roundup&#013;&#010;BYTE_00ff83bd = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09FF4 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Retard_Max_Sensor_Fault</title>
+    <description>Alternate (larger) maximum knock retard vs RPM. Used when substitute-value/fault flags in 96a4 (0x200000 = IAT substitute, as in FUN_00015f8a, or 0x100000) or 96a8 bit0 are set.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Knock_Retard_Max_Sensor_Fault = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x09FF4 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1FEE" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7430,7 +7430,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83bd" />
+      <LABEL index="0" value="Knock_Retard_Max_Sensor_Fault" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7444,9 +7444,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10C3" flags="0x0">
-    <title>Unknown_0A00E</title>
-    <description>BYTE_00ff83b5 = f(Engine_RPM)&#013;&#010;Byte 2D 16x1, struct @0x0A00E (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Enrich_Ignition_Threshold_WOT</title>
+    <description>WOT version of the ignition-angle threshold for retard-protection enrichment (vs RPM). Used when the WOT flag is set and RPM &gt; c_917F.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Injection_Enrich_Ignition_Threshold_WOT = f(Engine_RPM)&#013;&#010;Byte 2D 16x1, struct @0x0A00E (ROM)</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2008" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7467,7 +7467,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83b5" />
+      <LABEL index="0" value="Injection_Enrich_Ignition_Threshold_WOT" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7481,9 +7481,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10C4" flags="0x0">
-    <title>Unknown_0A038</title>
-    <description>BYTE_00ff83b2 = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x0A038 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Control_Load_Min</title>
+    <description>Minimum load vs RPM for active knock control. It is also the lower load boundary of the knock-adaptation cell grid and the load below which the knock-fault safety mode (83c0 bit7) is released.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Control_Load_Min = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x0A038 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2032" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7504,7 +7504,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83b2" />
+      <LABEL index="0" value="Knock_Control_Load_Min" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7518,9 +7518,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10C5" flags="0x0">
-    <title>Unknown_0A052</title>
-    <description>BYTE_00ff83b3 = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x0A052 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Adapt_Load_Breakpoint1</title>
+    <description>First load breakpoint (vs RPM) of the 3x5 knock-adaptation cell grid (ff97b0, 4 cylinders per cell).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Adapt_Load_Breakpoint1 = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x0A052 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x204C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7541,7 +7541,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83b3" />
+      <LABEL index="0" value="Knock_Adapt_Load_Breakpoint1" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7555,9 +7555,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10C6" flags="0x0">
-    <title>Unknown_0A06C</title>
-    <description>BYTE_00ff83b4 = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x0A06C (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Adapt_Load_Breakpoint2</title>
+    <description>Second load breakpoint (vs RPM) of the knock-adaptation cell grid.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Adapt_Load_Breakpoint2 = f(Engine_RPM)&#013;&#010;Byte 2D 8x1, struct @0x0A06C (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2066" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7578,7 +7578,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83b4" />
+      <LABEL index="0" value="Knock_Adapt_Load_Breakpoint2" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7592,9 +7592,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10C7" flags="0x0">
-    <title>Unknown_0A086</title>
-    <description>BYTE_00ff83b8 = f(Engine_RPM)&#013;&#010;Byte 2D 12x1, struct @0x0A086 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Sensor_Diag_Noise_Max</title>
+    <description>Upper limit (vs RPM) of the knock-sensor background-noise reference. Above it the knock sensor 1/2 DTC is reported as 'signal too high'.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Sensor_Diag_Noise_Max = f(Engine_RPM)&#013;&#010;Byte 2D 12x1, struct @0x0A086 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2080" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7615,7 +7615,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83b8" />
+      <LABEL index="0" value="Knock_Sensor_Diag_Noise_Max" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7629,9 +7629,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10C8" flags="0x0">
-    <title>Unknown_0A0A8</title>
-    <description>BYTE_00ff83b9 = f(Engine_RPM)&#013;&#010;Byte 2D 12x1, struct @0x0A0A8 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Sensor_Diag_Signal_Min</title>
+    <description>Lower limit (vs RPM) of the knock integrator signal. Below it the knock sensor 1/2 DTC is reported as 'signal too low / open'.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Sensor_Diag_Signal_Min = f(Engine_RPM)&#013;&#010;Byte 2D 12x1, struct @0x0A0A8 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x20A2" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7652,7 +7652,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83b9" />
+      <LABEL index="0" value="Knock_Sensor_Diag_Signal_Min" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7666,9 +7666,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10C9" flags="0x0">
-    <title>Unknown_0A0CA</title>
-    <description>BYTE_00ff83ba = f(Engine_RPM)&#013;&#010;Byte 2D 16x1, struct @0x0A0CA (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Noise_Level_Band1</title>
+    <description>Lowest noise-reference band limit (vs RPM). Selects the knock detection threshold factor c_9DF5 (reference &lt;= this) or the next band.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Noise_Level_Band1 = f(Engine_RPM)&#013;&#010;Byte 2D 16x1, struct @0x0A0CA (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x20C4" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7689,7 +7689,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83ba" />
+      <LABEL index="0" value="Knock_Noise_Level_Band1" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7703,9 +7703,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10CA" flags="0x0">
-    <title>Unknown_0A0F4</title>
-    <description>BYTE_00ff83bb = f(Engine_RPM)&#013;&#010;Byte 2D 16x1, struct @0x0A0F4 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Noise_Level_Band2</title>
+    <description>Second noise-reference band limit (vs RPM) for selecting the knock threshold factor (c_9DF6 vs c_9DF7).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Noise_Level_Band2 = f(Engine_RPM)&#013;&#010;Byte 2D 16x1, struct @0x0A0F4 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x20EE" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7726,7 +7726,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83bb" />
+      <LABEL index="0" value="Knock_Noise_Level_Band2" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7740,9 +7740,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10CB" flags="0x0">
-    <title>Unknown_0A11E</title>
-    <description>BYTE_00ff83bc = f(Engine_RPM)&#013;&#010;Byte 2D 16x1, struct @0x0A11E (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Noise_Level_Band3</title>
+    <description>Third noise-reference band limit (vs RPM). Above it the lowest threshold factor c_9DF8 is used.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Noise_Level_Band3 = f(Engine_RPM)&#013;&#010;Byte 2D 16x1, struct @0x0A11E (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2118" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7763,7 +7763,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83bc" />
+      <LABEL index="0" value="Knock_Noise_Level_Band3" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7777,9 +7777,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10CC" flags="0x0">
-    <title>Unknown_0A148</title>
-    <description>BYTE_00ff83be = f(Engine_RPM)&#013;&#010;Byte 2D 12x1, struct @0x0A148 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Retard_Max_Above_Mean</title>
+    <description>Maximum amount a single cylinder's knock retard may exceed the mean retard of the healthy cylinders (vs RPM, 8..12 counts).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Retard_Max_Above_Mean = f(Engine_RPM)&#013;&#010;Byte 2D 12x1, struct @0x0A148 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2142" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7800,7 +7800,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff83be" />
+      <LABEL index="0" value="Knock_Retard_Max_Above_Mean" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -7814,9 +7814,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10CD" flags="0x0">
-    <title>Unknown_0A16A</title>
-    <description>BYTE_00ff83aa = f(Engine_Coolant_Temp [rows], Engine_IAT [cols])&#013;&#010;Byte 3D 4x6, struct @0x0A16A (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Safety_Retard_Temp_Factor</title>
+    <description>Temperature factor (coolant x IAT) for the uniform safety retard applied when knock control is faulty or disabled. It is zero at normal temperatures and grows when hot.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Safety_Retard_Temp_Factor = f(Engine_Coolant_Temp [rows], Engine_IAT [cols])&#013;&#010;Byte 3D 4x6, struct @0x0A16A (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x216C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -7854,9 +7854,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10CE" flags="0x0">
-    <title>Unknown_0A19A</title>
-    <description>BYTE_00ff83ab = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 16x7, struct @0x0A19A (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Safety_Retard_Base</title>
+    <description>Base safety ignition retard (RPM x Load) used when knock control is in fault/safety mode. Multiplied by the temperature factor 0A16A.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Safety_Retard_Base = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 16x7, struct @0x0A19A (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x21A8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>kg/h</units>
@@ -7894,9 +7894,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10CF" flags="0x0">
-    <title>Unknown_0A230</title>
-    <description>BYTE_00ff83b6 = f(Engine_Ignition_Advance_CYL1 [rows], Engine_RPM [cols])&#013;&#010;Byte 3D 8x8, struct @0x0A230 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Injection_Enrich_Ignition_Gain</title>
+    <description>Gain (vs mean ignition angle and RPM) that turns per-cylinder ignition retard below the threshold into fuel enrichment (component/exhaust-temperature protection). It is larger at retarded angles and higher RPM.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Injection_Enrich_Ignition_Gain = f(Engine_Ignition_Advance_CYL1 [rows], Engine_RPM [cols])&#013;&#010;Byte 3D 8x8, struct @0x0A230 (ROM)</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2236" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7935,7 +7935,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10D0" flags="0x0">
     <title>Fallback_Injection</title>
-    <description>BYTE_00ff83b7 = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 16x12, struct @0x0A28E (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <description>Injection_Enrich_Ignition_Threshold = f(Engine_RPM [rows], Engine_Load [cols])&#013;&#010;Byte 3D 16x12, struct @0x0A28E (ROM)</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x229C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7974,9 +7974,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10D1" flags="0x0">
-    <title>Unknown_0A37C</title>
-    <description>BYTE_00ff8408 = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x0A37C (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Reference_Adapt_Rate_Dyn</title>
+    <description>Adaptation step of the per-cylinder knock background-noise reference (move_toward rate) in dynamic mode (tip-in or RPM gradient).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Reference_Adapt_Rate_Dyn = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x0A37C (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2376" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -7997,7 +7997,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8408" />
+      <LABEL index="0" value="Knock_Reference_Adapt_Rate_Dyn" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -8011,9 +8011,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10D2" flags="0x0">
-    <title>Unknown_0A392</title>
-    <description>BYTE_00ff8409 = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x0A392 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Knock_Reference_Adapt_Rate</title>
+    <description>Adaptation step of the per-cylinder knock noise reference in steady-state operation.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Knock_Reference_Adapt_Rate = f(Engine_RPM)&#013;&#010;Byte 2D 6x1, struct @0x0A392 (ROM)</description>
+    <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x238C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -8034,7 +8034,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff8409" />
+      <LABEL index="0" value="Knock_Reference_Adapt_Rate" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -8048,9 +8048,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10D3" flags="0x0">
-    <title>Unknown_0A3BA</title>
-    <description>roundup&#013;&#010;BYTE_00ff84e0 = f(BYTE_00ff84e7)&#013;&#010;Byte 2D 16x1, struct @0x0A3BA (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Decel_Reinstate_Fuel_Factor_Dyn</title>
+    <description>Injection factor ramp (x/64, 74-&gt;64) vs step count after fuel cut-off ends, used for a dynamic reinstatement (tip-in or fast RPM drop at idle).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Decel_Reinstate_Fuel_Factor_Dyn = f(Decel_Reinstate_Step_Counter)&#013;&#010;Byte 2D 16x1, struct @0x0A3BA (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x23B4" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -8071,7 +8071,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff84e0" />
+      <LABEL index="0" value="Decel_Reinstate_Fuel_Factor_Dyn" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -8085,9 +8085,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10D4" flags="0x0">
-    <title>Unknown_0A3E4</title>
-    <description>roundup&#013;&#010;BYTE_00ff84e1 = f(BYTE_00ff84e7)&#013;&#010;Byte 2D 16x1, struct @0x0A3E4 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Decel_Reinstate_Fuel_Factor</title>
+    <description>Injection factor ramp (x/64, 60-&gt;64) vs step count after fuel cut-off ends, normal (soft) reinstatement.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Decel_Reinstate_Fuel_Factor = f(Decel_Reinstate_Step_Counter)&#013;&#010;Byte 2D 16x1, struct @0x0A3E4 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x23DE" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -8108,7 +8108,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff84e1" />
+      <LABEL index="0" value="Decel_Reinstate_Fuel_Factor" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -8122,9 +8122,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10D5" flags="0x0">
-    <title>Unknown_0A40E</title>
-    <description>BYTE_00ff84de = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x0A40E (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Decel_Cut_Load_Threshold</title>
+    <description>Load threshold vs RPM below which overrun fuel cut-off may be entered (or with the idle switch). Cut-off ends if load rises above it + c_A3A8.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Decel_Cut_Load_Threshold = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x0A40E (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2408" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -8145,7 +8145,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff84de" />
+      <LABEL index="0" value="Decel_Cut_Load_Threshold" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -8159,9 +8159,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10D6" flags="0x0">
-    <title>Unknown_0A420</title>
-    <description>BYTE_00ff84dc = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x0A420 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Decel_Cut_Resume_RPM_Coolant</title>
+    <description>Fuel cut-off reinstatement RPM vs coolant temperature (100/45/40/28 x40 = 4000..1120 rpm). The entry RPM is this + c_A3B1 + hysteresis.&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Decel_Cut_Resume_RPM_Coolant = f(Engine_Coolant_Temp)&#013;&#010;Byte 2D 4x1, struct @0x0A420 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x241A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -8182,7 +8182,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff84dc" />
+      <LABEL index="0" value="Decel_Cut_Resume_RPM_Coolant" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -8196,9 +8196,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10D7" flags="0x0">
-    <title>Unknown_0A432</title>
-    <description>BYTE_00ff84dd = f(Engine_RPM_Delta)&#013;&#010;Byte 2D 4x1, struct @0x0A432 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Decel_Cut_Resume_RPM_Delta</title>
+    <description>Add-on to the fuel cut-off resume RPM vs RPM drop rate (0..15 x40 rpm). Applied only when DAT_8359==0xFF.&#013;&#010;Identified from the decompiled program (confidence: medium).&#013;&#010;Decel_Cut_Resume_RPM_Delta = f(Engine_RPM_Delta)&#013;&#010;Byte 2D 4x1, struct @0x0A432 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x242C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -8219,7 +8219,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff84dd" />
+      <LABEL index="0" value="Decel_Cut_Resume_RPM_Delta" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -8270,9 +8270,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10D9" flags="0x0">
-    <title>Unknown_0A456</title>
-    <description>BYTE_00ff84e2 = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x0A456 (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Decel_Reinstate_Ignition_Retard</title>
+    <description>Retard from idle ignition used as the starting ignition angle when fuel is reinstated after overrun cut-off (vs RPM, 9..27 x0.75 deg).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Decel_Reinstate_Ignition_Retard = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x0A456 (ROM)</description>
+    <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2450" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -8293,7 +8293,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff84e2" />
+      <LABEL index="0" value="Decel_Reinstate_Ignition_Retard" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -8308,7 +8308,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10DA" flags="0x0">
     <title>Fuel_Cut_Deceleration</title>
-    <description>BYTE_00ff84e3 = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x0A468 (ROM)&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
+    <description>Fuel_Vmax_Limiter_Load_Threshold = f(Engine_RPM)&#013;&#010;Byte 2D 4x1, struct @0x0A468 (ROM)</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2462" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -8330,7 +8330,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff84e3" />
+      <LABEL index="0" value="Fuel_Vmax_Limiter_Load_Threshold" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
@@ -8344,9 +8344,9 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10DB" flags="0x0">
-    <title>Unknown_0A47A</title>
-    <description>BYTE_00ff84e4 = f(Engine_TPS_Voltage_Byte)&#013;&#010;Byte 2D 2x1, struct @0x0A47A (ROM)&#013;&#010;Not yet identified - name is the struct address.&#013;&#010;One or more variables are unidentified; their scaling is raw (X).</description>
-    <CATEGORYMEM index="0" category="12" />
+    <title>Fuel_Vmax_Limiter_Injection_Factor</title>
+    <description>Stage-1 vehicle-speed-limiter injection factor (x/128, 98 = 0.77), vs TPS voltage (flat here).&#013;&#010;Identified from the decompiled program (confidence: high).&#013;&#010;Fuel_Vmax_Limiter_Injection_Factor = f(Engine_TPS_Voltage_Byte)&#013;&#010;Byte 2D 2x1, struct @0x0A47A (ROM)</description>
+    <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2474" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -8367,7 +8367,7 @@
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <LABEL index="0" value="BYTE_00ff84e4" />
+      <LABEL index="0" value="Fuel_Vmax_Limiter_Injection_Factor" />
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
     <XDFAXIS id="z">

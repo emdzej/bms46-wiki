@@ -29,6 +29,25 @@ Calculates ICV compensation needed when AC is not available / not equipped. It u
 | Data | `0x082D7` |
 | Used by | `FUN_1636A` |
 
+### ICV_AC_Correction_Throttle
+
+Extra ICV duty with the A/C compressor on, as a function of RPM x throttle angle; added to ICV_Correction_AC/No_AC and ramped into the ICV feed-forward term DAT_00ff85dc.
+
+::: tip Identified from the decompiled program (confidence: medium)
+FUN_00016452: if (DAT_00ff85d1 & 4) [AC on]: uVar10 = v_BYTE_00ff85e1 + (c_85D4&8 ? ICV_Correction_AC : ICV_Correction_No_AC), <<4, move_toward(... DAT_00ff85dc, rate c_8287); 85dc is summed into ICV duty. Data 0 at closed throttle and WOT, 15..150 at 40 deg, 250 at 80 deg.
+:::
+
+| | |
+|---|---|
+| Type | Byte 3D, 3 × 4 |
+| Struct (ROM) | `0x082E4` |
+| Struct (32 KB partial) | `0x02D4` |
+| Rows (X) | **Engine_RPM** [RPM] · x × 40 — axis @ `0x082F2` |
+| Columns (Z) | **Engine_Throttle_Angle** [°] · x × 0.391 — axis @ `0x082F5` |
+| Output | **ICV_AC_Correction_Throttle** · raw |
+| Data | `0x082F9` |
+| Used by | `FUN_1636A` |
+
 ### ICV_Correction_AFR
 
 | | |
@@ -51,6 +70,24 @@ Calculates ICV compensation needed when AC is not available / not equipped. It u
 | Input | **Engine_Alternator** [V] · x × 0.094 — axis @ `0x0888A` |
 | Output | **Engine_ICV_Correction** [kg/h] · x × 0.078 |
 | Data | `0x0888F` |
+| Used by | `FUN_1636A` |
+
+### ICV_CatHeat_Min_Duty
+
+Minimum ICV base duty while the warm-up (catalyst-heating) ignition offset v_BYTE_00ff8478 is active, as a function of that offset; all zero in Q28G (disabled).
+
+::: tip Identified from the decompiled program (confidence: medium)
+FUN_00016452: bVar15 = v_BYTE_00ff8434 only if DAT_00ff847c & 0x40 (set by FUN_000174e2 when 8478 != 30), raised to ICV_Added_Min_Duty if DAT_00ff8488&0x80; base duty bVar11 = max(..., bVar15). 8478 is an ignition offset (30 = 0) added to the ignition angle in FUN_00017314. Axis 24..157 looks copied from a coolant axis; data all 0.
+:::
+
+| | |
+|---|---|
+| Type | Byte 2D, 6 × 1 |
+| Struct (ROM) | `0x088A0` |
+| Struct (32 KB partial) | `0x0890` |
+| Input | **Warmup_ICV_Index** · raw — axis @ `0x088AA` |
+| Output | **ICV_CatHeat_Min_Duty** · raw |
+| Data | `0x088B0` |
 | Used by | `FUN_1636A` |
 
 ### ICV_Neutral_Min_Duty
@@ -201,6 +238,24 @@ ICV Correction when the vehicle is moving (slightly higher than when stationary)
 | Input | **Vehicle_Speed** [km/h] · raw — axis @ `0x089D0` |
 | Output | **ICV_Correction_Speed** · x − 128 |
 | Data | `0x089D5` |
+| Used by | `FUN_1636A` |
+
+### ICV_CatHeat_Retard_Duty
+
+ICV duty addition compensating the warm-up/catalyst-heating ignition retard: offset v_BYTE_00ff8478 (30 = 0 deg, lower = retard) -> added duty (40 at >=17 deg retard, 0 at none), applied at idle.
+
+::: tip Identified from the decompiled program (confidence: medium)
+FUN_00016452: if (DAT_00ff847c&0x40) && (DAT_00ff8498&1 idle) uVar9 = v_BYTE_00ff844b + ICV warm duty. FUN_00017314: ignition = 8489 + 8478 + 8419 - 60 ..., so 8478 is an ignition offset. Data axis 5..30 -> 40,40,40,33,24,16,8,0: more retard, more air.
+:::
+
+| | |
+|---|---|
+| Type | Byte 2D, 8 × 1 |
+| Struct (ROM) | `0x089DA` |
+| Struct (32 KB partial) | `0x09CA` |
+| Input | **Warmup_ICV_Index** · raw — axis @ `0x089E4` |
+| Output | **ICV_CatHeat_Retard_Duty** · raw |
+| Data | `0x089EC` |
 | Used by | `FUN_1636A` |
 
 ### ICV_Gear_Duty_Base
@@ -363,6 +418,42 @@ ICV Slew rate when a gear is selected
 | Input | **Engine_Coolant_Temp** [°C] · x × 0.75 − 48 — axis @ `0x08B54` |
 | Output | **ICV_Added_Min_Duty** · raw |
 | Data | `0x08B5A` |
+| Used by | `FUN_1636A` |
+
+### ICV_IdlePulse_Duty_Ramp
+
+ICV duty target (ramped at c_8B8C into DAT_00ff8470, a summed ICV term) during the periodic idle ignition-offset phase (DAT_00ff8488 bit7), as a function of v_ICV_Added_Min_Duty; all zero in Q28G.
+
+::: tip Identified from the decompiled program (confidence: low)
+FUN_00016452: if (DAT_00ff8488&0x80) uVar9 = v_BYTE_00ff846d<<4; DAT_00ff8470 = move_toward(uVar9, 8470, c_8B8C); 8470 added to final ICV duty. Odd input: another map output (ICV_Added_Min_Duty). Axis 60..120, data all 0.
+:::
+
+| | |
+|---|---|
+| Type | Byte 2D, 6 × 1 |
+| Struct (ROM) | `0x08B60` |
+| Struct (32 KB partial) | `0x0B50` |
+| Input | **ICV_Added_Min_Duty** · raw — axis @ `0x08B6A` |
+| Output | **ICV_IdlePulse_Duty_Ramp** · raw |
+| Data | `0x08B70` |
+| Used by | `FUN_1636A` |
+
+### ICV_IdlePulse_Ignition_Duty
+
+ICV duty addition at idle during the periodic idle ignition-offset phase: ignition offset v_BYTE_00ff8489 (30 = 0) -> added duty; all zero in Q28G.
+
+::: tip Identified from the decompiled program (confidence: medium)
+FUN_00016452: if (DAT_00ff8488&0x80) && idle: uVar9 = v_BYTE_00ff846e + uVar9. 8489 comes from FUN_00017732 (map 8EA6 while the on/off timers 8EBC/8ED2 cycle at idle, else 30) and is added to the ignition angle in FUN_00017314. Axis 20..70, data 0.
+:::
+
+| | |
+|---|---|
+| Type | Byte 2D, 6 × 1 |
+| Struct (ROM) | `0x08B76` |
+| Struct (32 KB partial) | `0x0B66` |
+| Input | **Idle_Periodic_Pulse_Index** · raw — axis @ `0x08B80` |
+| Output | **ICV_IdlePulse_Ignition_Duty** · raw |
+| Data | `0x08B86` |
 | Used by | `FUN_1636A` |
 
 ### ICV_Duty_ASC
