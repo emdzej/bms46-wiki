@@ -4,7 +4,7 @@
     <flags>0x1</flags>
     <fileversion>1.0</fileversion>
     <deftitle>BMS46 01119700F000 (full 256 KB)</deftitle>
-    <description>BMS46 (M43TU) calibration family 01119700F000*. 256 KB full dump, file offset = ROM address.&#013;&#010;Natural 68k (big-endian) byte order. A 16-bit byte-swapped file (ident reads '101179000F00...') must be un-swapped first.&#013;&#010;After editing, the calibration CRC-16/ARC at ROM 0xFFFA (over 0x8040-0xFFF9) MUST be recomputed: bms46_checksum.py --fix (https://bms46-wiki.emdzej.pl/tools/bms46_checksum.py).&#013;&#010;Not valid for the 01119700EF00* family (different addresses).</description>
+    <description>BMS46 (M43TU) calibration family 01119700F000*. 256 KB full dump, file offset = ROM address.&#013;&#010;Natural 68k (big-endian) byte order. A 16-bit byte-swapped file (ident reads '101179000F00...') must be un-swapped first.&#013;&#010;After editing, the calibration CRC-16/ARC at ROM 0xFFFA (over 0x8040-0xFFF9) MUST be recomputed: bms46_checksum.py --fix (https://bms46-wiki.bimmerz.app/tools/bms46_checksum.py).&#013;&#010;Not valid for the 01119700EF00* family (different addresses).</description>
     <author>nfsx (generated from BMS46-Wiki maps.json, see docs/bms46)</author>
     <BASEOFFSET offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="1" signed="0" lsbfirst="0" float="0" />
@@ -89,7 +89,7 @@
   </XDFCONSTANT>
   <XDFPATCH uniqueid="0x104">
     <title>[PATCH] EWS delete (EXPERIMENTAL)</title>
-    <description>EXPERIMENTAL, NOT verified on hardware. Removes the EWS/immobilizer 'released' test from the ignition and injection arming gates so the engine runs without a matching EWS module. Bench/standalone use only; can prevent starting if wrong.&#013;&#010;Program region - requires a full-flash write, not calibration-only. Recompute the program CRC after applying (bms46_checksum.py --fix).&#013;&#010;7 sites: both ignition gates, the FUN_0001B6C8 injection gate and the four bit-7 tests in the injection dispatcher FUN_0001B7D6. Validate on a bench before use in a car.&#013;&#010;See https://bms46-wiki.emdzej.pl/tuning/ews-delete</description>
+    <description>EXPERIMENTAL, NOT verified on hardware. Removes the EWS/immobilizer 'released' test from the ignition and injection arming gates so the engine runs without a matching EWS module. Bench/standalone use only; can prevent starting if wrong.&#013;&#010;Program region - requires a full-flash write, not calibration-only. Recompute the program CRC after applying (bms46_checksum.py --fix).&#013;&#010;7 sites: both ignition gates, the FUN_0001B6C8 injection gate and the four bit-7 tests in the injection dispatcher FUN_0001B7D6. Validate on a bench before use in a car.&#013;&#010;See https://bms46-wiki.bimmerz.app/tuning/ews-delete</description>
     <CATEGORYMEM index="0" category="13" />
     <XDFPATCHENTRY name="Ignition bank A gate (beq->nop)" address="0x1A74E" datasize="0x2" patchdata="4E71" basedata="670E" />
     <XDFPATCHENTRY name="Ignition bank B gate (beq->nop)" address="0x1A7D0" datasize="0x2" patchdata="4E71" basedata="670E" />

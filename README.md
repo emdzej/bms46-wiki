@@ -2,7 +2,7 @@
 
 Documentation for the BMW **BMS46** engine ECU (M43TU, e.g. E46 316i/318i): memory map, map catalogue, checksums, pinout, DS2 protocol and TunerPro XDFs.
 
-**Site: https://bms46-wiki.emdzej.pl**
+**Site: https://bms46-wiki.bimmerz.app**
 
 Built on [Bartek0x00/BMS46-Wiki](https://github.com/Bartek0x00/BMS46-Wiki) (map/variable definitions, pinout, MIT) and [XeTK/BMW-BMS46-Flasher](https://github.com/XeTK/BMW-BMS46-Flasher) (DS2 ROM reader). Read support lives in [nfsx](https://github.com/emdzej/nfsx).
 

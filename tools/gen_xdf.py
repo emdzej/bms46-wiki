@@ -380,7 +380,7 @@ def ews_patch_xml(uid, ref):
         "program CRC after applying (bms46_checksum.py --fix).",
         "7 sites: both ignition gates, the FUN_0001B6C8 injection gate and the four bit-7 tests in the "
         "injection dispatcher FUN_0001B7D6. Validate on a bench before use in a car.",
-        "See https://bms46-wiki.emdzej.pl/tuning/ews-delete",
+        "See https://bms46-wiki.bimmerz.app/tuning/ews-delete",
     ])
     return "\n".join([
         '  <XDFPATCH uniqueid="0x%X">' % uid,
@@ -420,7 +420,7 @@ def build(ref, partial):
     desc = "&#013;&#010;".join(escape(s) for s in [
         "BMS46 (M43TU) calibration family 01119700%s*. %s." % (FAM, kind),
         "Natural 68k (big-endian) byte order. A 16-bit byte-swapped file (ident reads '101179000F00...') must be un-swapped first.",
-        "After editing, the calibration CRC-16/ARC at ROM 0xFFFA (over 0x8040-0xFFF9) MUST be recomputed: bms46_checksum.py --fix (https://bms46-wiki.emdzej.pl/tools/bms46_checksum.py).",
+        "After editing, the calibration CRC-16/ARC at ROM 0xFFFA (over 0x8040-0xFFF9) MUST be recomputed: bms46_checksum.py --fix (https://bms46-wiki.bimmerz.app/tools/bms46_checksum.py).",
         ("Not valid for the 01119700EF00* family (different addresses)." if FAM == "F000" else
          "EF00 layout: same maps as F000, 4-18 bytes earlier, partly relocated RAM variables. "
          "Names inherited from F000 via aligned code; generated from one EF00 calibration (Q20G). "

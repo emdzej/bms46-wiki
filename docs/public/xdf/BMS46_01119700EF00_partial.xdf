@@ -4,7 +4,7 @@
     <flags>0x1</flags>
     <fileversion>1.0</fileversion>
     <deftitle>BMS46 01119700EF00 (partial 32 KB)</deftitle>
-    <description>BMS46 (M43TU) calibration family 01119700EF00*. 32 KB partial (calibration) dump, file offset = ROM address - 0x8010.&#013;&#010;Natural 68k (big-endian) byte order. A 16-bit byte-swapped file (ident reads '101179000F00...') must be un-swapped first.&#013;&#010;After editing, the calibration CRC-16/ARC at ROM 0xFFFA (over 0x8040-0xFFF9) MUST be recomputed: bms46_checksum.py --fix (https://bms46-wiki.emdzej.pl/tools/bms46_checksum.py).&#013;&#010;EF00 layout: same maps as F000, 4-18 bytes earlier, partly relocated RAM variables. Names inherited from F000 via aligned code; generated from one EF00 calibration (Q20G). Not valid for 01119700F000*.</description>
+    <description>BMS46 (M43TU) calibration family 01119700EF00*. 32 KB partial (calibration) dump, file offset = ROM address - 0x8010.&#013;&#010;Natural 68k (big-endian) byte order. A 16-bit byte-swapped file (ident reads '101179000F00...') must be un-swapped first.&#013;&#010;After editing, the calibration CRC-16/ARC at ROM 0xFFFA (over 0x8040-0xFFF9) MUST be recomputed: bms46_checksum.py --fix (https://bms46-wiki.bimmerz.app/tools/bms46_checksum.py).&#013;&#010;EF00 layout: same maps as F000, 4-18 bytes earlier, partly relocated RAM variables. Names inherited from F000 via aligned code; generated from one EF00 calibration (Q20G). Not valid for 01119700F000*.</description>
     <author>nfsx (generated from BMS46-Wiki maps.json, see docs/bms46)</author>
     <BASEOFFSET offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="1" signed="0" lsbfirst="0" float="0" />

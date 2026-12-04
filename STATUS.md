@@ -3,7 +3,7 @@
 _Last updated: 2026-11-29._
 
 Hub for the BMW **BMS46** (M43TU DME, Motorola MC68336, big-endian)
-reverse-engineering effort. Live site: **https://bms46-wiki.emdzej.pl**.
+reverse-engineering effort. Live site: **https://bms46-wiki.bimmerz.app**.
 Three repos are involved — this one (the wiki), **nfsx** (read support),
 **tunex** (XDF editor).
 
@@ -106,7 +106,7 @@ scripts have absolute `/tmp` paths baked in and are provenance only, not tooling
 ## Deploy
 
 GitHub Pages via `.github/workflows/deploy.yml` on push to `main`
-(Actions build type). Custom domain `bms46-wiki.emdzej.pl` (OVH CNAME →
+(Actions build type). Custom domain `bms46-wiki.bimmerz.app` (OVH CNAME →
 `emdzej.github.io`), HTTPS enforced. CI regenerates data pages and fails if
 they differ from committed — always run `pnpm generate` (or the two Python
 tools) and commit before pushing.
